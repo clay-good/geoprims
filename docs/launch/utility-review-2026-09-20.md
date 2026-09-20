@@ -5,11 +5,7 @@ The local Rough Logic and Sophie Well sites both lead with a short task statemen
 ## Decisions reflected in the site
 
 - **Name:** keep `geoprims` as the wordmark and spell out **Geospatial primitives** once beneath it. The home headline says what visitors can do: “Tools for maps, flights, and surveys.”
-- **Search:** make the question above the field visible, use a concrete search example, and leave the topic index below the working tool. The field remains a real GET form without JavaScript.
+- **Search:** make the question above the field visible, use a concrete search example, and show matching tools or detected values as the visitor types. Arrow keys and Enter open a suggestion. The site-wide palette remains on `/` and Ctrl/Cmd+K. The catalog link remains available without JavaScript; the current CSP blocks form submission when scripts are disabled.
 - **Proof:** retain the worked answer, method, sources, and experimental labels. The homepage copy now describes that value without listing every catalog domain.
-
-## Next interface gate
-
-Both reference sites show results directly while typing. Geoprims currently opens its command palette after the home form is submitted. Before the formal release, evaluate direct suggestions under the home field using the existing core search results, including keyboard navigation and value detection. Keep `/` and Ctrl/Cmd+K as the site-wide palette shortcuts.
 
 The preview and this review do not change the formal launch criteria in [the launch plan](../../openspec/changes/plan-launch-and-value-proof/design.md). The production domain remains unpublished.

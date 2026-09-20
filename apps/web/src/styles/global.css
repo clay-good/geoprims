@@ -441,7 +441,13 @@ section.client .where { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .masthead h1 { font-size: clamp(1.9rem, 1.2rem + 3vw, 2.9rem); line-height: 1.08; letter-spacing: -0.025em; margin-inline: auto; max-inline-size: 18ch; }
 .masthead .purpose { font-size: 1.05rem; margin: 1rem auto 0; max-inline-size: 54ch; }
 .masthead .hero-label { display: block; margin-block-start: 1.5rem; font-weight: 600; }
+.hero-search-wrap { position: relative; inline-size: min(40rem, 100%); margin-inline: auto; }
 .hero-search { display: flex; align-items: center; justify-content: space-between; gap: 1rem; inline-size: min(40rem, 100%); min-block-size: 58px; margin: 0.5rem auto 0; padding-inline: 1.1rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--muted); font-size: 1rem; text-align: start; }
+.home-results { position: absolute; z-index: 20; inset-block-start: 100%; inset-inline: 0; max-block-size: min(25rem, 55vh); overflow-y: auto; list-style: none; margin: 0.3rem 0 0; padding: 0.25rem; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 1rem 2rem color-mix(in srgb, var(--backdrop) 15%, transparent); }
+.home-results[hidden] { display: none; }
+.home-results li { box-sizing: border-box; min-block-size: var(--target); padding: 0.5rem 0.75rem; border-radius: 6px; cursor: pointer; }
+.home-results li:hover, .home-results li[aria-selected='true'] { background: var(--bg); }
+.home-results li[aria-selected='true'] { outline: 2px solid var(--focus); outline-offset: -2px; }
 .hero-search:hover, .hero-search:focus-visible { border-color: var(--accent); color: var(--text); }
 .hero-search .hero-search-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hero-search input { flex: 1; min-inline-size: 0; margin: 0; padding-inline: 0; border: 0; background: none; color: var(--text); font-family: var(--sans); font-size: 1rem; }

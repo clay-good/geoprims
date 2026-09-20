@@ -4,12 +4,12 @@ The report button is on every tool, but the Worker starts with `REPORTS_ENABLED=
 
 ## Cloudflare setup
 
-1. In the Cloudflare account for `geoprims.com`, create a D1 database named `geoprims-reports`. Put its returned ID in `worker/wrangler.jsonc` in place of `REPLACE_WITH_D1_ID`.
-2. Apply `worker/migrations/0001_problem_reports.sql` with `wrangler d1 migrations apply geoprims-reports --remote`. Keep the migration in source control.
-3. Create a Turnstile widget limited to `geoprims.com`. Use no pre-clearance. Set `TURNSTILE_SITEKEY` and `TURNSTILE_SECRET` as Worker secrets with `wrangler secret put`; generate a separate random `REPORTER_KEY_SECRET` and set it the same way. Do not put any key in the repository.
-4. Deploy from `worker/` with `wrangler deploy`. Confirm the route is only `geoprims.com/api/reports*`, the cron exists, and observability and request logging are off.
-5. Add the Free plan's one zone rate rule: match path `/api/reports`, count by IP, block after 10 requests per 10 seconds for 10 seconds. Keep the rule scoped to that POST endpoint when the plan's rule fields permit; on Free, path matching is the available filter. The Worker also limits daily attempts and accepted reports. Keep Bot Fight Mode, Super Bot Fight Mode, and cookie-setting challenges off on site pages, as required by the privacy and no-cookie contract.
-6. With `REPORTS_ENABLED=false`, confirm `GET /api/reports/config` returns 503 and the dialog says reporting is paused. Enable the switch only after the next checks.
+1. D1 database `geoprims-reports` (`169ee2ba-4380-40fa-8cbb-dffc525c6d5a`) is bound in `worker/wrangler.jsonc`.
+2. Apply new migrations from `worker/` with `wrangler d1 migrations apply geoprims-reports --remote`. Migration `0001_problem_reports.sql` was applied on September 20, 2026; the remote `problem_reports` and `report_limits` tables were confirmed.
+3. The managed Turnstile widget is limited to `geoprims.com`, with no pre-clearance. Its public sitekey is in `worker/wrangler.jsonc`. `TURNSTILE_SECRET` and a separate random `REPORTER_KEY_SECRET` are Worker secrets. Never put either secret in the repository.
+4. Deploy from `worker/` with `wrangler deploy`. The Worker was deployed on September 20, 2026, with only `geoprims.com/api/reports*` and the daily `17 3 * * *` cron. Observability and request logging are off.
+5. The Free plan's single rate rule, **Problem report submissions** (`c1e508ee075d4cc7ada6c5b8c81047b7`), was deployed and verified active on September 20, 2026. It matches exactly `/api/reports`, counts by IP, and blocks after 10 requests per 10 seconds for 10 seconds. The Free plan form exposes URI Path as the match field; it cannot narrow this rule to POST. The Worker also limits daily attempts and accepted reports. Bot Fight Mode was confirmed off. Keep Super Bot Fight Mode and cookie-setting challenges off on site pages, as required by the privacy and no-cookie contract.
+6. With `REPORTS_ENABLED=false`, confirm `GET /api/reports/config` returns 503 and the dialog says reporting is paused. The route cannot be probed publicly until the site's `geoprims.com` custom domain creates DNS. Enable the switch only after the next checks.
 
 ## Release checks
 

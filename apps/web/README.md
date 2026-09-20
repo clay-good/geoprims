@@ -71,4 +71,6 @@ The first command runs at the repository root and builds the Wasm modules and ca
 
 Generated endpoints (like `/units/speed/kt-to-mph/`) canonicalize to their parent operation. Experimental tools are `noindex` until they have their full content.
 
-Not built yet: the map canvas and animated scenes, offline packs and the pack manager, import and export, docs pages, and Playwright end-to-end suites. `node scripts/serve.mjs` serves the build with its production headers and CSP.
+The preview deploy uses `wrangler deploy` and stays noindex. The public static deploy uses `wrangler deploy --config wrangler.production.jsonc` after the root and web builds pass. It creates the `geoprims.com` custom domain; the separate report Worker handles `/api/reports*`. Follow [the deployment checklist](../../docs/launch/deployment-2026-09-20.md) and [the report runbook](../../docs/runbooks/problem-reports.md) before enabling reports.
+
+Still open under the full launch plan: animated scenes, offline packs and the pack manager, file import, docs pages, and Playwright end-to-end suites. `node scripts/serve.mjs` serves the build with its production headers and CSP.

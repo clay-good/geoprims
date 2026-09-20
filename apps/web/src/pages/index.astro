@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ToolApp from '../components/ToolApp.svelte';
 import { catalog, clientTool, DOMAIN_BLURBS, DOMAIN_TITLES, exampleResult, primaryExample, route, tool as find } from '../lib/catalog.mjs';
 const domains = [...new Set(catalog.tools.map((t) => t.domain))];
+const domainCounts = Object.fromEntries(domains.map((d) => [d, catalog.tools.filter((t) => t.domain === d).length]));
 // The home page leads with one working tool: the question people arrive with
 // ("how far is it?"), which is also the one that draws itself on a map.
 const FEATURED = 'navigation.geodesic.inverse';
@@ -22,10 +23,10 @@ const TRY = [
 ---
 <Base title="geoprims: geospatial and aerospace calculators" description="Exact, cited geodesy, aviation, drone, survey, and unit calculations that run on your device. Free, no ads, no tracking." canonical="/">
   <section class="masthead">
-    <h1>Tools for maps, flights, and surveys.</h1>
+    <h1><span class="eyebrow">Geospatial primitives</span>Tools for maps, flights, and surveys.</h1>
     <p class="purpose">
-      Cited calculations with the answer, the method, and the sources together. Your values stay on your device,
-      and the tools work offline after your first visit.
+      Clear answers with the method and sources close by. Your values stay on your device. Tools work offline after your
+      first visit.
     </p>
     <label class="hero-label" for="home-q">What do you need to calculate?</label>
     <div class="hero-search-wrap">
@@ -44,11 +45,12 @@ const TRY = [
   </section>
 
   <section class="featured" aria-labelledby="featured-title">
+    <p class="featured-kicker">A tool to try</p>
     <div class="featured-head">
-      <h2 id="featured-title">{featured.title}</h2>
+      <h2 id="featured-title">Distance between two points</h2>
       <a class="featured-link" href={route(FEATURED)}>Open the full tool →</a>
     </div>
-    <p class="featured-blurb">{featured.summary} Change any value: it recomputes on your device, with no network.</p>
+    <p class="featured-blurb">JFK to Heathrow is loaded as an example. Change either point to see the distance and route update.</p>
     <noscript><p class="card notice" role="note">Computing your own values needs JavaScript and WebAssembly. The worked example below was computed when this page was built.</p></noscript>
     <ToolApp client:load tool={clientTool(featured)} example={featuredExample.input} initial={featuredInitial} embedded />
   </section>
@@ -59,7 +61,7 @@ const TRY = [
       <li>
         <a href={route(d)}>{DOMAIN_TITLES[d] ?? d}</a>
         <p class="blurb">{DOMAIN_BLURBS[d] ?? ''}</p>
-        <span class="count">{catalog.tools.filter((t) => t.domain === d).length}</span>
+        <span class="count">{domainCounts[d]} {domainCounts[d] === 1 ? 'tool' : 'tools'}</span>
       </li>
     ))}
   </ul>

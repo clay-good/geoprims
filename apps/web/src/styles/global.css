@@ -28,6 +28,7 @@
   --value-size: 2.5rem;
   --radius: 6px;
   --radius-lg: 8px;
+  --motion: 140ms;
 }
 :root,
 :root[data-theme='paper'] {
@@ -37,6 +38,7 @@
   --text: #15171c;
   --muted: #5b616e;
   --accent: #c2410c;
+  --accent-contrast: #ffffff;
   --caution: #8a5300;
   --danger: #b42318;
   --focus: #c2410c;
@@ -53,6 +55,7 @@
   --text: #eceef2;
   --muted: #9aa1ae;
   --accent: #ff8a4c;
+  --accent-contrast: #0e1015;
   --caution: #f5c451;
   --danger: #ff8b85;
   --focus: #ff8a4c;
@@ -428,7 +431,7 @@ section.client .where { margin: 0; color: var(--muted); font-size: 0.9rem; }
 /* Home: a centered masthead over a graticule, one search field, then the
    categories. The graticule is decoration only: it never moves, it is
    aria-hidden, and print drops it. */
-.masthead { position: relative; text-align: center; padding-block: clamp(1.75rem, 4.5vw, 3rem) 1.25rem; margin-block-end: 0.5rem; }
+.masthead { position: relative; text-align: center; padding-block: clamp(2rem, 5vw, 3.5rem) 1.5rem; margin-block-end: 0.5rem; }
 .masthead::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
@@ -438,23 +441,25 @@ section.client .where { margin: 0; color: var(--muted); font-size: 0.9rem; }
   mask-image: radial-gradient(ellipse 70% 80% at 50% 45%, var(--text) 20%, transparent 78%);
   opacity: 0.85;
 }
-.masthead h1 { font-size: clamp(1.9rem, 1.2rem + 3vw, 2.9rem); line-height: 1.08; letter-spacing: -0.025em; margin-inline: auto; max-inline-size: 18ch; }
-.masthead .purpose { font-size: 1.05rem; margin: 1rem auto 0; max-inline-size: 54ch; }
-.masthead .hero-label { display: block; margin-block-start: 1.5rem; font-weight: 600; }
+.masthead h1 { font-size: clamp(2rem, 1.25rem + 3.2vw, 3.2rem); line-height: 1.08; letter-spacing: -0.035em; margin-inline: auto; max-inline-size: 19ch; }
+.masthead .eyebrow { display: block; margin-block-end: 0.8rem; font: 600 0.78rem/1.3 var(--mono); letter-spacing: 0.04em; color: var(--accent); }
+.masthead .purpose { font-size: 1.05rem; margin: 1rem auto 0; max-inline-size: 48ch; }
+.masthead .hero-label { display: block; margin-block-start: 1.75rem; font-weight: 600; }
 .hero-search-wrap { position: relative; inline-size: min(40rem, 100%); margin-inline: auto; }
-.hero-search { display: flex; align-items: center; justify-content: space-between; gap: 1rem; inline-size: min(40rem, 100%); min-block-size: 58px; margin: 0.5rem auto 0; padding-inline: 1.1rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--muted); font-size: 1rem; text-align: start; }
+.hero-search { display: flex; align-items: center; justify-content: space-between; gap: 1rem; inline-size: min(40rem, 100%); min-block-size: 62px; margin: 0.5rem auto 0; padding-inline: 1.1rem 0.45rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--muted); font-size: 1rem; text-align: start; transition: border-color var(--motion); }
 .home-results { position: absolute; z-index: 20; inset-block-start: 100%; inset-inline: 0; max-block-size: min(25rem, 55vh); overflow-y: auto; list-style: none; margin: 0.3rem 0 0; padding: 0.25rem; text-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 1rem 2rem color-mix(in srgb, var(--backdrop) 15%, transparent); }
 .home-results[hidden] { display: none; }
 .home-results li { box-sizing: border-box; min-block-size: var(--target); padding: 0.5rem 0.75rem; border-radius: 6px; cursor: pointer; }
 .home-results li:hover, .home-results li[aria-selected='true'] { background: var(--bg); }
 .home-results li[aria-selected='true'] { outline: 2px solid var(--focus); outline-offset: -2px; }
-.hero-search:hover, .hero-search:focus-visible { border-color: var(--accent); color: var(--text); }
+.hero-search:hover, .hero-search:focus-within { border-color: var(--accent); color: var(--text); }
+.hero-search:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hero-search .hero-search-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hero-search input { flex: 1; min-inline-size: 0; margin: 0; padding-inline: 0; border: 0; background: none; color: var(--text); font-family: var(--sans); font-size: 1rem; }
 .hero-search input::placeholder { color: var(--muted); }
 .hero-search input:focus-visible { outline: none; }
-.hero-search .hero-search-go { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; inline-size: auto; margin: 0; padding-inline: 0.8rem; border-color: var(--line); color: var(--muted); background: var(--bg); font-size: 0.9rem; }
-.hero-search .hero-search-go:hover { border-color: var(--accent); color: var(--accent); }
+.hero-search .hero-search-go { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; inline-size: auto; margin: 0; padding-inline: 0.8rem; border-color: var(--accent); color: var(--accent-contrast); background: var(--accent); font-size: 0.9rem; font-weight: 600; transition: transform var(--motion); }
+.hero-search .hero-search-go:hover { transform: translateY(-1px); }
 .hero-search .hero-search-go svg { display: none; inline-size: 18px; block-size: 18px; }
 @media (max-width: 30rem) {
   .hero-search .hero-search-go { inline-size: var(--target); padding: 0; justify-content: center; }
@@ -467,18 +472,20 @@ section.client .where { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
 /* Home: the featured tool. A real, working ToolApp, so it inherits every tool
    style; only the heading row and the frame around it are new here. */
-.featured { margin-block-start: 1.5rem; padding-block-start: 1.25rem; border-block-start: 1px solid var(--line); }
+.featured { margin-block-start: 1.5rem; padding-block: 1.5rem 0.75rem; border-block: 1px solid var(--line); }
+.featured-kicker { margin: 0 0 0.5rem; color: var(--accent); font: 600 0.78rem/1.3 var(--mono); letter-spacing: 0.04em; }
 .featured-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
-.featured-head h2 { margin: 0; font-size: 1.15rem; }
+.featured-head h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
 .featured-link { font-size: 0.95rem; font-weight: 600; flex: none; }
 .featured-blurb { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; max-inline-size: 70ch; }
 /* The map is the point of the featured tool, so on the home page it comes
    before the form. Astro islands are display:contents, so the tool's own
    sections order directly against the heading here. */
 .featured { display: flex; flex-direction: column; }
-.featured-head, .featured-blurb, .featured noscript { order: -2; }
+.featured-kicker, .featured-head, .featured-blurb, .featured noscript { order: -2; }
 .featured .map { order: -1; margin-block: 0.85rem 0; }
 .featured .tool-grid { margin-block-start: 1rem; }
+@media (max-width: 55.99rem) { .featured .answer-bar { display: none; } }
 /* One line out to the tool's own page, in the slot the report line uses there. */
 .open-tool { font-weight: 600; }
 .browse-title { font-size: 1.15rem; margin-block-start: 2.5rem; }
@@ -486,16 +493,21 @@ section.client .where { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
 /* Categories: one hairline-ruled row each, with its count set in figures. */
 .categories { list-style: none; margin: 2.5rem 0 0; padding: 0; border-block-start: 1px solid var(--line); }
-.categories li { position: relative; display: flex; align-items: baseline; gap: 1rem; padding: 0.85rem 0.2rem; border-block-end: 1px solid var(--line); }
+.categories li { position: relative; display: flex; align-items: baseline; gap: 1rem; padding: 1rem 0.3rem; border-block-end: 1px solid var(--line); transition: background var(--motion), padding-inline var(--motion); }
 .categories li:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.categories li:hover, .categories li:focus-within { padding-inline: 0.7rem 0.3rem; }
 .categories a { font-weight: 600; font-size: 1.02rem; color: var(--text); text-decoration: none; flex: none; }
 .categories li:hover a { color: var(--accent); }
 .categories a::after { content: ''; position: absolute; inset: 0; }
 .categories .blurb { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
 .categories .count { font: 500 0.85rem var(--mono); font-variant-numeric: tabular-nums; color: var(--muted); flex: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-search, .hero-search .hero-search-go, .categories li { transition: none; }
+  .hero-search .hero-search-go:hover { transform: none; }
+}
 @media (max-width: 40rem) {
-  .categories li { flex-wrap: wrap; gap: 0.15rem 0.75rem; }
-  .categories .blurb { flex-basis: 100%; }
+  .categories li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; }
+  .categories .blurb { grid-column: 1 / -1; }
 }
 .all-tools-line { margin-block-start: 1rem; font-size: 0.95rem; }
 

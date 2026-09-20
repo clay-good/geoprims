@@ -169,7 +169,7 @@ test('the home page explains the product, then searches, then browses', () => {
   const categories = at(/<ul class="categories">/);
   assert.ok(description > 0 && search > description, 'search follows the description');
   assert.ok(categories > search, 'categories follow the search');
-  assert.ok(at(/class="pinned"/) > categories && at(/class="recent"/) > categories, 'recent and pinned come last');
+  assert.doesNotMatch(html, /class="(pinned|recent)"|Clear recent tools/);
   // Every domain the description names is a domain the catalog has.
   const NOUNS = { drones: 'drone', surveying: 'survey', 'spatial indexing': 'indexing', terrain: 'raster' };
   const domains = new Set(catalog.tools.map((t) => t.domain));

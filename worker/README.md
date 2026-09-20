@@ -13,18 +13,4 @@ The one piece of server code in geoprims: a Cloudflare Worker bound to `/api/rep
 
 Every acceptable request gets the same `202 {"ok": true}`, whether stored, duplicate, over quota, or invalid; only non-JSON or oversized bodies get `400`, and other methods `405`.
 
-Deploy (maintainer, with a Cloudflare account):
-
-```bash
-npx wrangler d1 create geoprims-reports
-```
-
-```bash
-npx wrangler d1 migrations apply geoprims-reports --remote
-```
-
-```bash
-npx wrangler secret put TURNSTILE_SECRET
-```
-
-Then set `database_id` in `wrangler.jsonc`, deploy with `npx wrangler deploy`, add the WAF rate rule (10 requests per 10 s), run the launch checklist, and only then set `REPORTS_ENABLED` to `"true"`.
+For account setup, the Free plan rate rule, release checks, and daily triage, follow [the problem-report runbook](../docs/runbooks/problem-reports.md). The Worker remains paused until that checklist passes and `REPORTS_ENABLED` is set to `"true"`.

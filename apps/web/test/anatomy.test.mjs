@@ -28,7 +28,7 @@ export const REGIONS = [
   { name: 'how we got this', find: /<summary>How we got this<\/summary>/ },
   { name: 'terms on this page', find: /<summary>Terms on this page<\/summary>/, optional: true },
   { name: 'related tools', find: /<h2>Related tools<\/h2>/, optional: true },
-  { name: 'for developers and agents', find: /<summary>For developers and agents<\/summary>/ },
+  { name: 'for developers', find: /<summary>For developers<\/summary>/ },
 ];
 
 /** Every region missing or out of order on one page. */
@@ -90,7 +90,7 @@ test('the gate catches a page whose regions are out of order', () => {
   const dev = /<details class="card dev">[\s\S]*?<\/details>/.exec(html)[0];
   const howWeGot = /<details[^>]*>\s*<summary>How we got this<\/summary>/.exec(html)[0];
   const moved = html.replace(dev, '').replace(howWeGot, dev + howWeGot);
-  assert.deepEqual(anatomyProblems(moved), ['for developers and agents comes before related tools']);
+  assert.deepEqual(anatomyProblems(moved), ['for developers comes before related tools']);
 });
 
 test('the gate catches a page with no answer card', () => {

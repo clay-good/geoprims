@@ -62,7 +62,7 @@ test('the "Use with agents" page shows every client snippet and the toolsets', a
   }
   assert.match(html, /&quot;servers&quot;|"servers"/);
   for (const name of Object.keys(TOOLSETS)) assert.ok(html.includes(`<code>${name}</code>`), name);
-  assert.ok(page('').includes('href="/agents/"'));
+  assert.ok(page('').includes('Geospatial primitives'));
 });
 
 test('the privacy page says what is kept, what is sent, and what never is', () => {
@@ -94,7 +94,7 @@ test('the licenses page lists every registered dataset with its attribution', ()
 });
 
 test('every page links privacy and licenses in its footer', () => {
-  for (const route of ['/', '/tools/', '/aviation/', '/aviation/altimetry/density-altitude/', '/settings/']) {
+  for (const route of ['/', '/tools/', '/aviation/', '/aviation/altimetry/density-altitude/', '/privacy/']) {
     const html = page(route);
     assert.match(html, /<a href="\/privacy\/">Privacy<\/a>/, `${route} does not link privacy`);
     assert.match(html, /<a href="\/licenses\/">Licenses<\/a>/, `${route} does not link licenses`);

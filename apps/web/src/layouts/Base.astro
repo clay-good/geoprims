@@ -21,7 +21,7 @@ const canonicalUrl = new URL(canonical, Astro.site).href;
     <!-- The display mode is set before first paint, so no bright frame flashes (visual-theme).
          Two modes: a saved choice wins, everything else is paper, whatever the OS prefers.
          Modes that no longer exist (and the older hud/daylight names) map to their replacement. -->
-    <script is:inline>(()=>{const d=document.documentElement,old={hud:'ink',night:'ink',daylight:'paper',sunlight:'paper','high-contrast':'paper'};try{let t=localStorage.getItem('gp-theme');t=old[t]||t;d.dataset.theme=t==='ink'?'ink':'paper';if(localStorage.getItem('gp-field-mode')==='true')d.dataset.field='on'}catch{d.dataset.theme='paper'}})();</script>
+    <script is:inline>(()=>{const d=document.documentElement,old={hud:'ink',night:'ink',daylight:'paper',sunlight:'paper','high-contrast':'paper'};try{let t=localStorage.getItem('gp-theme');t=old[t]||t;d.dataset.theme=t==='ink'?'ink':'paper'}catch{d.dataset.theme='paper'}})();</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
@@ -40,7 +40,7 @@ const canonicalUrl = new URL(canonical, Astro.site).href;
       <div class="wrap">
         <a class="brand" href="/">
           <span class="name">geoprims</span>
-          <span class="what">Exact, cited geospatial and aerospace math</span>
+          <span class="what">Geospatial primitives · exact, cited calculators</span>
         </a>
         <button type="button" class="theme-toggle" data-theme-toggle>
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
@@ -52,23 +52,18 @@ const canonicalUrl = new URL(canonical, Astro.site).href;
     <footer class="site">
       <div class="wrap">
         <nav aria-label="Site">
-          <button type="button" class="palette-open" aria-keyshortcuts="/ Control+K Meta+K">Search tools <kbd aria-hidden="true">/</kbd></button>
-          <a href="/tools/">All tools</a>
-          <a href="/units/">Units</a>
-          <a href="/agents/">Agents</a>
-          <a href="/settings/">Settings</a>
-          <a href="https://github.com/clay-good/geoprims">Source</a>
+          <button type="button" class="palette-open" aria-keyshortcuts="/ Control+K Meta+K"><span aria-hidden="true">⌕</span> Search tools <kbd aria-hidden="true">/</kbd></button>
+          <a href="/tools/"><span aria-hidden="true">▦</span> All tools</a>
+          <a href="/units/"><span aria-hidden="true">↔</span> Units</a>
+          <a href="/sources/"><span aria-hidden="true">≡</span> Sources</a>
+          <a href="/methodology/"><span aria-hidden="true">✓</span> How results are checked</a>
+          <a href="https://github.com/clay-good/geoprims"><span aria-hidden="true">↗</span> GitHub</a>
         </nav>
-        <p>
-          geoprims tools are planning, engineering, and education aids. They are not certified for navigation and are not legal
-          survey determinations. Verify operational values against official sources. <a href="/disclaimer/">Full disclaimer</a>
-        </p>
-        <p>
-          Free, no ads, no tracking. Your inputs never leave your device.
-          <a href="/privacy/">Privacy</a> · <a href="/licenses/">Licenses</a> ·
-          <a href="https://github.com/clay-good/geoprims/issues/new?template=wrong-answer.yml">Wrong answer?</a>
-        </p>
-        <p class="version"><span class="chip offline" data-offline hidden></span>Version <span data-app-version>__GP_APP_VERSION__</span> · core {catalog.coreVersion} · <a href="/changelog/">changelog</a> · <a href={`/verification/${catalog.coreVersion}/`}>verification report</a> · <a href="/methodology/">how results are checked</a> · <a href="/agents/">use with agents</a></p>
+        <div class="footer-meta">
+          <p>Free, no ads, no tracking. Your inputs stay on your device.</p>
+          <p class="footer-links"><a href="/privacy/">Privacy</a><a href="/disclaimer/">Disclaimer</a><a href="/licenses/">Licenses</a><a href="https://github.com/clay-good/geoprims/issues/new?template=wrong-answer.yml">Report an issue</a></p>
+        </div>
+        <p class="version"><span class="chip offline" data-offline hidden></span>Version <span data-app-version>__GP_APP_VERSION__</span> · core {catalog.coreVersion} · <a href="/changelog/">changelog</a> · <a href={`/verification/${catalog.coreVersion}/`}>verification report</a></p>
       </div>
     </footer>
     <div class="update card" role="status" hidden>

@@ -91,9 +91,10 @@ test('the footer carries the site links and the palette', () => {
     assert.ok(footer, `${name} has a site footer`);
     const nav = /<nav aria-label="Site">([\s\S]*?)<\/nav>/.exec(footer)?.[1];
     assert.ok(nav, `${name} footer nav`);
-    for (const href of ['/tools/', '/units/', '/agents/', '/settings/', 'https://github.com/clay-good/geoprims']) {
+    for (const href of ['/tools/', '/units/', '/sources/', '/methodology/', 'https://github.com/clay-good/geoprims']) {
       assert.ok(nav.includes(`href="${href}"`), `${name} footer link ${href}`);
     }
+    assert.doesNotMatch(nav, /href="\/(agents|settings)\/"/);
     assert.match(nav, /class="palette-open"/, `${name} footer search`);
   }
 });

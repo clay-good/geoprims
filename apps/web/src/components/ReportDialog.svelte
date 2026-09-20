@@ -5,7 +5,7 @@
   import { onMount } from 'svelte';
   import { buildPayload, openState, reportText, sendState, tokenIsFresh, ISSUE_URL, LIMITS, viewportClass } from '../lib/report.js';
 
-  let { tool, args, result, onclose } = $props();
+  let { tool, args, result, unitProfile, onclose } = $props();
 
   let dialog;
   let status = $state('loading'); // loading | ready | paused | offline | sending | sent | failed
@@ -28,7 +28,7 @@
       includeInputs,
       note,
       kind,
-      display: { theme: theme(), unitProfile: 'default', viewportClass: viewportClass(innerWidth) },
+      display: { theme: theme(), unitProfile: unitProfile || 'default', viewportClass: viewportClass(innerWidth) },
       pagePath: location.pathname + location.hash,
     }),
   );

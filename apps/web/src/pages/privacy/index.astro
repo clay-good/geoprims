@@ -29,9 +29,9 @@ import { LIMITS } from '../../lib/report.js';
 
   <h2>What your browser keeps</h2>
   <p>
-    Settings you choose are stored in your browser's local storage under keys beginning <code>gp-</code>: your display
-    mode, unit profile, number format, and your recent and pinned tools. They never leave your device, and
-    <a href="/settings/">Settings</a> has a control that erases all of them. If you install the site or visit it
+    Your display mode is stored in this browser under a key beginning <code>gp-</code>. Units and number format chosen
+    inside a tool stay in that view and its permalink. You can erase local data from Search tools by typing
+    <code>&gt; erase</code>. If you install the site or visit it
     again, a service worker keeps a copy of the pages, modules, and data files so the tools work offline. That cache
     holds the site's own files, not your inputs.
   </p>
@@ -61,6 +61,7 @@ import { LIMITS } from '../../lib/report.js';
     The report endpoint does not store your IP address. To keep the form from being flooded it derives a
     daily, salted hash to count attempts, which cannot be turned back into an address and is deleted with the counters.
     Request logging is switched off on that endpoint.
+    Cloudflare's edge rate rule may record blocked requests in its security event log under Cloudflare's retention policy.
   </p>
   <p>
     Cloudflare Turnstile runs the bot check. Its script loads only while the report dialog is open, and it is the only

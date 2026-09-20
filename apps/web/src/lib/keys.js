@@ -6,7 +6,7 @@ export const SHORTCUTS = [
   ['Ctrl+K or ⌘K', 'Open the command palette, even in a text field'],
   ['?', 'Show these shortcuts'],
   ['g then h', 'Go to the home page'],
-  ['u', 'Switch to the next unit profile'],
+  ['u', 'Switch units on this tool'],
   ['Esc', 'Close the palette or this list'],
   ['↑ ↓ or Ctrl+N Ctrl+P', 'Move through palette results'],
   ['Enter', 'Open the selected result'],
@@ -83,9 +83,11 @@ export function openSheet() {
 
 /** Switches to the next unit profile and says which, in a polite live region. */
 async function cycleUnits() {
-  const { nextProfile, PROFILES, setProfile } = await import('./prefs.js');
-  const next = nextProfile();
-  setProfile(next);
+  const select = document.querySelector('.units-switch select');
+  if (!select) return;
+  const next = (select.selectedIndex + 1) % select.options.length;
+  select.selectedIndex = next;
+  select.dispatchEvent(new Event('change', { bubbles: true }));
   let toast = document.querySelector('.toast');
   if (!toast) {
     toast = document.createElement('p');
@@ -93,7 +95,7 @@ async function cycleUnits() {
     toast.setAttribute('role', 'status');
     document.body.append(toast);
   }
-  toast.textContent = `Units: ${PROFILES.find(([id]) => id === next)[1]}`;
+  toast.textContent = `Units: ${select.options[next].textContent}`;
   toast.hidden = false;
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => (toast.hidden = true), 2500);

@@ -5,18 +5,18 @@ Every page SHALL have, in order: the site header, a page header built with the `
 
 The site header SHALL contain exactly two things: on the left, the site title linking home with a one-line description of the site beside or beneath it; on the right, the light/dark control from `web/visual-theme`. It SHALL NOT be sticky, SHALL be separated from the page by a hairline rule, and SHALL carry no navigation links, no search field, and no other control.
 
-The site footer SHALL carry the utility links (Units, All tools, Agents, Settings, Source), the safety disclaimer, the privacy line, and the version line.
+The site footer SHALL carry search, catalog, units, sources, methodology, and GitHub links, plus short privacy, disclaimer, license, and version links. It SHALL NOT repeat the disclaimer text or promote agents.
 
 Page types and their bodies:
 
 | Type | Examples | Body |
 |---|---|---|
-| Home | `/` | Centered product description, one search field, the topic categories with counts and a link to `/tools/`, then recent and pinned tools when the browser has any |
+| Home | `/` | Centered product description, one search field, a working example, and the topic categories with counts and a link to `/tools/` |
 | Catalog | `/tools/` | Filter field, then every operation grouped by category and group |
 | Topic | `/aviation/` | Filter field, jump chips to each group, one card grid per group |
 | Group | `/aviation/wind/` | Filter field, card grid |
 | Tool | `/aviation/wind/runway-components/` | Safety note if operational, values and answer side by side (answer first on phones), diagram, map, "How we got this", "For developers and agents", related tools |
-| Info | `/methodology/`, `/sources/`, `/settings/` | Readable text column (at most 46 rem), tables in `.table-scroll` |
+| Info | `/methodology/`, `/sources/` | Readable text column (at most 46 rem), tables in `.table-scroll` |
 | Not found | any unknown URL | What happened, the search field, and a few popular tools |
 
 #### Scenario: New page follows the template

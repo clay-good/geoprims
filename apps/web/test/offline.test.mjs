@@ -32,7 +32,7 @@ test('the chip stays hidden until there is something to say', () => {
 });
 
 test('every page carries the chip, empty and hidden until the page runs', () => {
-  for (const path of ['index.html', 'aviation/altimetry/density-altitude/index.html', 'settings/index.html']) {
+  for (const path of ['index.html', 'aviation/altimetry/density-altitude/index.html', 'privacy/index.html']) {
     const html = readFileSync(join(web, 'dist', path), 'utf8');
     assert.match(html, /<span class="chip offline" data-offline hidden><\/span>/, path);
   }

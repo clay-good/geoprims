@@ -2,7 +2,7 @@
   // The interactive tool: schema-driven form, live answer card, permalinks.
   // Server-rendered with the worked example, so the answer is in the HTML.
   import { onMount } from 'svelte';
-  import { isPinned, numberFormat, PROFILES, profile, recordUse, setProfile, togglePin, toolOptions } from '../lib/prefs.js';
+  import { NUMBER_FORMATS, PROFILES } from '../lib/prefs.js';
   import MapCanvas from './MapCanvas.svelte';
   import { diagram } from '../lib/diagrams.js';
   import { copyText, sharePayload } from '../lib/copy.js';
@@ -13,8 +13,8 @@
   import { cameFrom, chainHref, chainState, chainTargets } from '../lib/chain.mjs';
   import { degrees, pairOf } from '../lib/coordinate.mjs';
   import { exportText, fileName, FORMATS as EXPORTS, pointsOf } from '../lib/export.mjs';
-  // `embedded` is the home page's featured copy: it leaves the page URL alone,
-  // stays out of the recent list, and links out to the tool's own page instead.
+  // `embedded` is the home page's featured copy: it leaves the page URL alone
+  // and links out to the tool's own page instead.
   let { tool, example, initial, embedded = false } = $props();
 
   const fields = Object.entries(tool.inputs.properties).filter(([k]) => k !== 'options');
@@ -34,7 +34,7 @@
   }
   /** A Field-mode step button: moves this field by `delta`, unit and all. */
   function stepField(name, delta) {
-    values[name] = stepped(values[name], delta, numberFormat());
+    values[name] = stepped(values[name], delta, localNumberFormat);
     edited();
   }
 
@@ -74,6 +74,14 @@
 
   let values = $state(Object.fromEntries(fields.map(([k]) => [k, exampleText(k)])));
   let result = $state(initial);
+  let unitProfile = $state('');
+  let localNumberFormat = $state('decimal-point');
+  let largeControls = $state(false);
+  function setLargeControls(on) {
+    largeControls = on;
+    if (on) document.documentElement.dataset.field = 'on';
+    else delete document.documentElement.dataset.field;
+  }
   let isExample = $state(true);
   let stale = $state(false);
   let copied = $state('');
@@ -137,7 +145,6 @@
 
   // The unit profile switch: shown when a result has units a profile changes (angles never change).
   const hasUnits = Object.values(tool.outputs.properties).some((o) => o['x-quantity'] && o['x-quantity'] !== 'angle');
-  let unitProfile = $state('');
   const FACTS = 6;
   let allFacts = $state(false);
   const facts = $derived(allFacts ? secondary : secondary.slice(0, FACTS));
@@ -202,9 +209,11 @@
       if (v === '') continue;
       a[k] = isList(schema) ? fromList(schema, v) : schema.type === 'number' && NUMBER.test(v) ? Number(v) : v;
     }
-    // The unit profile and number format from settings (and in the permalink).
-    const o = toolOptions();
-    if (o && tool.inputs.properties.options) a.options = o;
+    // Display choices belong to this view and travel with its permalink.
+    const o = {};
+    if (unitProfile) o.profile = unitProfile;
+    if (localNumberFormat !== 'decimal-point') o.numberFormat = localNumberFormat;
+    if (Object.keys(o).length && tool.inputs.properties.options) a.options = o;
     return a;
   }
 
@@ -218,7 +227,8 @@
     drawnArgs = a;
     stale = false;
     if (settingsOnly) return;
-    const enc = await compute.encodeLink({ i: a });
+    const { options, ...inputs } = a;
+    const enc = await compute.encodeLink(options ? { i: inputs, u: options } : { i: inputs });
     if (!enc?.ok) return;
     if (embedded) fragment = `#${enc.result.fragment}`;
     else history.replaceState(null, '', `#${enc.result.fragment}`);
@@ -369,7 +379,8 @@
     // What the keyboard covers is not on screen, however tall the window says
     // it is, so the card counts as hidden behind it too.
     const bottom = innerHeight - keyboardInset(visualViewport, innerHeight);
-    answerHidden = box.bottom < 0 || box.top > bottom;
+    const footer = document.querySelector('footer.site');
+    answerHidden = (box.bottom < 0 || box.top > bottom) && (!footer || footer.getBoundingClientRect().top > bottom);
   }
   onMount(() => {
     addEventListener('scroll', checkAnswer, { passive: true });
@@ -382,29 +393,13 @@
     };
   });
 
-  let pinned = $state(false);
-  function pin() {
-    togglePin(tool);
-    pinned = isPinned(tool.id);
-  }
-
   onMount(async () => {
-    if (!embedded) {
-      pinned = isPinned(tool.id);
-      recordUse(tool);
-    }
-    unitProfile = profile();
-    addEventListener('gp-prefs', () => {
-      unitProfile = profile();
-      if (compute) run(true);
-    });
     if (typeof WebAssembly !== 'object') {
       const { NO_WASM } = await import('../lib/messages.js');
       result = { ok: false, error: { code: 'UNSUPPORTED', message: NO_WASM } };
     }
     compute = await import('../lib/compute.js');
     if (embedded) {
-      if (toolOptions()) run(true);
       return;
     }
     const hash = location.hash.slice(1);
@@ -412,6 +407,8 @@
       const d = await compute.decodeLink(hash);
       if (d.ok && d.result.kind === 'state') {
         for (const [k] of fields) values[k] = toText(k, d.result.state.i?.[k]);
+        unitProfile = d.result.state.u?.profile ?? '';
+        localNumberFormat = d.result.state.u?.numberFormat ?? 'decimal-point';
         isExample = false;
         // A "send to" link says which tool the value came from.
         const id = d.result.state.c;
@@ -420,10 +417,6 @@
       } else if (!d.ok) {
         linkNote = d.error.code === 'UNSUPPORTED' ? d.error.message : 'This link could not be read, so the example is shown.';
       }
-    }
-    // The page was rendered in each tool's own units; show the user's settings.
-    if (!hash || hash === 'example') {
-      if (toolOptions()) run(true);
     }
   });
 </script>
@@ -494,15 +487,18 @@
       <button type="button" class="quiet" onclick={share}>{copied === 'link' ? 'Link copied ✓' : 'Share'}</button>
       <button type="button" class="quiet" onclick={() => (exportOpen = !exportOpen)} aria-expanded={exportOpen}>Download</button>
       <button type="button" class="quiet" onclick={() => copy('reference')} title="The answer with its inputs, method, sources, versions, and the notice">{copied === 'reference' ? 'Copied ✓' : 'Copy with reference'}</button>
-      <button type="button" class="quiet" onclick={() => copy('agent-call')} title="The geoprims_run call that reproduces this, for an agent or the MCP server">{copied === 'agent-call' ? 'Call copied ✓' : 'Copy agent call'}</button>
       {#if hasUnits}
         <label class="units-switch"><span class="sr-only">Units</span>
-          <select bind:value={unitProfile} onchange={() => setProfile(unitProfile)} title="Units for every tool (also in Settings)">
+          <select bind:value={unitProfile} onchange={() => run()} title="Units for this tool">
             {#each PROFILES as [id, label]}<option value={id}>{id ? label : 'Units: each tool’s own'}</option>{/each}
           </select>
         </label>
       {/if}
-      {#if !embedded}<button type="button" class="quiet star" aria-pressed={pinned} aria-label={pinned ? 'Unpin tool' : 'Pin tool'} title={pinned ? 'Pinned to your home page' : 'Pin to your home page'} onclick={pin}>{pinned ? '★' : '☆'}</button>{/if}
+      <label class="format-switch"><span class="sr-only">Number format</span>
+        <select bind:value={localNumberFormat} onchange={() => run()} title="Number format for this tool">
+          {#each NUMBER_FORMATS as [id, label]}<option value={id}>Numbers: {label}</option>{/each}
+        </select>
+      </label>
     </div>
     {#if exportOpen}
       <div class="export-menu" role="group" aria-label="Download this result as">
@@ -619,6 +615,7 @@
   <div class="actions">
     <button type="button" class="quiet" onclick={tryExample}>Try the example</button>
     <button type="button" class="quiet" onclick={clearAll}>Clear</button>
+    <label class="switch"><input type="checkbox" checked={largeControls} onchange={(e) => setLargeControls(e.currentTarget.checked)} /> Larger controls</label>
   </div>
 </form>
 </div>
@@ -658,5 +655,5 @@
   <MapCanvas {tool} args={drawnArgs} {result} {compute} />
 {/if}
 {#if reporting && ReportDialog}
-  <ReportDialog {tool} args={args()} {result} onclose={() => (reporting = false)} />
+  <ReportDialog {tool} args={args()} {result} {unitProfile} onclose={() => (reporting = false)} />
 {/if}

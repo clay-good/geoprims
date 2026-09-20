@@ -202,7 +202,7 @@ button.term:hover { color: var(--accent); }
 .chip.offline { display: inline-block; margin-inline-end: 0.6rem; padding: 0.05rem 0.45rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.85em; color: var(--muted); }
 .chip.offline[data-state='ready'] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
 
-/* A setting that is on or off, with the box beside its label, not under it. */
+/* A view option that is on or off, with the box beside its label. */
 label.switch { display: flex; gap: 0.6rem; align-items: center; }
 label.switch input { inline-size: var(--target); block-size: var(--target); min-block-size: 0; margin: 0; padding: 0; accent-color: var(--accent); }
 
@@ -286,8 +286,6 @@ label:has(textarea) { grid-column: 1 / -1; }
 button { inline-size: auto; cursor: pointer; border-color: var(--accent); color: var(--accent); background: transparent; }
 button.quiet { border-color: var(--line); color: var(--text); background: var(--surface); padding-inline: 0.9rem; font-size: 0.9rem; transition: border-color 120ms, color 120ms; }
 button.quiet:hover { border-color: var(--accent); color: var(--accent); }
-button.quiet.star { font-size: 1.15rem; line-height: 1; min-inline-size: var(--target); }
-button.quiet.star[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); }
 button.quiet.more { margin-block-start: 0.5rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-start: 1rem; }
 .chip { font-size: 0.8rem; color: var(--muted); }
@@ -304,11 +302,19 @@ details.card[open] { padding-block-end: 1rem; }
 .tools li:hover a { color: var(--accent); }
 .tools a::after { content: ''; position: absolute; inset: 0; }
 .tools p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
-footer.site { border-block-start: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; padding-block: 2rem; }
+footer.site { border-block-start: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; padding-block: 1.5rem 2rem; }
 footer.site a { color: var(--muted); }
-footer.site nav { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-block-end: 1rem; }
-footer.site nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
-footer.site nav a:hover { color: var(--accent); text-decoration: underline; }
+footer.site nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: 1.25rem; }
+footer.site nav a, footer.site nav button { display: inline-flex; align-items: center; gap: 0.45rem; min-block-size: var(--target); padding: 0.4rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); text-decoration: none; font: inherit; font-size: 0.9rem; cursor: pointer; }
+footer.site nav a:hover, footer.site nav button:hover { border-color: var(--accent); color: var(--accent); }
+footer.site nav [aria-hidden='true']:first-child { display: inline-grid; place-items: center; inline-size: 1.2rem; color: var(--accent); font: 600 1.1rem var(--mono); }
+footer.site nav kbd { margin-inline-start: 0.3rem; }
+.footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; align-items: baseline; border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
+.footer-meta p { margin: 0; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 0.8rem; }
+.footer-links a { text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+footer.site .version { margin-block: 0.8rem 0; font-size: 0.8rem; }
 .notice { font-size: 0.85rem; color: var(--muted); }
 .safety { display: flex; gap: 0.5rem; align-items: baseline; margin: 0 0 1rem; padding: 0.6rem 0.9rem; border-radius: var(--radius); background: color-mix(in srgb, var(--caution) 8%, var(--surface)); border: 1px solid color-mix(in srgb, var(--caution) 25%, var(--line)); color: var(--text); font-size: 0.88rem; }
 .answer-bar { display: none; }
@@ -373,11 +379,6 @@ dialog.shortcuts dl { display: grid; grid-template-columns: max-content 1fr; gap
 dialog.shortcuts dt { font-family: var(--mono); color: var(--accent); }
 dialog.shortcuts dd { margin: 0; }
 dialog.shortcuts button { min-block-size: var(--target); padding-inline: 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
-form.settings { display: grid; gap: 0.5rem; max-inline-size: 32rem; }
-form.settings label { display: grid; gap: 0.25rem; font-weight: 600; }
-form.settings select, .settings-actions button { min-block-size: var(--target); background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
-.settings-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.settings-actions button { padding-inline: 1rem; }
 .toast { position: fixed; inset-block-end: 1rem; inset-inline-start: 50%; transform: translateX(-50%); margin: 0; z-index: 11; }
 .toast[hidden] { display: none; }
 /* Map canvas. */
@@ -537,4 +538,4 @@ label.invalid input, label.invalid select, label.invalid textarea { border-color
 .facts dd .copy-row:focus-visible { outline: 2px solid var(--focus); }
 .facts .copied { font: 500 0.8rem var(--sans); color: var(--accent); }
 
-.units-switch select { inline-size: auto; margin: 0; min-block-size: var(--target); border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.9rem; padding-inline: 0.6rem; max-inline-size: 15rem; }
+.units-switch select, .format-switch select { inline-size: auto; margin: 0; min-block-size: var(--target); border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.9rem; padding-inline: 0.6rem; max-inline-size: 15rem; }

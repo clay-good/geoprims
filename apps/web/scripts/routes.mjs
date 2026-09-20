@@ -30,7 +30,6 @@ export const FIXED = new Map([
   ['/quality/', 'trust'],
   ['/licenses/', 'trust'],
   ['/privacy/', 'trust'],
-  ['/settings/', 'app'],
   ['/offline/', 'app'],
 ]);
 

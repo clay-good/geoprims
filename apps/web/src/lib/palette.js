@@ -8,7 +8,7 @@
 // ("density altitude 5000 ft 30C 29.80") offers the top tool filled in.
 import { detect, search } from './compute.js';
 import { openSheet, setSingleKeys, singleKeysOn } from './keys.js';
-import { clearRecents, eraseLocalData, pins, PROFILES, recents, setProfile } from './prefs.js';
+import { eraseLocalData } from './prefs.js';
 
 const LIMIT = 8;
 
@@ -33,10 +33,7 @@ function actions() {
     ...MODES.map(([mode, label]) => ({ title: `Display: ${label}`, summary: 'Change the display mode', words: `theme mode display color colour dark light ${mode}`, run: () => setDisplay(mode) })),
     { title: 'Show keyboard shortcuts', summary: 'Or press ?', words: 'help keys keyboard shortcuts', run: openSheet },
     { title: on ? 'Turn single-key shortcuts off' : 'Turn single-key shortcuts on', summary: '/, ?, and g h; Ctrl+K always works', words: 'keys keyboard shortcuts single', run: () => setSingleKeys(!on) },
-    { title: 'Erase all local data', summary: 'Settings, recent and pinned tools, and offline copies on this device', words: 'erase clear reset delete storage offline cache privacy data', run: eraseLocalData },
-    ...PROFILES.map(([id, label]) => ({ title: `Units: ${label}`, summary: 'Unit profile for every tool', words: `units unit profile ${id}`, run: () => setProfile(id) })),
-    { title: 'Clear recent tools', summary: 'Pinned tools stay', words: 'clear recent history', run: clearRecents },
-    page('Open settings', '/settings/', 'settings preferences options units'),
+    { title: 'Erase all local data', summary: 'Display choice and offline copies on this device', words: 'erase clear reset delete storage offline cache privacy data', run: eraseLocalData },
     page('Go to methodology', '/methodology/', 'how checked verification'),
     page('Go to changelog', '/changelog/', 'changes history results'),
     page('Go to sources', '/sources/', 'references standards citations'),
@@ -126,16 +123,9 @@ function render() {
 async function update() {
   const query = input.value.trim();
   if (!query) {
-    // Pinned tools first, then recent ones.
-    const pinned = pins();
-    const seen = new Set(pinned.map((p) => p.id));
-    const recent = recents().filter((r) => !seen.has(r.id)).slice(0, LIMIT);
-    results = [
-      ...pinned.map((p, k) => ({ ...p, summary: 'Pinned', head: k === 0 ? 'Pinned tools.' : null, headDetail: '' })),
-      ...recent.map((r, k) => ({ ...r, summary: 'Recent', head: k === 0 ? 'Recent tools.' : null, headDetail: '' })),
-    ];
-    active = results.length ? 0 : -1;
-    status.textContent = results.length ? `${pinned.length} pinned and ${recent.length} recent tools` : '';
+    results = [];
+    active = -1;
+    status.textContent = 'Type a tool, topic, or value to search';
     return render();
   }
   if (query.startsWith('>')) {

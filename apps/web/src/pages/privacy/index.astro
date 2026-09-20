@@ -8,10 +8,9 @@ import { LIMITS } from '../../lib/report.js';
 
   <h2>What runs where</h2>
   <p>
-    Every calculation runs in your browser, in WebAssembly built from the same Rust code the
-    <a href="/agents/">local MCP server</a> runs. The site is a set of static files. There is no calculation on a
-    server, so there is nothing for a server to see: the numbers you type, the coordinates you paste, and the links
-    you make stay on your device.
+    Calculations run in your browser using the same Rust WebAssembly modules as the{' '}
+    <a href="/agents/">local MCP server</a>. No calculation runs on a server. The values you enter stay on your device
+    unless you choose to include them in a problem report.
   </p>
 
   <h2>What we do not collect</h2>
@@ -30,7 +29,7 @@ import { LIMITS } from '../../lib/report.js';
   <h2>What your browser keeps</h2>
   <p>
     Your display mode is stored in this browser under a key beginning <code>gp-</code>. Units and number format chosen
-    inside a tool stay in that view and its permalink. You can erase local data from Search tools by typing
+    inside a tool stay in that view and its permalink. You can erase local data from Search tools by typing{' '}
     <code>&gt; erase</code>. If you install the site or visit it
     again, a service worker keeps a copy of the pages, modules, and data files so the tools work offline. That cache
     holds the site's own files, not your inputs.
@@ -65,7 +64,7 @@ import { LIMITS } from '../../lib/report.js';
   </p>
   <p>
     Cloudflare Turnstile runs the bot check. Its script loads only while the report dialog is open, and it is the only
-    third-party code this site ever loads. See
+    third-party code this site ever loads. See{' '}
     <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.
   </p>
 
@@ -77,7 +76,7 @@ import { LIMITS } from '../../lib/report.js';
 
   <h2>Changes</h2>
   <p>
-    This page describes what the code does, and it changes when the code does. See the
+    This page describes what the code does, and it changes when the code does. See the{' '}
     <a href="/changelog/">changelog</a>, or read the <a href="https://github.com/clay-good/geoprims">source</a>.
   </p>
 </Base>

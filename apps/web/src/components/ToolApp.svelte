@@ -579,7 +579,7 @@
   {#if pair}
     <div class="coordinate-field">
       <label>
-        <span class="label-text">Paste a coordinate<span class="optional"> any notation</span></span>
+        <span class="label-text">Paste a coordinate{' '}<span class="optional">any notation</span></span>
         <input
           type="text"
           inputmode="text"

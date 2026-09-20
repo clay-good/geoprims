@@ -70,6 +70,17 @@ test('the known-issues page is published', () => {
   assert.match(page('/known-issues/'), /<h1>Known issues<\/h1>/);
 });
 
+test('prose does not join words to inline links or code', () => {
+  for (const file of htmlFiles(dist)) {
+    const html = readFileSync(file, 'utf8');
+    const main = html.split('<main class="wrap">')[1]?.split('</main>')[0] ?? '';
+    assert.doesNotMatch(main, /[A-Za-z0-9]<(?:a|code)\b/, file.slice(dist.length));
+    assert.doesNotMatch(main, /<\/(?:a|code)>[A-Za-z0-9]/, file.slice(dist.length));
+    assert.doesNotMatch(main, /Paste a coordinate<span/, file.slice(dist.length));
+    assert.doesNotMatch(main, /<\/a><span class="catalog-count">/, file.slice(dist.length));
+  }
+});
+
 const ALLOWED_LD = new Set(['WebApplication', 'BreadcrumbList', 'CollectionPage', 'Article', 'Dataset']);
 
 test('structured data: only allowlisted JSON-LD types, valid, with < escaped', () => {
@@ -242,12 +253,9 @@ test('the site serves byte-identical Wasm modules, not a stale copy', () => {
   assert.ok(modules.length >= 10, `only ${modules.length} modules`);
 });
 
-test('the search works with JavaScript off', () => {
-  // ux/glanceable-results "Glanceable home page": one prominent search box.
-  // With no script it is a form that lands on the catalog, where the query is
-  // in the URL; with a script, submitting opens the palette instead. The
-  // catalog itself needs the script to narrow the list, which is why the
-  // fallback lands on the full list rather than a filtered one.
+test('home and 404 search show suggestions with JavaScript and a catalog link without it', () => {
+  // The privacy CSP blocks form submission without JavaScript, so the no-script
+  // path is an ordinary catalog link. No query is sent to the server.
   for (const path of ['', '404']) {
     const html = path === '404' ? readFileSync(join(dist, '404.html'), 'utf8') : page('');
     const form = /<form class="hero-search"[^>]*>[\s\S]*?<\/form>/.exec(html)?.[0];
@@ -258,7 +266,8 @@ test('the search works with JavaScript off', () => {
     if (path === '404') assert.match(form, /<label class="sr-only"[^>]*>Search tools<\/label>/, '404: the field has no label');
     else assert.match(html, /<label class="hero-label" for="home-q">What do you need to calculate\?<\/label>/, 'home: the field has no visible label');
     assert.match(form, /<button type="submit"/, `${path || 'home'}: nothing submits it`);
+    assert.match(html, /id="home-results"/, `${path || 'home'}: no suggestion list`);
+    assert.match(html, /<noscript><p>Search needs JavaScript\. <a href="\/tools\/">Browse all tools<\/a>\.<\/p><\/noscript>/, `${path || 'home'}: no catalog fallback`);
   }
-  // The catalog reads the query the form sends.
-  assert.match(readFileSync(join(web, 'src/lib/filter.js'), 'utf8'), /new URLSearchParams\(location\.search\)\.get\('q'\)/);
+  assert.match(readFileSync(join(web, 'src/layouts/Base.astro'), 'utf8'), /wireHomeSearch\(palette\)/);
 });

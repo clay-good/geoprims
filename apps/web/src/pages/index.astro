@@ -36,6 +36,7 @@ const TRY = [
       <ul id="home-results" class="home-results" role="listbox" aria-label="Matching tools" hidden></ul>
       <p class="sr-only" id="home-search-status" role="status" aria-live="polite"></p>
     </div>
+    <noscript><p>Search needs JavaScript. <a href="/tools/">Browse all tools</a>.</p></noscript>
     <p class="chips" aria-label="Examples to try">
       <span class="chips-label">Try</span>
       {TRY.map(([label, query]) => <button type="button" class="chip-button" data-palette={query}>{label}</button>)}

@@ -34,7 +34,7 @@ const jsonld = [collection('All geoprims tools', '/tools/', listed), breadcrumbs
   {domains.map(({ domain, title, blurb, byGroup }) => (
     <section class="catalog-section" data-group>
       <h2 id={domain}>
-        <a href={route(domain)}>{title}</a>
+        <a href={route(domain)}>{title}</a>{' '}
         <span class="catalog-count">{byGroup.reduce((n, [, tools]) => n + tools.length, 0)}</span>
       </h2>
       <p class="notice">{blurb}</p>

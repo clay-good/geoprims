@@ -1,6 +1,6 @@
 # September 20, 2026 deployment state
 
-The source-built early release is deployed only at the noindex preview URL, `https://geoprims-preview.hi-6b2.workers.dev/`. The public `geoprims.com` site is not deployed yet. The report Worker is deployed with `REPORTS_ENABLED=false`; the custom domain has no public DNS until the site is deployed.
+An earlier build is deployed only at the noindex preview URL, `https://geoprims-preview.hi-6b2.workers.dev/`. The current worktree is available locally and has not been deployed. The public `geoprims.com` site is not deployed. The report Worker has `REPORTS_ENABLED=false`; the custom domain has no public DNS until the site is deployed.
 
 ## Verified today
 
@@ -9,13 +9,15 @@ The source-built early release is deployed only at the noindex preview URL, `htt
 | Rust and Wasm build | Passed: 12 modules from pinned Rust 1.98.0 and Binaryen 132 |
 | Catalog build | Passed: 75 stable operations, 95 experimental operations |
 | Web build | Passed: 291 pages, 159 indexable, CSP and security headers, 6.51 MB compressed offline release |
-| Web tests | 311 passed |
-| Core tests | Passed locally; the full JavaScript suite passed with 172 tests and 1 platform skip after selecting the Rust toolchain |
+| Web tests | 312 passed after the readability changes; final report-dialog build and 33 focused checks passed |
+| Core tests | Rust passed locally; the full JavaScript suite passed all 173 tests with the pinned rustup toolchain selected |
 | Preview HTTP | 200, noindex, CSP, HSTS, no cookie, and expected cache headers |
-| D1 | Remote migration applied; report tables present |
+| D1 | Remote migration applied; `wrangler d1 migrations list --remote` reported no pending migrations |
 | Turnstile | Managed widget scoped to `geoprims.com`, no pre-clearance; secrets stored only in Cloudflare |
-| Report Worker | Deployed on `/api/reports*` with daily cron, logging off, and kill switch off |
+| Report Worker | Deployed on `/api/reports*` with daily cron, logging off, kill switch off, and both secret names present |
 | Cloudflare rate rule | Active: exact `/api/reports` path, IP counted, 10 requests per 10 seconds, 10-second block; Bot Fight Mode off |
+| MCP package | Local build and npm package dry run passed: 241 files, 5.82 MB; nothing published |
+| MCP evaluation | 637 tasks across 9 domains: 95.4% top-1 selection, 99.8% top-3 selection, 94.8% answered |
 
 ## Before public deployment
 

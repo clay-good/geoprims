@@ -114,8 +114,9 @@
 <dialog bind:this={dialog} class="report" aria-labelledby="report-title" onclose={onclose}>
   <h2 id="report-title">Report a problem</h2>
   <p>
-    This sends the tool, its version, the inputs and results shown below, and your note to geoprims. Nothing else: no
-    account, no address, no device details. A Cloudflare bot check runs only while this dialog is open.
+    A report includes the tool and version, your note, display choices, and a broad screen-size class. You choose whether
+    to include inputs and results. When reporting is available, review the full payload below before sending; Cloudflare
+    loads a bot check then.
   </p>
 
   {#if status === 'paused'}
@@ -140,7 +141,7 @@
       </label>
       <label>
         Note (optional)
-        <textarea bind:value={note} maxlength={LIMITS.noteChars} rows="3" placeholder="Expected 7,900 ft per the POH chart"></textarea>
+        <textarea bind:value={note} maxlength={LIMITS.noteChars} rows="3" placeholder="What did you expect to see?"></textarea>
         <span class="help" aria-live="polite">{note.length} / {LIMITS.noteChars}</span>
       </label>
       <label class="check"><input type="checkbox" bind:checked={includeInputs} /> Include my inputs and results</label>

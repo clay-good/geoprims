@@ -1,17 +1,17 @@
 # geoprims
 
-**Geospatial and aerospace primitives.** Geodesy, navigation, aviation, drone, surveying, spatial-indexing, and terrain math, exact and cited, running entirely on your device.
+**Geospatial and aerospace primitives.** Geodesy, navigation, aviation, drone, surveying, spatial-indexing, and terrain math, with cited methods that run on your device.
 
-- **For humans:** a fast static website at geoprims.com with a clean, minimal design and a live 2D map, 3D globe, and diagram canvas that draws, and where it helps animates, every result.
-- **For agents:** a local MCP server that runs the exact same calculators. Clone a release tag and run `node mcp/server.mjs`, with zero dependencies and no network; `npx -y @geoprims/mcp` will also work once published. Setup: [mcp/README.md](mcp/README.md).
+- **For humans:** a static website with search, answer-first calculators, cited methods, and views where they help explain a result. The public domain is not live yet.
+- **For agents:** a local MCP server that runs the same calculators. Build from source and run `node mcp/server.mjs`; it has no npm dependencies or network access. Setup: [mcp/README.md](mcp/README.md). A tagged release and npm package are planned.
 
-No ads, no accounts, no tracking, no server-side compute. Inputs never leave the device.
+No ads, accounts, tracking, or server-side calculation. Inputs stay on your device unless you choose to send a problem report.
 
-> **Status:** Phase 0 (platform) in progress. No tools are usable yet. The specs are in [OpenSpec](https://github.com/Fission-AI/OpenSpec) format, and the research behind them is in `docs/research/`. See [Progress](#progress) for what is built.
+> **Status:** The catalog has 170 operations; 75 meet the stable verification bar and 95 are labeled experimental. An earlier build is available on a noindex preview; the current build is local, and `geoprims.com` remains unpublished. The report endpoint is configured but paused until its live checks pass. See [release status](docs/launch/deployment-2026-09-20.md) and [progress](#progress).
 
 ## What's specified
 
-Planned inventory (targets from the specs; the live site will count only tools that have passed verification):
+Planned inventory (targets from the specs; these are not current build counts):
 
 | Domain | Operations | Tool ids | Examples |
 |---|---|---|---|
@@ -27,22 +27,22 @@ Planned inventory (targets from the specs; the live site will count only tools t
 | Units | 22 | 170 | Exact unit conversions (knots, nautical miles, inHg, US survey foot as legacy) |
 | **Total** | **514** | **834** | |
 
-An *operation* is a distinct calculation with its own test vectors. A *tool id* is anything you can open or call, including allow-listed conversion pairs built from operations (for example `dms-to-mgrs`). Search-friendly slugs such as `crosswind-calculator` are aliases and are not counted. About 300 tool pages are indexable. The rest open as presets of their parent tool, so search engines never see near-duplicates. Public counts include only tools that have passed the stable verification bar.
+An *operation* is a distinct calculation with its own test vectors. A *tool id* is anything you can open or call, including allow-listed conversion pairs built from operations (for example `dms-to-mgrs`). Search-friendly slugs such as `crosswind-calculator` are aliases and are not counted. The current build has 291 pages, of which 159 are indexable. The site counts stable and experimental operations separately.
 
-**Launch first, breadth second.** About 30 hero tools for pilots, drone operators, surveyors, and developers ship first, each reviewed, glance-tested, and mobile-gated ([launch plan](openspec/changes/plan-launch-and-value-proof/design.md)).
+**Launch first, breadth second.** The [launch plan](openspec/changes/plan-launch-and-value-proof/design.md) sets review, usability, and mobile gates for the hero tools. Those human checks are still open.
 
 ## Principles the specs enforce
 
 - **One calculator, two surfaces.** A Rust → WebAssembly core. The website and the MCP server load byte-identical modules and return byte-identical results.
-- **Reference accuracy.** Karney geodesics (not haversine by default), GeographicLib/PROJ/H3/S2/NOAA differential tests, and golden vectors from authoritative sources. A verification report is published with every release.
+- **Reference checks.** Stable tools have cited examples and independent comparisons, including GeographicLib, PROJ, H3, and NOAA where relevant. The build includes a versioned verification report.
 - **Explicit assumptions.** Datum realizations, epochs, height references, true vs magnetic, and rules of thumb vs exact values all surface as named warnings.
 - **Honest time-sensitivity.** Magnetic models enforce their validity windows. NGS 2022 datums are labeled beta until adopted. FAA Part 108 is labeled "Proposed".
-- **Private by construction.** Permalinks keep inputs in the URL fragment. The only network requests are same-origin static assets and coarse (≥ 1°) data tiles, plus a problem report if you choose to send one.
+- **Private by construction.** Permalinks keep inputs in the URL fragment. Files load from the site's origin; Cloudflare Turnstile loads only when you open the report dialog. A report is sent only when you choose to send it.
 - **Glanceable.** Every tool opens with a real worked example and puts the answer first in a plain sentence ("Density altitude is 7,932 ft, about 2,900 ft higher than the field"), next to the rule of thumb and its error.
-- **Show your work.** Every result has a "How we got this" panel with the formula using your numbers, cited sources with edition and section, assumptions, limitations, and a last-verified date. CI fails if a tool cites a superseded edition or an expired model.
-- **Report a problem.** One button on every tool sends the exact inputs, outputs, and build to a small Cloudflare D1 inbox, after you preview the payload. There are no IPs, no accounts, and a public known-issues page.
-- **Field-ready.** 48 px targets, numeric keypads that work, and one light/dark control in the header. It works offline and on a 320 px screen.
-- **Accessible.** WCAG 2.2 AA in every theme. Audio is off by default. Reduced motion is respected.
+- **Show your work.** Tool pages explain the method, cite sources, and state assumptions and limits. Where applicable, the explanation substitutes your values into the formula. CI checks source editions and model dates.
+- **Report a problem.** Every tool has a report dialog that previews its payload. The Cloudflare D1 endpoint is paused until live testing on the public domain passes; the dialog offers a GitHub issue link in the meantime.
+- **Field layout.** The site has 48 px controls, a light/dark toggle, offline files, and layouts designed for 320 px screens. Practitioner field testing is still open.
+- **Accessibility.** Controls have labels and keyboard paths, and reduced motion is respected. A full WCAG 2.2 AA review is still open.
 
 ## Build order
 

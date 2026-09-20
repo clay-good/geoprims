@@ -440,7 +440,8 @@ section.client .where { margin: 0; color: var(--muted); font-size: 0.9rem; }
 }
 .masthead h1 { font-size: clamp(1.9rem, 1.2rem + 3vw, 2.9rem); line-height: 1.08; letter-spacing: -0.025em; margin-inline: auto; max-inline-size: 18ch; }
 .masthead .purpose { font-size: 1.05rem; margin: 1rem auto 0; max-inline-size: 54ch; }
-.hero-search { display: flex; align-items: center; justify-content: space-between; gap: 1rem; inline-size: min(40rem, 100%); min-block-size: 58px; margin: 1.75rem auto 0; padding-inline: 1.1rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--muted); font-size: 1rem; text-align: start; }
+.masthead .hero-label { display: block; margin-block-start: 1.5rem; font-weight: 600; }
+.hero-search { display: flex; align-items: center; justify-content: space-between; gap: 1rem; inline-size: min(40rem, 100%); min-block-size: 58px; margin: 0.5rem auto 0; padding-inline: 1.1rem 0.7rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--muted); font-size: 1rem; text-align: start; }
 .hero-search:hover, .hero-search:focus-visible { border-color: var(--accent); color: var(--text); }
 .hero-search .hero-search-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hero-search input { flex: 1; min-inline-size: 0; margin: 0; padding-inline: 0; border: 0; background: none; color: var(--text); font-family: var(--sans); font-size: 1rem; }
@@ -448,6 +449,13 @@ section.client .where { margin: 0; color: var(--muted); font-size: 0.9rem; }
 .hero-search input:focus-visible { outline: none; }
 .hero-search .hero-search-go { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; inline-size: auto; margin: 0; padding-inline: 0.8rem; border-color: var(--line); color: var(--muted); background: var(--bg); font-size: 0.9rem; }
 .hero-search .hero-search-go:hover { border-color: var(--accent); color: var(--accent); }
+.hero-search .hero-search-go svg { display: none; inline-size: 18px; block-size: 18px; }
+@media (max-width: 30rem) {
+  .hero-search .hero-search-go { inline-size: var(--target); padding: 0; justify-content: center; }
+  .hero-search .hero-search-go svg { display: block; }
+  .hero-search .hero-search-go span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hero-search .hero-search-go kbd { display: none; }
+}
 .hero-search kbd { font-family: var(--mono); font-size: 0.8em; border: 1px solid var(--line); border-radius: 4px; padding: 0.1em 0.45em; flex: none; }
 .masthead .chips { justify-content: center; }
 

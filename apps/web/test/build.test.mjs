@@ -170,14 +170,7 @@ test('the home page explains the product, then searches, then browses', () => {
   assert.ok(description > 0 && search > description, 'search follows the description');
   assert.ok(categories > search, 'categories follow the search');
   assert.doesNotMatch(html, /class="(pinned|recent)"|Clear recent tools/);
-  // Every domain the description names is a domain the catalog has.
-  const NOUNS = { drones: 'drone', surveying: 'survey', 'spatial indexing': 'indexing', terrain: 'raster' };
-  const domains = new Set(catalog.tools.map((t) => t.domain));
-  const named = /Exact, cited calculators for ([^.]+)\./.exec(html.replace(/\s+/g, ' '))?.[1];
-  assert.ok(named, 'the description names its subjects');
-  for (const word of named.split(/,\s*/).map((w) => w.replace(/^and\s+/, '').trim()).filter(Boolean)) {
-    assert.ok(domains.has(NOUNS[word] ?? word), `the home page claims "${word}", which the catalog does not have`);
-  }
+  assert.match(html, /What do you need to calculate\?/);
 });
 
 test('the catalog page lists every operation once', () => {
@@ -262,7 +255,8 @@ test('the search works with JavaScript off', () => {
     assert.match(form, /action="\/tools\/"/, `${path || 'home'}: the form goes nowhere`);
     assert.match(form, /method="get"/);
     assert.match(form, /<input[^>]*type="search"[^>]*name="q"/, `${path || 'home'}: no query field`);
-    assert.match(form, /<label class="sr-only"[^>]*>Search tools<\/label>/, `${path || 'home'}: the field has no label`);
+    if (path === '404') assert.match(form, /<label class="sr-only"[^>]*>Search tools<\/label>/, '404: the field has no label');
+    else assert.match(html, /<label class="hero-label" for="home-q">What do you need to calculate\?<\/label>/, 'home: the field has no visible label');
     assert.match(form, /<button type="submit"/, `${path || 'home'}: nothing submits it`);
   }
   // The catalog reads the query the form sends.

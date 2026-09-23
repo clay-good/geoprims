@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "3bf0c5fa2ae3b1d1",
+    "hash": "6f6fffbb51c5175f",
     "lastmod": "2026-09-23"
   },
   "/accuracy/": {
@@ -8,7 +8,7 @@
     "lastmod": "2026-09-23"
   },
   "/agents/": {
-    "hash": "b13c1584df859966",
+    "hash": "7be349b297032e37",
     "lastmod": "2026-09-23"
   },
   "/aviation/": {
@@ -96,7 +96,7 @@
     "lastmod": "2026-09-23"
   },
   "/changelog/": {
-    "hash": "12b92f925db0d901",
+    "hash": "d93f39dabaf9525d",
     "lastmod": "2026-09-23"
   },
   "/disclaimer/": {
@@ -129,6 +129,14 @@
   },
   "/drone/photogrammetry/gsd/": {
     "hash": "39e23e193ca82328",
+    "lastmod": "2026-09-23"
+  },
+  "/drone/photogrammetry/terrain-overlap/": {
+    "hash": "b116cdfa77259420",
+    "lastmod": "2026-09-23"
+  },
+  "/drone/photogrammetry/trigger/": {
+    "hash": "24371c56cbdafe2a",
     "lastmod": "2026-09-23"
   },
   "/drone/power/": {
@@ -656,7 +664,7 @@
     "lastmod": "2026-09-23"
   },
   "/methodology/": {
-    "hash": "371ac6a3a02bc4d8",
+    "hash": "a070065d887c1bb8",
     "lastmod": "2026-09-23"
   },
   "/navigation/": {
@@ -804,7 +812,7 @@
     "lastmod": "2026-09-23"
   },
   "/quality/": {
-    "hash": "950261ede5512b17",
+    "hash": "60039b8b222be5c2",
     "lastmod": "2026-09-23"
   },
   "/raster/": {
@@ -828,7 +836,7 @@
     "lastmod": "2026-09-23"
   },
   "/sources/": {
-    "hash": "94e31e6fc6d2d6dd",
+    "hash": "04ead45e4c24ec91",
     "lastmod": "2026-09-23"
   },
   "/survey/": {
@@ -948,7 +956,7 @@
     "lastmod": "2026-09-23"
   },
   "/tools/": {
-    "hash": "03f743c905838b3c",
+    "hash": "1a85cd2bc4dd8bae",
     "lastmod": "2026-09-23"
   },
   "/units/": {
@@ -1136,7 +1144,7 @@
     "lastmod": "2026-09-19"
   },
   "/verification/0.1.0/": {
-    "hash": "0f75d8d7b89b2cee",
+    "hash": "814d9db233ec7781",
     "lastmod": "2026-09-23"
   }
 }

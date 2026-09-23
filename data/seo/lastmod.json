@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "dcafabe7bc8bebb2",
+    "hash": "579ca0082edf0952",
     "lastmod": "2026-09-23"
   },
   "/accuracy/": {
@@ -172,40 +172,40 @@
     "lastmod": "2026-09-23"
   },
   "/geodesy/": {
-    "hash": "62dbab55a0bf257d",
-    "lastmod": "2026-09-22"
+    "hash": "a993018b7e685dd4",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/datum/": {
-    "hash": "ca006f65087b9459",
-    "lastmod": "2026-09-22"
+    "hash": "1aae9f004539f625",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/datum/helmert/": {
     "hash": "497f9c0fefb5b3af",
     "lastmod": "2026-09-23"
   },
   "/geodesy/datum/itrf/": {
-    "hash": "8100ee9d90c45315",
+    "hash": "0a473f8deb0e0835",
     "lastmod": "2026-09-23"
   },
   "/geodesy/datum/legacy/": {
-    "hash": "b6314cda8bf389b8",
+    "hash": "62843e95476e6f45",
     "lastmod": "2026-09-23"
   },
   "/geodesy/datum/nad83/": {
-    "hash": "021458a33257bfe6",
+    "hash": "1d8de41b0591c19b",
     "lastmod": "2026-09-23"
   },
   "/geodesy/datum/nadcon5/": {
-    "hash": "fe05185426b04580",
+    "hash": "de874496fdd3e38c",
     "lastmod": "2026-09-23"
   },
   "/geodesy/datum/plate-motion/": {
-    "hash": "e29c4a884c70c57c",
+    "hash": "4a97d604861f31b0",
     "lastmod": "2026-09-23"
   },
   "/geodesy/ellipsoid/": {
-    "hash": "c77be2b8aee4ca62",
-    "lastmod": "2026-09-22"
+    "hash": "155e9caed2bd7d22",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/ellipsoid/auxiliary-latitude/": {
     "hash": "8dddf193868ce0ac",
@@ -220,8 +220,8 @@
     "lastmod": "2026-09-23"
   },
   "/geodesy/frame/": {
-    "hash": "3ddf50cdc61769dc",
-    "lastmod": "2026-09-22"
+    "hash": "39fbeafda9b3eddf",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/frame/ecef-to-geodetic/": {
     "hash": "2cb6adabcafb19f2",
@@ -240,15 +240,15 @@
     "lastmod": "2026-09-23"
   },
   "/geodesy/geoid/": {
-    "hash": "78866d439e62b7ba",
-    "lastmod": "2026-09-22"
+    "hash": "8ec5ca350127b6a6",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/geoid/geoid-height/": {
-    "hash": "9e8825ce1a0b4e1d",
+    "hash": "8fe6535b6ddb961b",
     "lastmod": "2026-09-23"
   },
   "/geodesy/grid-ref/": {
-    "hash": "b813c49c85bf847a",
+    "hash": "c408f4ff1e238d0c",
     "lastmod": "2026-09-23"
   },
   "/geodesy/grid-ref/gars-forward/": {
@@ -276,32 +276,32 @@
     "lastmod": "2026-09-23"
   },
   "/geodesy/grid-ref/mgrs-forward/": {
-    "hash": "df8ee5f486c950ad",
+    "hash": "11236834f79b7f61",
     "lastmod": "2026-09-23"
   },
   "/geodesy/grid-ref/mgrs-inverse/": {
-    "hash": "f015f84951a8b0c0",
+    "hash": "76330b8efa93e222",
     "lastmod": "2026-09-23"
   },
   "/geodesy/grid-ref/usng-forward/": {
-    "hash": "8336ac1dcdd5f04b",
+    "hash": "fb736e36b006c366",
     "lastmod": "2026-09-23"
   },
   "/geodesy/grid-ref/usng-inverse/": {
-    "hash": "b81287b59b0a1218",
+    "hash": "a9e85c03eef70bd5",
     "lastmod": "2026-09-23"
   },
   "/geodesy/height/": {
-    "hash": "0d56c8a1459f75fe",
-    "lastmod": "2026-09-22"
+    "hash": "a628b2105b6df701",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/height/convert/": {
-    "hash": "32d57cd1888b9af4",
+    "hash": "d01ec290b2d06672",
     "lastmod": "2026-09-23"
   },
   "/geodesy/magnetic/": {
-    "hash": "0e352bb76705a36f",
-    "lastmod": "2026-09-22"
+    "hash": "0f2a91249c4220a0",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/magnetic/declination/": {
     "hash": "2e78aa2bf2801886",
@@ -316,8 +316,8 @@
     "lastmod": "2026-09-23"
   },
   "/geodesy/parse/": {
-    "hash": "82df6a811bc7b97b",
-    "lastmod": "2026-09-22"
+    "hash": "151a86554fcd891f",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/parse/angle-arithmetic/": {
     "hash": "17164034324cee96",
@@ -336,35 +336,35 @@
     "lastmod": "2026-09-23"
   },
   "/geodesy/projection/": {
-    "hash": "22111e5592c9272b",
-    "lastmod": "2026-09-22"
+    "hash": "7a2ac47bf3ba3886",
+    "lastmod": "2026-09-23"
   },
   "/geodesy/projection/arc-to-chord/": {
     "hash": "6dd22e9531ae30a3",
     "lastmod": "2026-09-23"
   },
   "/geodesy/spcs/": {
-    "hash": "fe36991d9b3a2e4d",
+    "hash": "41533887b3218ece",
     "lastmod": "2026-09-23"
   },
   "/geodesy/spcs/spcs83-forward/": {
-    "hash": "e8e00a9861feef53",
+    "hash": "a0e884979520b179",
     "lastmod": "2026-09-23"
   },
   "/geodesy/spcs/spcs83-inverse/": {
-    "hash": "f4e06ad7f18da610",
+    "hash": "05072c5d4a0fcd0c",
     "lastmod": "2026-09-23"
   },
   "/geodesy/spcs/zone-lookup/": {
-    "hash": "c3db2741dd88226d",
+    "hash": "a49103a2839f64f6",
     "lastmod": "2026-09-23"
   },
   "/geodesy/ups/": {
-    "hash": "88ce2ea83d8b08f8",
+    "hash": "f88ada9702521cec",
     "lastmod": "2026-09-23"
   },
   "/geodesy/ups/forward/": {
-    "hash": "696c806c3949c44b",
+    "hash": "d82e146838dec371",
     "lastmod": "2026-09-23"
   },
   "/geodesy/ups/inverse/": {
@@ -372,52 +372,52 @@
     "lastmod": "2026-09-23"
   },
   "/geodesy/utm/": {
-    "hash": "9677b08b5278c6d5",
+    "hash": "90bb684070864d78",
     "lastmod": "2026-09-23"
   },
   "/geodesy/utm/forward/": {
-    "hash": "cf4a70e1942fee7d",
+    "hash": "66c11dc167fd1873",
     "lastmod": "2026-09-23"
   },
   "/geodesy/utm/inverse/": {
-    "hash": "b7a9b3f3b0ebcd81",
+    "hash": "16d9d063db4818e4",
     "lastmod": "2026-09-23"
   },
   "/geodesy/utm/zone/": {
-    "hash": "d96f23c3c40919ad",
+    "hash": "75ad640225ffe063",
     "lastmod": "2026-09-23"
   },
   "/geometry/": {
-    "hash": "ad1cef9e73b42145",
-    "lastmod": "2026-09-22"
+    "hash": "56c06f19b76bb21d",
+    "lastmod": "2026-09-23"
   },
   "/geometry/area/": {
-    "hash": "ee7538249d7527da",
-    "lastmod": "2026-09-22"
+    "hash": "64b40fa871503f68",
+    "lastmod": "2026-09-23"
   },
   "/geometry/area/polygon/": {
     "hash": "3e5d8825c9b6688c",
     "lastmod": "2026-09-23"
   },
   "/geometry/buffer/": {
-    "hash": "c207a9206dae4473",
-    "lastmod": "2026-09-22"
+    "hash": "386dc79efbd71798",
+    "lastmod": "2026-09-23"
   },
   "/geometry/buffer/geodesic/": {
     "hash": "8034d48cf362c81e",
     "lastmod": "2026-09-23"
   },
   "/geometry/distance/": {
-    "hash": "bbf282c61360b44b",
-    "lastmod": "2026-09-22"
+    "hash": "5774ff35ec7ea784",
+    "lastmod": "2026-09-23"
   },
   "/geometry/distance/tracks/": {
     "hash": "63a6e6aec5d028fb",
     "lastmod": "2026-09-23"
   },
   "/geometry/mesh/": {
-    "hash": "0c9c3dd295db48cb",
-    "lastmod": "2026-09-22"
+    "hash": "ea7b4bb3d6b6ab0b",
+    "lastmod": "2026-09-23"
   },
   "/geometry/mesh/delaunay/": {
     "hash": "444dfa24455a7d21",
@@ -428,24 +428,24 @@
     "lastmod": "2026-09-23"
   },
   "/geometry/overlay/": {
-    "hash": "a192176dde084639",
-    "lastmod": "2026-09-22"
+    "hash": "db3d23320fed671f",
+    "lastmod": "2026-09-23"
   },
   "/geometry/overlay/boolean/": {
     "hash": "10032d26eff9d995",
     "lastmod": "2026-09-23"
   },
   "/geometry/predicate/": {
-    "hash": "ec8a59e4a0010d20",
-    "lastmod": "2026-09-22"
+    "hash": "c7f546e602c8bf1b",
+    "lastmod": "2026-09-23"
   },
   "/geometry/predicate/point-in-polygon/": {
     "hash": "6e0ce315ec7bf326",
     "lastmod": "2026-09-23"
   },
   "/geometry/shape/": {
-    "hash": "807f285c0d2f2232",
-    "lastmod": "2026-09-22"
+    "hash": "c7b16b462e49990a",
+    "lastmod": "2026-09-23"
   },
   "/geometry/shape/bbox/": {
     "hash": "d476f7d9e6a4e22a",
@@ -464,8 +464,8 @@
     "lastmod": "2026-09-23"
   },
   "/geometry/simplify/": {
-    "hash": "aa610f0cb411f2cd",
-    "lastmod": "2026-09-22"
+    "hash": "c5bb6837edc600c7",
+    "lastmod": "2026-09-23"
   },
   "/geometry/simplify/rdp/": {
     "hash": "fc904b99be87cffc",
@@ -476,8 +476,8 @@
     "lastmod": "2026-09-23"
   },
   "/geometry/validity/": {
-    "hash": "f9889cec90f9977c",
-    "lastmod": "2026-09-22"
+    "hash": "8d59011e3e868a3e",
+    "lastmod": "2026-09-23"
   },
   "/geometry/validity/make-valid/": {
     "hash": "08f1ba3c5cfeb3fd",
@@ -676,11 +676,35 @@
     "lastmod": "2026-09-19"
   },
   "/learn/": {
-    "hash": "6ee95e9b5f175b1f",
+    "hash": "73f76dc942f4847b",
     "lastmod": "2026-09-23"
   },
   "/learn/density-altitude/": {
     "hash": "c89f5f93ee50268c",
+    "lastmod": "2026-09-23"
+  },
+  "/learn/geodesic-vs-haversine/": {
+    "hash": "036895234626194d",
+    "lastmod": "2026-09-23"
+  },
+  "/learn/geoid-vs-ellipsoid/": {
+    "hash": "830277b204f19f4a",
+    "lastmod": "2026-09-23"
+  },
+  "/learn/mgrs-coordinates/": {
+    "hash": "1d97f101a2b015ff",
+    "lastmod": "2026-09-23"
+  },
+  "/learn/nad83-vs-wgs84/": {
+    "hash": "80cf6243800ec7bd",
+    "lastmod": "2026-09-23"
+  },
+  "/learn/state-plane-coordinates/": {
+    "hash": "ba18f3d3cb07237f",
+    "lastmod": "2026-09-23"
+  },
+  "/learn/utm-coordinates/": {
+    "hash": "279c2dfa4ec554fc",
     "lastmod": "2026-09-23"
   },
   "/licenses/": {
@@ -692,19 +716,19 @@
     "lastmod": "2026-09-23"
   },
   "/navigation/": {
-    "hash": "703957a19db3e7c3",
-    "lastmod": "2026-09-22"
+    "hash": "44ca7ff9080557c8",
+    "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/": {
-    "hash": "c7a14b33d4474280",
-    "lastmod": "2026-09-22"
+    "hash": "4bc19a94c9320df6",
+    "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/direct/": {
     "hash": "07cffcd54f19970c",
     "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/haversine/": {
-    "hash": "01098b22f5638c7f",
+    "hash": "1f8e6f61f639f5ae",
     "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/intermediate-point/": {
@@ -716,7 +740,7 @@
     "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/inverse/": {
-    "hash": "d3ff5e478fffdc78",
+    "hash": "e3e677f64e547e92",
     "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/midpoint/": {
@@ -728,7 +752,7 @@
     "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/spherical-inverse/": {
-    "hash": "474d27447d93732b",
+    "hash": "0b5369d48cc51580",
     "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/vertex/": {
@@ -740,7 +764,7 @@
     "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/vincenty-inverse/": {
-    "hash": "116208d3dddd77b6",
+    "hash": "b42aab3185bd2b19",
     "lastmod": "2026-09-23"
   },
   "/navigation/geodesic/waypoints/": {
@@ -748,7 +772,7 @@
     "lastmod": "2026-09-23"
   },
   "/navigation/los/": {
-    "hash": "ea39361229a37392",
+    "hash": "237922b2713f8fc5",
     "lastmod": "2026-09-23"
   },
   "/navigation/los/dip/": {
@@ -768,20 +792,20 @@
     "lastmod": "2026-09-23"
   },
   "/navigation/rhumb/": {
-    "hash": "3f3261ae761ab9a7",
-    "lastmod": "2026-09-22"
+    "hash": "526410bd52abbbd0",
+    "lastmod": "2026-09-23"
   },
   "/navigation/rhumb/direct/": {
     "hash": "d85852764cd2876a",
     "lastmod": "2026-09-23"
   },
   "/navigation/rhumb/inverse/": {
-    "hash": "252e94f026c4c985",
+    "hash": "b6851b114ac9ecdb",
     "lastmod": "2026-09-23"
   },
   "/navigation/route/": {
-    "hash": "bddc52667f943314",
-    "lastmod": "2026-09-22"
+    "hash": "66a80311dc3fc571",
+    "lastmod": "2026-09-23"
   },
   "/navigation/route/closest-point/": {
     "hash": "4a3fda72ea600260",
@@ -812,8 +836,8 @@
     "lastmod": "2026-09-23"
   },
   "/navigation/vector/": {
-    "hash": "03b7dfb592e0cf09",
-    "lastmod": "2026-09-22"
+    "hash": "b4632ebf29994bf8",
+    "lastmod": "2026-09-23"
   },
   "/navigation/vector/distance-3d/": {
     "hash": "cce72f5d95186e3c",

@@ -602,7 +602,7 @@
       }
     },
     "drone.sensors": {
-      "summary": "How far away a drone stays visible.",
+      "summary": "Lidar flight planning, thermal pixel footprints, how much storage a mapping job needs, and how far away a drone stays visible.",
       "tasks": [
         {
           "want": "plan a lidar flight for a USGS quality level",

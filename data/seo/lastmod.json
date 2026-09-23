@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "3bf0c5fa2ae3b1d1",
+    "hash": "00a8797a662d07b7",
     "lastmod": "2026-09-23"
   },
   "/accuracy/": {
@@ -8,7 +8,7 @@
     "lastmod": "2026-09-23"
   },
   "/agents/": {
-    "hash": "b13c1584df859966",
+    "hash": "020f300df7c321b5",
     "lastmod": "2026-09-23"
   },
   "/aviation/": {
@@ -96,7 +96,7 @@
     "lastmod": "2026-09-23"
   },
   "/changelog/": {
-    "hash": "12b92f925db0d901",
+    "hash": "fa811bff9c61454c",
     "lastmod": "2026-09-23"
   },
   "/disclaimer/": {
@@ -137,6 +137,10 @@
   },
   "/drone/power/battery-energy/": {
     "hash": "5de5ebd84a541d3f",
+    "lastmod": "2026-09-23"
+  },
+  "/drone/power/endurance/": {
+    "hash": "cc1bfe8036134151",
     "lastmod": "2026-09-23"
   },
   "/drone/sensors/": {
@@ -656,7 +660,7 @@
     "lastmod": "2026-09-23"
   },
   "/methodology/": {
-    "hash": "371ac6a3a02bc4d8",
+    "hash": "c1574a9189b00b17",
     "lastmod": "2026-09-23"
   },
   "/navigation/": {
@@ -828,7 +832,7 @@
     "lastmod": "2026-09-23"
   },
   "/sources/": {
-    "hash": "c0255a6fec5909c7",
+    "hash": "7fda954f38d98ecf",
     "lastmod": "2026-09-23"
   },
   "/survey/": {
@@ -948,7 +952,7 @@
     "lastmod": "2026-09-23"
   },
   "/tools/": {
-    "hash": "03f743c905838b3c",
+    "hash": "8538dd18dec6e843",
     "lastmod": "2026-09-23"
   },
   "/units/": {
@@ -1136,7 +1140,7 @@
     "lastmod": "2026-09-19"
   },
   "/verification/0.1.0/": {
-    "hash": "41b74eac3b2a3dc7",
+    "hash": "9b5f8ba4e4f809cb",
     "lastmod": "2026-09-23"
   }
 }

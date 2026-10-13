@@ -82,6 +82,7 @@ const fn number(name: &'static str, title: &'static str, help: &'static str, d: 
 
 pub static LOCALIZATION: ToolDef = ToolDef {
     id: "survey.gnss.localization",
+    stability: gp_base::tool::Stability::Stable,
     title: "Site localization (calibration)",
     summary: "Fits local site coordinates to grid coordinates through control points seen in both, by a similarity (scale, rotation, shift) or affine transform, with residuals, their root mean square, and a check for a feet-and-meters mix-up.",
     aliases: &[
@@ -220,12 +221,7 @@ pub static LOCALIZATION: ToolDef = ToolDef {
         ),
     ],
     errors: &[ErrorCode::InvalidInput, ErrorCode::DegenerateGeometry],
-    warnings: &[
-        "NO_REDUNDANCY",
-        "SCALE_SUSPECT",
-        "UNIT_ASSUMED",
-        "EXPERIMENTAL_TOOL",
-    ],
+    warnings: &["NO_REDUNDANCY", "SCALE_SUSPECT", "UNIT_ASSUMED"],
     model: "Least squares on centroid-reduced coordinates. Similarity: E = a·e + b·n + tE, N = c·e + d·n + tN with d = a and b = −c, scale √(a² + c²), rotation atan2(c, a). Affine: E = a·e + b·n + tE, N = c·e + d·n + tN, scale √|ad − bc|. Local and grid values are compared in meters",
     accuracy: "Exact least squares; the transform is only as good as the control points and holds within their extent",
     when_to_use: "Use this when a job runs on local site coordinates and you need to tie it to State Plane or another grid using control points you have in both. Enter each point's local and grid northing and easting, pick a similarity or affine fit, and add the combined factor you expect. It returns scale, rotation, shifts, residuals, and their RMS, and it flags a scale that looks like a feet and meters mix-up.",
@@ -249,6 +245,10 @@ pub static LOCALIZATION: ToolDef = ToolDef {
         },
         Related {
             id: "survey.gnss.rtk-budget",
+            reason: "alternative",
+        },
+        Related {
+            id: "survey.cogo.least-squares-2d",
             reason: "alternative",
         },
     ],

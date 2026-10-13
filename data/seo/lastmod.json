@@ -1,6 +1,6 @@
 {
   "/": {
-    "hash": "64bb0ad75157f2e5",
+    "hash": "fc32f8bd52b85986",
     "lastmod": "2026-10-10"
   },
   "/accuracy/": {
@@ -8,7 +8,7 @@
     "lastmod": "2026-09-23"
   },
   "/agents/": {
-    "hash": "a055e85277036c65",
+    "hash": "667ef7826fb1cec3",
     "lastmod": "2026-10-10"
   },
   "/aviation/": {
@@ -268,7 +268,7 @@
     "lastmod": "2026-10-09"
   },
   "/changelog/": {
-    "hash": "aef4df08229a5f8a",
+    "hash": "f8c6995743c37e06",
     "lastmod": "2026-10-10"
   },
   "/disclaimer/": {
@@ -1168,7 +1168,7 @@
     "lastmod": "2026-09-29"
   },
   "/methodology/": {
-    "hash": "2e14ed26f1c5e6ad",
+    "hash": "3aa1025e5b6ca759",
     "lastmod": "2026-10-10"
   },
   "/navigation/": {
@@ -1324,7 +1324,7 @@
     "lastmod": "2026-09-24"
   },
   "/quality/": {
-    "hash": "17ca5870faf71b59",
+    "hash": "a4ca5490584eac1b",
     "lastmod": "2026-10-10"
   },
   "/raster/": {
@@ -1552,8 +1552,8 @@
     "lastmod": "2026-10-09"
   },
   "/survey/gnss/localization/": {
-    "hash": "645c3b1039d0ae16",
-    "lastmod": "2026-10-09"
+    "hash": "74e3108115b56bd2",
+    "lastmod": "2026-10-10"
   },
   "/survey/gnss/opus-plan/": {
     "hash": "9d9edf32a83fe2d0",
@@ -1688,7 +1688,7 @@
     "lastmod": "2026-10-09"
   },
   "/tools/": {
-    "hash": "b3c8140272fae67c",
+    "hash": "eed1847cb2cd6815",
     "lastmod": "2026-10-10"
   },
   "/units/": {
@@ -1952,7 +1952,7 @@
     "lastmod": "2026-09-19"
   },
   "/verification/0.1.0/": {
-    "hash": "591aa6f91af54472",
+    "hash": "d0f84bad1bbf41b0",
     "lastmod": "2026-10-10"
   },
   "/workflows/": {

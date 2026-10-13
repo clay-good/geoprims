@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-10-10",
+      "kind": "result-change",
+      "tools": [
+        "survey.gnss.localization"
+      ],
+      "vectors": [
+        "survey.gnss.localization v002",
+        "survey.gnss.localization v004",
+        "survey.gnss.localization v005"
+      ],
+      "summary": "The site localization tool is now stable. Its answers are unchanged. Scale, rotation, shifts, and every residual agree with NumPy least squares for 14 sites of 3 to 12 control points, similarity and affine. Promotion removed the experimental warning, which moved the no-redundancy and scale warnings from second to first in the list; the three test vectors that pinned the old place are superseded."
+    },
+    {
+      "date": "2026-10-10",
       "kind": "changed",
       "tools": [
         "aviation.performance.glide"

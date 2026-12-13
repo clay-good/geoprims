@@ -77,6 +77,8 @@ export const TOOLSETS = {
     'geodesy.datum.rdnaptrans',
     'geodesy.datum.chenyx06',
     'geodesy.datum.beta2007',
+    'geodesy.datum.ch1903plus',
+    'geodesy.datum.nzgd2000',
   ],
   // Navigation and geometry together pass the cap, so each is its own toolset;
   // and the marine tools (sailings, piloting, celestial, tides, and the

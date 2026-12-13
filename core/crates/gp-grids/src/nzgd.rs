@@ -39,6 +39,7 @@ fn qv(q: QT, s: &str, value: f64) -> Q {
 
 pub static NZGD2000: ToolDef = ToolDef {
     id: "geodesy.datum.nzgd2000",
+    stability: gp_base::tool::Stability::Stable,
     title: "NZGD1949 to NZGD2000 by LINZ's grid",
     summary: "Moves a New Zealand latitude and longitude between NZGD1949 and NZGD2000 by Land Information New Zealand's distortion grid, accurate to 0.1 to 1.0 m, with the shift on the ground and its direction.",
     aliases: &[
@@ -167,7 +168,7 @@ pub static NZGD2000: ToolDef = ToolDef {
         ErrorCode::AssetUnavailable,
         ErrorCode::AssetIntegrity,
     ],
-    warnings: &["LOW_ACCURACY_TRANSFORM", "EXPERIMENTAL_TOOL"],
+    warnings: &["LOW_ACCURACY_TRANSFORM"],
     model: "LINZ's NZGD1949 to NZGD2000 distortion grid, nzgd2kgrid0005: latitude and longitude offsets at 0.1° nodes from 166°E to 180°E and 34°S to 48°S, interpolated bilinearly and added; the reverse by iterating the grid until the estimate moves by under 1e-12 degrees, as PROJ's hgridshift does",
     accuracy: ACCURACY,
     when_to_use: "Use this to bring a position off an older New Zealand map, survey plan, or record on NZGD1949 into NZGD2000, the datum of current New Zealand mapping, or to go back. The distortion grid models how the old datum was bent, so it is several times better than the seven-parameter set the legacy datum tool carries.",
@@ -192,6 +193,10 @@ pub static NZGD2000: ToolDef = ToolDef {
         },
         Related {
             id: "geodesy.projection.nztm-forward",
+            reason: "next",
+        },
+        Related {
+            id: "geodesy.height.nzgeoid2016",
             reason: "next",
         },
     ],

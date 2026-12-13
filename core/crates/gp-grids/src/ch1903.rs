@@ -63,6 +63,7 @@ const fn length(name: &'static str, title: &'static str, help: &'static str) -> 
 
 pub static CH1903PLUS: ToolDef = ToolDef {
     id: "geodesy.datum.ch1903plus",
+    stability: gp_base::tool::Stability::Stable,
     title: "CH1903+ to ETRS89 by swisstopo's parameters",
     summary: "Moves a Swiss latitude, longitude, and ellipsoidal height between CH1903+, the datum LV95 is defined on, and ETRS89, by the three-parameter translation swisstopo publishes, either way.",
     aliases: &[
@@ -147,7 +148,7 @@ pub static CH1903PLUS: ToolDef = ToolDef {
         ),
     ],
     errors: &[ErrorCode::InvalidInput, ErrorCode::OutOfDomain],
-    warnings: &["REALIZATION_ASSUMED", "EXPERIMENTAL_TOOL"],
+    warnings: &["REALIZATION_ASSUMED"],
     model: "swisstopo's three-parameter transformation between CHTRS95/ETRS89 and CH1903+: the position to geocentric Cartesian coordinates on its own ellipsoid (GRS 80 for ETRS89, Bessel 1841 for CH1903+), the translation of −674.374 m, −15.056 m and −405.346 m along X, Y and Z added or taken away, and the result back to ellipsoidal coordinates by Vermeille's closed form",
     accuracy: ACCURACY,
     when_to_use: "Use this for the datum step the Swiss projection tools leave out: LV95 is a projection of CH1903+, and a GNSS position is on ETRS89 or WGS 84, so this is what carries one to the other. The full official chain from LV03 is geodesy.datum.chenyx06 onto LV95, geodesy.projection.lv95-inverse off the projection, and then this.",

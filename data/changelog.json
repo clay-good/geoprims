@@ -3,6 +3,16 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "kind": "changed",
+      "tools": [
+        "geodesy.datum.ch1903plus",
+        "geodesy.datum.nzgd2000"
+      ],
+      "vectors": [],
+      "summary": "The Swiss CH1903+ datum step and the New Zealand NZGD1949 to NZGD2000 grid tool are now stable. Each reproduces its issuer's own published example (swisstopo's five EUREF points with every intermediate; LINZ's example point), has a derivation note, golden vectors against PROJ, and invariant tests, and the promotion report finds no problems. Their answers do not change. The NZGD2000 tool now points on to the NZGeoid2016 height tool. For MCP clients both join the national-grids direct toolset."
+    },
+    {
+      "date": "2026-12-13",
       "kind": "added",
       "tools": [
         "geodesy.height.nzgeoid2016"

@@ -327,3 +327,89 @@ fn itm_round_trips_and_pins_its_origin() {
         "ITM eastings near Dublin are past the British grid's reach: {e}"
     );
 }
+
+#[test]
+fn os_irish_and_itm_references_survive_1000_random_round_trips() {
+    // add-international-grids task 4, "1,000 random round trips": seeded
+    // points across Great Britain and Ireland through each forward tool and
+    // back through its inverse, on the grid's own datum so no datum step is
+    // mixed in. A ten-figure reference names a 1 m square: the point must lie
+    // in the square forward names, and that square's centre, read back by the
+    // inverse, must name the same square. ITM is plain coordinates, so it must
+    // come back to the starting point itself.
+    let mut seed: u64 = 20_261_213;
+    let mut next = move || {
+        seed = seed
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
+        (seed >> 11) as f64 / (1u64 << 53) as f64
+    };
+    let cases = [
+        // id stem, datum, latitude span, longitude span: Great Britain, and
+        // the island of Ireland for both Irish grids.
+        ("bng", Some("OSGB36"), (50.0, 58.5), (-5.5, 1.7)),
+        ("irish", Some("TM75"), (51.5, 55.3), (-10.3, -6.0)),
+        ("itm", None, (51.5, 55.3), (-10.3, -6.0)),
+    ];
+    let mut checked = 0;
+    for (stem, datum, (lat0, lat1), (lon0, lon1)) in cases {
+        for _ in 0..1000 {
+            let lat = lat0 + (lat1 - lat0) * next();
+            let lon = lon0 + (lon1 - lon0) * next();
+            let mut input = serde_json::json!({"lat": lat, "lon": lon});
+            if let Some(d) = datum {
+                input["datum"] = d.into();
+                input["figures"] = 10.into();
+            }
+            let fwd = call(
+                &format!("geodesy.grid-ref.{stem}-forward"),
+                &input.to_string(),
+            );
+            assert_eq!(fwd["ok"], true, "{stem} {lat} {lon}: {fwd}");
+            if datum.is_none() {
+                let back = call(
+                    "geodesy.grid-ref.itm-inverse",
+                    &serde_json::json!({
+                        "easting": format!("{} m", num(&fwd, "result.easting.value")),
+                        "northing": format!("{} m", num(&fwd, "result.northing.value")),
+                    })
+                    .to_string(),
+                );
+                assert!(
+                    (num(&back, "result.lat.value") - lat).abs() < 1e-9
+                        && (num(&back, "result.lon.value") - lon).abs() < 1e-9,
+                    "itm {lat} {lon}: {back}"
+                );
+            } else {
+                let r = &fwd["result"];
+                let inside = |v: &Value| v["value"].as_f64().unwrap();
+                assert!(
+                    inside(&r["south"]) <= lat
+                        && lat <= inside(&r["north"])
+                        && inside(&r["west"]) <= lon
+                        && lon <= inside(&r["east"]),
+                    "{stem} {lat} {lon} is outside its own square: {fwd}"
+                );
+                let reference = r["reference"].as_str().unwrap();
+                let back = call(
+                    &format!("geodesy.grid-ref.{stem}-inverse"),
+                    &serde_json::json!({"reference": reference, "datum": datum}).to_string(),
+                );
+                assert_eq!(back["ok"], true, "{stem} {reference}: {back}");
+                let again = call(
+                    &format!("geodesy.grid-ref.{stem}-forward"),
+                    &serde_json::json!({
+                        "lat": num(&back, "result.lat.value"),
+                        "lon": num(&back, "result.lon.value"),
+                        "datum": datum,
+                        "figures": 10,
+                    })
+                    .to_string(),
+                );
+                assert_eq!(again["result"]["reference"], reference, "{stem}: {again}");
+            }
+            checked += 1;
+        }
+    }
+    assert_eq!(checked, 3000);
+}

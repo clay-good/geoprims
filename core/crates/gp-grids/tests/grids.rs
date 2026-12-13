@@ -502,3 +502,52 @@ fn sageoid2010_heights_round_trip_and_stay_in_the_grids_range() {
         assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{lat}, {lon}: {r}");
     }
 }
+
+#[test]
+fn raf20_heights_round_trip_and_stay_in_the_grids_range() {
+    // add-international-grids, geodesy/national-grids: GNSS heights to
+    // NGF-IGN69 altitudes by IGN's RAF20, read from the committed package.
+    gp_base::assets::put(
+        "raf20@2020/raf20.grid",
+        &std::fs::read(format!(
+            "{}/../../../assets/data/raf20/2020/raf20.grid",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .unwrap(),
+    );
+    let call = |input: serde_json::Value| -> Value {
+        serde_json::from_str(&REGISTRY.invoke("geodesy.height.raf20", &input.to_string())).unwrap()
+    };
+    let num = |v: &Value, f: &str| v["result"][f]["value"].as_f64().unwrap();
+    for (lat, lon, h) in [
+        (48.85, 2.35, 150.0),
+        (48.39, -4.49, 80.0),
+        (43.28, 5.37, 200.0),
+        (42.94, 0.14, 2930.0),
+        (51.03, 2.38, 50.0),
+    ] {
+        let up = call(serde_json::json!({"lat": lat, "lon": lon, "height": h}));
+        assert_eq!(up["ok"], true, "{up}");
+        let n = num(&up, "geoid_height");
+        // The grid's own nodes run from 42.07 m to 56.43 m (gdalinfo -stats on
+        // fr_ign_RAF20.tif), and bilinear interpolation cannot leave that range.
+        assert!((42.07..=56.43).contains(&n), "{lat}, {lon}: N {n}");
+        assert!((num(&up, "converted") - (h - n)).abs() < 1e-9, "{up}");
+        let back = call(serde_json::json!({
+            "lat": lat, "lon": lon, "height": num(&up, "converted"), "from": "orthometric"
+        }));
+        assert!((num(&back, "converted") - h).abs() < 1e-9, "{back}");
+        assert_eq!(num(&back, "geoid_height"), n, "{back}");
+    }
+    // The file's longitude spacing is 1/30 to thirteen digits, which puts its
+    // east edge at 8.499999999986°E: exactly 8.5°E is refused, as PROJ's
+    // vgridshift on the same file refuses it, and 8.49999999998°E answers.
+    for (lat, lon) in [(42.0, -5.5), (51.5, 8.499_999_999_98)] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["ok"], true, "{lat}, {lon}: {r}");
+    }
+    for (lat, lon) in [(41.99, 2.0), (51.51, 2.0), (46.0, -5.51), (46.0, 8.5)] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{lat}, {lon}: {r}");
+    }
+}

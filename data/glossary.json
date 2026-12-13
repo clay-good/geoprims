@@ -783,6 +783,7 @@
         "geodesy.datum.ostn15-inverse",
         "geodesy.datum.rdnaptrans",
         "geodesy.datum.rdnaptrans-inverse",
+        "geodesy.height.raf20",
         "geodesy.height.sageoid2010"
       ]
     },
@@ -1015,6 +1016,16 @@
       "source": "aim",
       "relatedTools": [
         "aviation.loading.fuel-plan"
+      ]
+    },
+    {
+      "id": "ign69",
+      "term": "IGN69",
+      "expansion": "NGF-IGN 1969",
+      "definition": "The official altitude system of mainland France, normal heights from the national levelling network; RAF20 converts GNSS heights to it.",
+      "source": "isg-raf20",
+      "relatedTools": [
+        "geodesy.height.raf20"
       ]
     },
     {
@@ -1492,6 +1503,16 @@
       ]
     },
     {
+      "id": "ngf-ign69",
+      "term": "NGF-IGN69",
+      "expansion": "Nivellement général de la France, IGN 1969",
+      "definition": "The full name of IGN69, the official altitude system of mainland France: the 1969 realization of the national levelling network.",
+      "source": "isg-raf20",
+      "relatedTools": [
+        "geodesy.height.raf20"
+      ]
+    },
+    {
       "id": "ngs",
       "term": "NGS",
       "expansion": "National Geodetic Survey",
@@ -1944,7 +1965,9 @@
       "expansion": "Réseau géodésique français 1993",
       "definition": "France's datum: the European ETRS89 as realized in France. Lambert-93 and the CC conic zones are drawn on it, and its realizations v1, v2, and v2b differ by a few centimeters.",
       "source": "epsg-crs-registry",
-      "relatedTools": []
+      "relatedTools": [
+        "geodesy.height.raf20"
+      ]
     },
     {
       "id": "rinex",
@@ -2741,6 +2764,13 @@
         "drone.links.link-budget"
       ],
       "reason": "Part of the European Norm designation EN 300 328"
+    },
+    {
+      "token": "RAF20",
+      "tools": [
+        "geodesy.height.raf20"
+      ],
+      "reason": "The name of IGN's conversion surface, which the tool's title and summary explain"
     }
   ]
 }

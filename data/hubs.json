@@ -1125,6 +1125,12 @@
           "tools": [
             "sageoid2010"
           ]
+        },
+        {
+          "want": "turn a GNSS height in mainland France into an NGF-IGN69 altitude by RAF20",
+          "tools": [
+            "raf20"
+          ]
         }
       ]
     },

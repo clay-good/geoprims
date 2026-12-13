@@ -5056,6 +5056,26 @@
       "editionStatus": "current",
       "legalStatus": null,
       "editionCheck": false
+    },
+    {
+      "id": "isg-raf20",
+      "name": "France (RAF20), International Service for the Geoid repository entry",
+      "issuer": "International Service for the Geoid, entry by F. L'Écu (IGN)",
+      "currentEdition": "Geoid repository entry, read 2026-12-13",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-13",
+      "verificationNote": "Read on 2026-12-13 at isgeoid.polimi.it: RAF20 is a hybrid quasi-geoid adapting QGF16 to GNSS/levelling points, covering 42° to 51.5°N and 5.5°W to 8.5°E at 1.5' by 2', giving the IGN69 reference surface above GRS 80 on RGF93 v2b, assessed at about 6,800 independent GNSS/levelling points with a standard deviation of 1 cm; it replaces RAF18b. The entry cites L'Écu (2021), Description technique de la surface de conversion altimétrique RAF20 (IGN), which was not found online and was not read. The grid is IGN's RAF20.tac as PROJ-data distributes it (fr_ign_RAF20.tif, Licence Ouverte, sha256 dc0cc2a3…f25605); 28 places and 5,000 random points agree with PROJ 9.9.0's vgridshift on the same grid.",
+      "freeAccessUrl": "https://isgeoid.polimi.it/Geoid/Europe/France/france20_g.html",
+      "matchTerms": [
+        "France (RAF20)"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
     }
   ]
 }

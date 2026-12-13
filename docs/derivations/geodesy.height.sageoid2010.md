@@ -28,7 +28,7 @@ Latitude and longitude in degrees; `h` the ellipsoidal height, `H` the Land Leve
 
 ## Approximations
 
-The model's own accuracy, which Chandler and Merry estimate at 7 cm. Two checks give that figure. In cross-validation, 8 of 79 benchmarks were held out ten times, for an RMS of 7 cm. At 39 benchmarks measured after the model was built, the standard deviation was 7 cm, the mean 0.4 cm, and the worst 28 cm, near Port Shepstone. The model was made for heights on TrigNet's ITRF2005 frame. A height on another frame brings that frame's height offset into the answer, and this tool does not move it. The grid is stored as the float32 values of the file, about 1e-6 m.
+The model's own accuracy, which Chandler and Merry estimate at 7 cm. Two checks give that figure. In cross-validation, 8 of 79 benchmarks were held out ten times, for an RMS of 7 cm. At 39 benchmarks measured after the model was built, the standard deviation was 7 cm, the mean 0.4 cm, and the worst 28 cm, near Port Shepstone. The model was made for heights on TrigNet's ITRF2005 frame. A height on another frame brings that frame's height offset into the answer, and this tool does not move it. The grid is stored as the float32 values of the file, about 1e-6 m. For scale, EGM96 (the generic height tool's geoid) differs from SAGEOID2010 by −0.97 to +0.84 m at 500 random points across the grid.
 
 ## Worked example
 

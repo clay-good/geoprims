@@ -104,6 +104,7 @@ const DIAGRAMS = Object.fromEntries(
     'raster.hydrology.streams',
     'raster.hydrology.watershed',
     'geodesy.height.sageoid2010',
+    'geodesy.height.raf20',
   ].map((id) => [id, PARTS[id.split('.')[0]][id]]),
 );
 

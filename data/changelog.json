@@ -5,6 +5,15 @@
       "date": "2026-12-13",
       "kind": "added",
       "tools": [
+        "geodesy.height.raf20"
+      ],
+      "vectors": [],
+      "summary": "French altitudes by RAF20. A GNSS height in mainland France becomes an NGF-IGN69 altitude, or back, by the conversion surface IGN publishes, which IGN checked against about 6,800 independent points to a standard deviation of 1 cm. Altitudes there read 42 to 56 m less than GNSS heights. It agrees with PROJ on the same grid at 5,000 random points. The grid is a 642 KB download the first time it runs, and an offline pack. Corsica has its own grid, which is not here. The tool is experimental."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "added",
+      "tools": [
         "geodesy.height.sageoid2010"
       ],
       "vectors": [],

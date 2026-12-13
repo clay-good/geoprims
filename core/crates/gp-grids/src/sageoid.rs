@@ -2,15 +2,14 @@
 //! CD:NGI's SAGEOID2010 hybrid geoid (add-international-grids,
 //! geodesy/national-grids, "Canada, Europe, and the other national paths":
 //! "Hartebeesthoek94 Lo zones with SAGEOID2010"). The interpolation is in
-//! gp_geo::vgrid.
+//! gp_geo::vgrid, and the run is the shared one in `height`.
 
+use crate::height::{self, HeightGrid};
 use gp_base::ErrorCode;
 use gp_base::error::ToolError;
 use gp_base::json::Json;
-use gp_base::tool::{Ctx, Example, Field, Kind, Layer, Precision, Q, Reference, Related, ToolDef};
-use gp_base::units::{self, Quantity as QT};
-use gp_geo::point;
-use gp_geo::vgrid::Grid;
+use gp_base::tool::{Ctx, Example, Field, Kind, Layer, Precision, Reference, Related, ToolDef};
+use gp_base::units::Quantity as QT;
 
 pub const SAGEOID2010_ID: &str = "sageoid2010";
 pub const SAGEOID2010_VERSION: &str = "2010";
@@ -28,12 +27,6 @@ const CHANDLER_MERRY: Reference = Reference {
     url: "https://www.isgeoid.polimi.it/Geoid/Africa/SouthAfrica/The%20South%20African.pdf",
 };
 
-fn m(value: f64) -> Q {
-    Q {
-        value,
-        unit: units::by_symbol(QT::Length, "m").expect("registered unit"),
-    }
-}
 const fn length(name: &'static str, title: &'static str, help: &'static str) -> Field {
     Field::new(
         name,
@@ -143,7 +136,7 @@ pub static SAGEOID2010: ToolDef = ToolDef {
     warnings: &["EXPERIMENTAL_TOOL"],
     model: "CD:NGI's SAGEOID2010 hybrid geoid (SAGEOID10): geoid heights at 2.5' nodes from 16°E to 33°E and 35°S to 22°S, interpolated bilinearly as PROJ's vgridshift does; H = h − N, and h = H + N the other way",
     accuracy: ACCURACY,
-    when_to_use: "Use this to turn a GNSS height in South Africa, from a TrigNet-referenced receiver, into a height on the Land Levelling Datum that South African maps and benchmarks use, or to go back. The generic height tool's global geoid is off from the Land Levelling Datum by decimetres there; this model was fitted to South African benchmarks.",
+    when_to_use: "Use this to turn a GNSS height in South Africa, from a TrigNet-referenced receiver, into a height on the Land Levelling Datum that South African maps and benchmarks use, or to go back. The generic height tool's global geoid, EGM96, differs from this model by up to about a metre across the grid; this model was fitted to South African benchmarks.",
     limitations: "Chandler and Merry estimate 7 cm, and 28 cm at the worst of their 39 check benchmarks. The model is only valid inside South Africa: the grid covers a larger rectangle, but its correction surface was fitted to South African benchmarks only, and they warn that using it outside the borders could lead to serious errors, so neighbouring countries get an answer here that the model does not stand behind. It was made for heights on TrigNet's ITRF2005 frame; a height on another frame carries that frame's offset into the answer. The height is not moved horizontally, and outside the grid there is no answer.",
     references: &[CHANDLER_MERRY],
     examples: &[Example {
@@ -168,67 +161,19 @@ pub static SAGEOID2010: ToolDef = ToolDef {
     ..ToolDef::BLANK
 };
 
+static GRID: HeightGrid = HeightGrid {
+    asset: SAGEOID2010_ID,
+    version: SAGEOID2010_VERSION,
+    file: FILE,
+    name: "SAGEOID2010",
+    surface: "geoid",
+    height: "Land Levelling Datum",
+    spacing: "2.5'",
+    outside: "The point is outside SAGEOID2010, which covers 16°E to 33°E and 35°S to 22°S, and is only valid inside South Africa.",
+    notice: NOTICE,
+    accuracy: ACCURACY,
+};
+
 fn run_sageoid2010(ctx: &mut Ctx) -> Result<Json, ToolError> {
-    let (lat, lon) = point::read(ctx, "lat", "lon")?;
-    let height = ctx
-        .req_quantity("height")?
-        .to(units::by_symbol(QT::Length, "m").expect("registered unit"));
-    let from_ellipsoidal = ctx.choice("from")? != Some("orthometric");
-    let bytes = ctx.asset(SAGEOID2010_ID, SAGEOID2010_VERSION, FILE)?;
-    let grid = Grid::parse(&bytes).map_err(|e| {
-        ToolError::new(
-            ErrorCode::AssetIntegrity,
-            format!("The SAGEOID2010 grid could not be read: {e}."),
-        )
-    })?;
-    let n = grid.at(lat, lon).ok_or_else(|| {
-        ToolError::new(
-            ErrorCode::OutOfDomain,
-            "The point is outside SAGEOID2010, which covers 16°E to 33°E and 35°S to 22°S, and is only valid inside South Africa.",
-        )
-        .at("/lat")
-    })?;
-    let (h, big_h) = if from_ellipsoidal {
-        (height, height - n)
-    } else {
-        (height + n, height)
-    };
-    let converted = if from_ellipsoidal { big_h } else { h };
-    ctx.accuracy = Some(ACCURACY.into());
-    if ctx.explaining() {
-        ctx.step(
-            "The geoid height",
-            "bilinear between the four 2.5' nodes of SAGEOID2010 around the point",
-            format!("{lat:.9}°, {lon:.9}°"),
-            format!("N {n:.4} m"),
-        );
-        ctx.step(
-            if from_ellipsoidal {
-                "The Land Levelling Datum height"
-            } else {
-                "The ellipsoidal height"
-            },
-            if from_ellipsoidal {
-                "H = h − N"
-            } else {
-                "h = H + N"
-            },
-            if from_ellipsoidal {
-                format!("{height:.4} m − {n:.4} m")
-            } else {
-                format!("{height:.4} m + {n:.4} m")
-            },
-            format!(
-                "{} m",
-                gp_base::display::number(converted, Precision::Decimals(3), ctx.options.format)
-            ),
-        );
-    }
-    Ok(Json::obj([
-        ("converted", ctx.out("converted", m(converted))),
-        ("ellipsoidal", ctx.out("ellipsoidal", m(h))),
-        ("orthometric", ctx.out("orthometric", m(big_h))),
-        ("geoid_height", ctx.out("geoid_height", m(n))),
-        ("notice", Json::str(NOTICE)),
-    ]))
+    height::run(ctx, &GRID)
 }

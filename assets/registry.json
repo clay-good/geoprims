@@ -505,6 +505,30 @@
         "mcp-server"
       ],
       "interpolation": "Bilinear between the 2.5′ nodes, as PROJ's vgridshift applies the same grid"
+    },
+    {
+      "id": "raf20",
+      "version": "2020",
+      "title": "RAF20: IGN's conversion surface from RGF93 heights to NGF-IGN69 altitudes for mainland France",
+      "issuer": "Institut national de l'information géographique et forestière (IGN)",
+      "license": "Licence Ouverte / Open Licence (Etalab)",
+      "attribution": "Derived from RAF20 by IGN France, under the Licence Ouverte (Etalab), last updated 2022-06-09.",
+      "sourceUrl": "https://cdn.proj.org/fr_ign_RAF20.tif",
+      "retrievedAt": "2026-12-13",
+      "files": {
+        "raf20.grid": {
+          "sha256": "21f650c04fe031f795e476201e944e910daa5dba6c3c0bc725672f60326c65d1",
+          "bytes": 641648
+        }
+      },
+      "tiling": "one file for mainland France, 14° by 9.5°, far coarser than the 1° privacy floor",
+      "loadPolicy": "on-demand",
+      "offlinePack": "Convert GNSS heights in mainland France to IGN69 altitudes offline with RAF20.",
+      "consumers": [
+        "web-assets",
+        "mcp-server"
+      ],
+      "interpolation": "Bilinear between the nodes, 1.5′ of latitude by 2′ of longitude, as PROJ's vgridshift applies the same grid"
     }
   ]
 }

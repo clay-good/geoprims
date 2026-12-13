@@ -47,12 +47,14 @@ The ε slope is an alteration of the terrain, not a measurement: it is small eno
 - verifiedBy: golden vector v001 and `core/crates/gp-raster/tests/hydrology.rs` `fill_scenarios`
 - verifiedOn: 2026-11-06
 
-Parity with WhiteboxTools and richdem, which the change's task 2 asks for, is still pending: both oracles live in the differential container, which this machine cannot build.
+Filling also agrees exactly with WhiteboxTools 2.4.0 and RichDEM 2.3.1 at an ε of zero, where a fill has only one right answer (see Differential tests). Those are independent implementations, but the terrains they were run on are seeded here rather than published, so this example still counts as the specification's own.
 
 ## Differential tests
 
 - `tools/vectors/gen_hydrology.py` builds the 22 vectors in `core/vectors/raster.hydrology.fill.jsonl` from a second implementation of Priority-Flood + ε and of the hybrid breach, written in Python from the papers with `heapq`, sharing no code with the core. The two agree to 1e-6 m³ and 1e-6 m on every case: the spec's two scenarios, a no-data hole, a plane that already drains, nested depressions, a ridge holding back a basin at three settings, eight seeded random terrains at four sizes and both methods, two values of ε, and two refusals.
-- Pending: WhiteboxTools `FillDepressions` and `BreachDepressionsLeastCost`, and richdem, which the change's reference container pins (task 2). Neither could be installed on this machine, so no parity figure is claimed.
+- `core/crates/gp-raster/tests/hydrology_oracles.rs` runs 25 seeded terrains (63,820 cells, with planted and nested pits, 8 of them with a no-data hole) from `tools/vectors/gen_hydrology_oracles.py`, which flat-fills each with WhiteboxTools 2.4.0 `FillDepressions` and RichDEM 2.3.1's Priority-Flood, the versions `verify/Dockerfile` pins. With ε of zero the filled surface is unique, so on the 17 hole-free terrains all three agree exactly, cell for cell, over 5,852 filled cells, and the fill volumes agree to 1e-6 m³. Run 2026-12-13 on WhiteboxTools and RichDEM built from those pinned sources on this machine.
+- Two differences of convention, each measured. WhiteboxTools ends a depression only at a cell with a lower neighbour holding data, and reads cells past the window as no data, so a pit that spills over the window's edge fills past it: unadjusted, 2,266 cells differ in 14 of the 17 hole-free terrains. The generator rings the window with low ground before running it, which gives every edge cell an outlet and no interior cell one. By the same rule WhiteboxTools does not drain beside a no-data hole, so on the 8 terrains with a hole the test asks only that its fill is never lower than this tool's and that no-data cells match. RichDEM's flat fill raises an interior no-data hole as though it were a deep pit, against its own stated postcondition, so it is compared on the hole-free terrains only.
+- Not compared: the ε slopes, since RichDEM steps by the next representable double and WhiteboxTools by its own increment while this tool steps by a fixed ε in meters; and breaching, since WhiteboxTools' BreachDepressionsLeastCost is its own later variant, with a different cost function and flat increment, so the two are not expected to cut the same cells. The Python second implementation above covers both.
 
 ## Invariants
 

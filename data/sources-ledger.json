@@ -4536,6 +4536,26 @@
       "editionCheck": false
     },
     {
+      "id": "esri-flow-direction",
+      "name": "Flow Direction (Spatial Analyst Tools), ArcGIS Pro documentation",
+      "issuer": "Esri",
+      "currentEdition": "ArcGIS Pro documentation, latest",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-13",
+      "verificationNote": "Read on 2026-12-13 at doc.esri.com (pro.arcgis.com redirects there): the D8 output section. Its text gives east 1, south 4 and west 16 and puts the full table in a figure, which was not read; the other five codes (south-east 2, south-west 8, north-west 32, north 64, north-east 128) are the powers-of-two clockwise sequence those three fix. It also says edge cells flow outward when nothing inside is lower (the NORMAL default) and that ties are settled by a lookup table or, in a sink, summed; this tool takes only the codes from it, and its own edge and tie rules are stated in its derivation note.",
+      "freeAccessUrl": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/flow-direction.html",
+      "matchTerms": [
+        "Flow Direction (Spatial Analyst Tools)"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
       "id": "whitebox-d8-pointer",
       "name": "D8 flow pointer (direction), Whitebox GAT help",
       "issuer": "Lindsay, J. B., Guelph Hydrologic Research Group",

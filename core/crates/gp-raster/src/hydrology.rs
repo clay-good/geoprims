@@ -708,6 +708,14 @@ const WHITEBOX_POINTER: Reference = Reference {
     locator: "The clockwise base-2 pointer convention, in which a cell that flows to the northwest is assigned 64, and cells with no lower neighbour are assigned zero",
     url: "https://jblindsay.github.io/ghrg/Whitebox/Help/FlowPointerD8.html",
 };
+const ESRI_FLOW_DIRECTION: Reference = Reference {
+    title: "Flow Direction (Spatial Analyst Tools), ArcGIS Pro documentation",
+    issuer: "Esri",
+    year: 2026,
+    edition: "ArcGIS Pro documentation, latest, read 2026-12-13",
+    locator: "The D8 output codes: powers of two clockwise from east, with east 1, south 4 and west 16 stated in the text and the other five following from them clockwise. Only the codes are taken from it; its defaults for edge cells, which it points outward, and for ties, which it settles by a lookup table, are not this tool's",
+    url: "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/spatial-analyst/flow-direction.html",
+};
 const TAUDEM_D8: Reference = Reference {
     title: "D8 Flow Directions, TauDEM 5 help",
     issuer: "Tarboton, D. G., Utah State University",
@@ -937,7 +945,13 @@ pub static FLOW_DIRECTION: ToolDef = ToolDef {
     accuracy: "Exact in the arithmetic of each published rule: the direction is the steepest of the eight, and the D-infinity angle is the facet angle of Tarboton's equation (6)",
     when_to_use: "Use this after conditioning a DEM to see where water goes from each cell, or to produce the pointer grid another tool or GIS expects. Pick the encoding your software reads: ESRI's powers of two, WhiteboxTools's clockwise table, or TauDEM's 1 to 8. D-infinity gives the continuous angle instead, which spreads flow more faithfully on a hillslope but cannot be followed cell to cell.",
     limitations: "It is the published rule and nothing more: flats have no steepest descent, so a cell with no lower neighbour gets 0 and the result counts them, which is why a conditioned grid comes first. Cells on the window's edge, and cells beside no data, drain out of the data when nothing inside is lower. The grid is plane: cell area and diagonal distance come from the cell size, so a geographic grid needs its cell size in meters at the latitude. The window holds at most 25,000 cells.",
-    references: &[OCALLAGHAN, TARBOTON, WHITEBOX_POINTER, TAUDEM_D8],
+    references: &[
+        OCALLAGHAN,
+        TARBOTON,
+        ESRI_FLOW_DIRECTION,
+        WHITEBOX_POINTER,
+        TAUDEM_D8,
+    ],
     examples: &[Example {
         id: "primary",
         title: "A 10 by 10 ramp falling to the east",

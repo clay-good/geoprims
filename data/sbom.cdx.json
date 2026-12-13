@@ -1513,15 +1513,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40cloudflare/kv-asset-handler@0.5.0",
+      "bom-ref": "pkg:npm/%40cloudflare/kv-asset-handler@0.5.1",
       "name": "@cloudflare/kv-asset-handler",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "licenses": [
         {
           "expression": "MIT OR Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/%40cloudflare/kv-asset-handler@0.5.0",
+      "purl": "pkg:npm/%40cloudflare/kv-asset-handler@0.5.1",
       "scope": "excluded",
       "properties": [
         {
@@ -1551,15 +1551,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40cloudflare/workerd-darwin-64@1.20261104.1",
+      "bom-ref": "pkg:npm/%40cloudflare/workerd-darwin-64@1.20261208.1",
       "name": "@cloudflare/workerd-darwin-64",
-      "version": "1.20261104.1",
+      "version": "1.20261208.1",
       "licenses": [
         {
           "expression": "Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/%40cloudflare/workerd-darwin-64@1.20261104.1",
+      "purl": "pkg:npm/%40cloudflare/workerd-darwin-64@1.20261208.1",
       "scope": "optional",
       "properties": [
         {
@@ -1570,15 +1570,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40cloudflare/workerd-darwin-arm64@1.20261104.1",
+      "bom-ref": "pkg:npm/%40cloudflare/workerd-darwin-arm64@1.20261208.1",
       "name": "@cloudflare/workerd-darwin-arm64",
-      "version": "1.20261104.1",
+      "version": "1.20261208.1",
       "licenses": [
         {
           "expression": "Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/%40cloudflare/workerd-darwin-arm64@1.20261104.1",
+      "purl": "pkg:npm/%40cloudflare/workerd-darwin-arm64@1.20261208.1",
       "scope": "optional",
       "properties": [
         {
@@ -1589,15 +1589,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40cloudflare/workerd-linux-64@1.20261104.1",
+      "bom-ref": "pkg:npm/%40cloudflare/workerd-linux-64@1.20261208.1",
       "name": "@cloudflare/workerd-linux-64",
-      "version": "1.20261104.1",
+      "version": "1.20261208.1",
       "licenses": [
         {
           "expression": "Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/%40cloudflare/workerd-linux-64@1.20261104.1",
+      "purl": "pkg:npm/%40cloudflare/workerd-linux-64@1.20261208.1",
       "scope": "optional",
       "properties": [
         {
@@ -1608,15 +1608,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40cloudflare/workerd-linux-arm64@1.20261104.1",
+      "bom-ref": "pkg:npm/%40cloudflare/workerd-linux-arm64@1.20261208.1",
       "name": "@cloudflare/workerd-linux-arm64",
-      "version": "1.20261104.1",
+      "version": "1.20261208.1",
       "licenses": [
         {
           "expression": "Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/%40cloudflare/workerd-linux-arm64@1.20261104.1",
+      "purl": "pkg:npm/%40cloudflare/workerd-linux-arm64@1.20261208.1",
       "scope": "optional",
       "properties": [
         {
@@ -1627,16 +1627,54 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40cloudflare/workerd-windows-64@1.20261104.1",
+      "bom-ref": "pkg:npm/%40cloudflare/workerd-windows-64@1.20261208.1",
       "name": "@cloudflare/workerd-windows-64",
-      "version": "1.20261104.1",
+      "version": "1.20261208.1",
       "licenses": [
         {
           "expression": "Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/%40cloudflare/workerd-windows-64@1.20261104.1",
+      "purl": "pkg:npm/%40cloudflare/workerd-windows-64@1.20261208.1",
       "scope": "optional",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40cloudflare/workers-types@5.20261208.1",
+      "name": "@cloudflare/workers-types",
+      "version": "5.20261208.1",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/%40cloudflare/workers-types@5.20261208.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40cloudflare/workers-utils@0.64.0",
+      "name": "@cloudflare/workers-utils",
+      "version": "0.64.0",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/%40cloudflare/workers-utils@0.64.0",
+      "scope": "excluded",
       "properties": [
         {
           "name": "geoprims:ecosystem",
@@ -3945,6 +3983,63 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/%40types/node@18.19.130",
+      "name": "@types/node",
+      "version": "18.19.130",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/%40types/node@18.19.130",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/node@26.6.12",
+      "name": "@types/node",
+      "version": "26.6.12",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/%40types/node@26.6.12",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/node-fetch@2.6.13",
+      "name": "@types/node-fetch",
+      "version": "2.6.13",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/%40types/node-fetch@2.6.13",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/%40types/offscreencanvas@2019.7.3",
       "name": "@types/offscreencanvas",
       "version": "2019.7.3",
@@ -3973,6 +4068,63 @@
         }
       ],
       "purl": "pkg:npm/%40types/unist@3.0.3",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/ws@8.5.10",
+      "name": "@types/ws",
+      "version": "8.5.10",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/%40types/ws@8.5.10",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/yargs@17.0.24",
+      "name": "@types/yargs",
+      "version": "17.0.24",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/%40types/yargs@17.0.24",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/%40types/yargs-parser@21.0.3",
+      "name": "@types/yargs-parser",
+      "version": "21.0.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/%40types/yargs-parser@21.0.3",
       "scope": "excluded",
       "properties": [
         {
@@ -4021,6 +4173,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/abort-controller@3.0.0",
+      "name": "abort-controller",
+      "version": "3.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/abort-controller@3.0.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/acorn@8.18.0",
       "name": "acorn",
       "version": "8.18.0",
@@ -4030,6 +4201,25 @@
         }
       ],
       "purl": "pkg:npm/acorn@8.18.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/agentkeepalive@4.6.0",
+      "name": "agentkeepalive",
+      "version": "4.6.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/agentkeepalive@4.6.0",
       "scope": "excluded",
       "properties": [
         {
@@ -4135,6 +4325,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/asynckit@0.4.0",
+      "name": "asynckit",
+      "version": "0.4.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/asynckit@0.4.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/axe-core@4.13.0",
       "name": "axe-core",
       "version": "4.13.0",
@@ -4192,25 +4401,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/blake3-wasm@2.1.5",
-      "name": "blake3-wasm",
-      "version": "2.1.5",
-      "licenses": [
-        {
-          "expression": "MIT"
-        }
-      ],
-      "purl": "pkg:npm/blake3-wasm@2.1.5",
-      "scope": "excluded",
-      "properties": [
-        {
-          "name": "geoprims:ecosystem",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/boolbase@1.0.0",
       "name": "boolbase",
       "version": "1.0.0",
@@ -4230,6 +4420,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/call-bind-apply-helpers@1.0.2",
+      "name": "call-bind-apply-helpers",
+      "version": "1.0.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/call-bind-apply-helpers@1.0.2",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/ccount@2.0.1",
       "name": "ccount",
       "version": "2.0.1",
@@ -4239,6 +4448,25 @@
         }
       ],
       "purl": "pkg:npm/ccount@2.0.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/chalk@5.3.0",
+      "name": "chalk",
+      "version": "5.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/chalk@5.3.0",
       "scope": "excluded",
       "properties": [
         {
@@ -4325,6 +4553,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/cloudflare@5.2.0",
+      "name": "cloudflare",
+      "version": "5.2.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/cloudflare@5.2.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/clsx@2.1.1",
       "name": "clsx",
       "version": "2.1.1",
@@ -4334,6 +4581,25 @@
         }
       ],
       "purl": "pkg:npm/clsx@2.1.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/combined-stream@1.0.8",
+      "name": "combined-stream",
+      "version": "1.0.8",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/combined-stream@1.0.8",
       "scope": "excluded",
       "properties": [
         {
@@ -4629,6 +4895,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/delayed-stream@1.0.0",
+      "name": "delayed-stream",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/delayed-stream@1.0.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/dequal@2.0.3",
       "name": "dequal",
       "version": "2.0.3",
@@ -4743,6 +5028,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/devtools-protocol@0.0.1182435",
+      "name": "devtools-protocol",
+      "version": "0.0.1182435",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "purl": "pkg:npm/devtools-protocol@0.0.1182435",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/diff@9.0.0",
       "name": "diff",
       "version": "9.0.0",
@@ -4838,6 +5142,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/dotenv@16.3.1",
+      "name": "dotenv",
+      "version": "16.3.1",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:npm/dotenv@16.3.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/dset@3.1.4",
       "name": "dset",
       "version": "3.1.4",
@@ -4847,6 +5170,25 @@
         }
       ],
       "purl": "pkg:npm/dset@3.1.4",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/dunder-proto@1.0.1",
+      "name": "dunder-proto",
+      "version": "1.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/dunder-proto@1.0.1",
       "scope": "excluded",
       "properties": [
         {
@@ -4895,6 +5237,44 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/es-define-property@1.0.1",
+      "name": "es-define-property",
+      "version": "1.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/es-define-property@1.0.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/es-errors@1.3.0",
+      "name": "es-errors",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/es-errors@1.3.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/es-module-lexer@3.0.4",
       "name": "es-module-lexer",
       "version": "3.0.4",
@@ -4904,6 +5284,44 @@
         }
       ],
       "purl": "pkg:npm/es-module-lexer@3.0.4",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/es-object-atoms@1.1.2",
+      "name": "es-object-atoms",
+      "version": "1.1.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/es-object-atoms@1.1.2",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/es-set-tostringtag@2.1.0",
+      "name": "es-set-tostringtag",
+      "version": "2.1.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/es-set-tostringtag@2.1.0",
       "scope": "excluded",
       "properties": [
         {
@@ -4961,6 +5379,25 @@
         }
       ],
       "purl": "pkg:npm/esrap@2.3.7",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/event-target-shim@5.0.1",
+      "name": "event-target-shim",
+      "version": "5.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/event-target-shim@5.0.1",
       "scope": "excluded",
       "properties": [
         {
@@ -5142,6 +5579,63 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/form-data@4.0.7",
+      "name": "form-data",
+      "version": "4.0.7",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/form-data@4.0.7",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/form-data-encoder@1.7.2",
+      "name": "form-data-encoder",
+      "version": "1.7.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/form-data-encoder@1.7.2",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/formdata-node@4.4.1",
+      "name": "formdata-node",
+      "version": "4.4.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/formdata-node@4.4.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/fsevents@2.3.2",
       "name": "fsevents",
       "version": "2.3.2",
@@ -5171,6 +5665,63 @@
       ],
       "purl": "pkg:npm/fsevents@2.3.3",
       "scope": "optional",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/function-bind@1.1.2",
+      "name": "function-bind",
+      "version": "1.1.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/function-bind@1.1.2",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/get-intrinsic@1.3.0",
+      "name": "get-intrinsic",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/get-intrinsic@1.3.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/get-proto@1.0.1",
+      "name": "get-proto",
+      "version": "1.0.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/get-proto@1.0.1",
+      "scope": "excluded",
       "properties": [
         {
           "name": "geoprims:ecosystem",
@@ -5218,6 +5769,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/gopd@1.2.0",
+      "name": "gopd",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/gopd@1.2.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/h3@1.15.11",
       "name": "h3",
       "version": "1.15.11",
@@ -5227,6 +5797,63 @@
         }
       ],
       "purl": "pkg:npm/h3@1.15.11",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/has-symbols@1.1.0",
+      "name": "has-symbols",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/has-symbols@1.1.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/has-tostringtag@1.0.2",
+      "name": "has-tostringtag",
+      "version": "1.0.2",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/has-tostringtag@1.0.2",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/hasown@2.0.4",
+      "name": "hasown",
+      "version": "2.0.4",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/hasown@2.0.4",
       "scope": "excluded",
       "properties": [
         {
@@ -5322,6 +5949,25 @@
         }
       ],
       "purl": "pkg:npm/http-cache-semantics@4.3.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/humanize-ms@1.2.1",
+      "name": "humanize-ms",
+      "version": "1.2.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/humanize-ms@1.2.1",
       "scope": "excluded",
       "properties": [
         {
@@ -5769,6 +6415,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/math-intrinsics@1.1.0",
+      "name": "math-intrinsics",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/math-intrinsics@1.1.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/mdast-util-to-hast@13.2.2",
       "name": "mdast-util-to-hast",
       "version": "13.2.2",
@@ -5921,15 +6586,53 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/miniflare@5.20261104.0-beta",
-      "name": "miniflare",
-      "version": "5.20261104.0-beta",
+      "bom-ref": "pkg:npm/mime-db@1.52.0",
+      "name": "mime-db",
+      "version": "1.52.0",
       "licenses": [
         {
           "expression": "MIT"
         }
       ],
-      "purl": "pkg:npm/miniflare@5.20261104.0-beta",
+      "purl": "pkg:npm/mime-db@1.52.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/mime-types@2.1.35",
+      "name": "mime-types",
+      "version": "2.1.35",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mime-types@2.1.35",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/miniflare@5.20261208.1",
+      "name": "miniflare",
+      "version": "5.20261208.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/miniflare@5.20261208.1",
       "scope": "excluded",
       "properties": [
         {
@@ -5949,6 +6652,25 @@
         }
       ],
       "purl": "pkg:npm/mrmime@2.0.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ms@2.1.3",
+      "name": "ms",
+      "version": "2.1.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/ms@2.1.3",
       "scope": "excluded",
       "properties": [
         {
@@ -6006,6 +6728,44 @@
         }
       ],
       "purl": "pkg:npm/nlcst-to-string@4.0.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/node-domexception@1.0.0",
+      "name": "node-domexception",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/node-domexception@1.0.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/node-fetch@2.7.0",
+      "name": "node-fetch",
+      "version": "2.7.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/node-fetch@2.7.0",
       "scope": "excluded",
       "properties": [
         {
@@ -7023,6 +7783,25 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/tr46@0.0.3",
+      "name": "tr46",
+      "version": "0.0.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/tr46@0.0.3",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/trim-lines@3.0.1",
       "name": "trim-lines",
       "version": "3.0.1",
@@ -7156,15 +7935,15 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/undici@7.30.1",
+      "bom-ref": "pkg:npm/undici@8.13.1",
       "name": "undici",
-      "version": "7.30.1",
+      "version": "8.13.1",
       "licenses": [
         {
           "expression": "MIT"
         }
       ],
-      "purl": "pkg:npm/undici@7.30.1",
+      "purl": "pkg:npm/undici@8.13.1",
       "scope": "excluded",
       "properties": [
         {
@@ -7175,15 +7954,34 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/undici@8.12.4",
-      "name": "undici",
-      "version": "8.12.4",
+      "bom-ref": "pkg:npm/undici-types@5.26.5",
+      "name": "undici-types",
+      "version": "5.26.5",
       "licenses": [
         {
           "expression": "MIT"
         }
       ],
-      "purl": "pkg:npm/undici@8.12.4",
+      "purl": "pkg:npm/undici-types@5.26.5",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/undici-types@8.9.0",
+      "name": "undici-types",
+      "version": "8.9.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/undici-types@8.9.0",
       "scope": "excluded",
       "properties": [
         {
@@ -7460,53 +8258,110 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/workerd@1.20261104.1",
-      "name": "workerd",
-      "version": "1.20261104.1",
-      "licenses": [
-        {
-          "expression": "Apache-2.0"
-        }
-      ],
-      "purl": "pkg:npm/workerd@1.20261104.1",
-      "scope": "excluded",
-      "properties": [
-        {
-          "name": "geoprims:ecosystem",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/wrangler@4.158.0",
-      "name": "wrangler",
-      "version": "4.158.0",
-      "licenses": [
-        {
-          "expression": "MIT OR Apache-2.0"
-        }
-      ],
-      "purl": "pkg:npm/wrangler@4.158.0",
-      "scope": "excluded",
-      "properties": [
-        {
-          "name": "geoprims:ecosystem",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:npm/ws@8.21.0",
-      "name": "ws",
-      "version": "8.21.0",
+      "bom-ref": "pkg:npm/web-streams-polyfill@4.0.0-beta.3",
+      "name": "web-streams-polyfill",
+      "version": "4.0.0-beta.3",
       "licenses": [
         {
           "expression": "MIT"
         }
       ],
-      "purl": "pkg:npm/ws@8.21.0",
+      "purl": "pkg:npm/web-streams-polyfill@4.0.0-beta.3",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/webidl-conversions@3.0.1",
+      "name": "webidl-conversions",
+      "version": "3.0.1",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "purl": "pkg:npm/webidl-conversions@3.0.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/whatwg-url@5.0.0",
+      "name": "whatwg-url",
+      "version": "5.0.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/whatwg-url@5.0.0",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/workerd@1.20261208.1",
+      "name": "workerd",
+      "version": "1.20261208.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/workerd@1.20261208.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/wrangler@4.173.1",
+      "name": "wrangler",
+      "version": "4.173.1",
+      "licenses": [
+        {
+          "expression": "MIT OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/wrangler@4.173.1",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/ws@8.23.1",
+      "name": "ws",
+      "version": "8.23.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/ws@8.23.1",
       "scope": "excluded",
       "properties": [
         {
@@ -7640,6 +8495,25 @@
         }
       ],
       "purl": "pkg:npm/zimmerframe@1.1.5",
+      "scope": "excluded",
+      "properties": [
+        {
+          "name": "geoprims:ecosystem",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:npm/zod@4.6.6",
+      "name": "zod",
+      "version": "4.6.6",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/zod@4.6.6",
       "scope": "excluded",
       "properties": [
         {

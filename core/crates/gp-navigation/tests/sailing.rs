@@ -244,3 +244,51 @@ fn sailing_invariants() {
         "Mercator round trip longitude",
     );
 }
+
+/// Mercator sailing against the ellipsoidal rhumb line (task 2's check). The
+/// sailing's meridional parts are WGS 84's, so its course is the rhumb's to
+/// rounding. Its distance is Bowditch's l sec C, which counts a minute of
+/// latitude as one nautical mile; on the ellipsoid a minute of meridian is
+/// 1,842.9 m at the equator and 1,861.6 m at the pole, so the sailing reads
+/// between 1852/1861.6 and 1852/1842.9 of the rhumb's length. Against
+/// GeographicLib's RhumbSolve over 400 random pairs on 2026-12-13 it read
+/// 0.99567 to 1.00493 of it, with courses equal to 2.5e-10 degrees.
+#[test]
+fn mercator_sailing_against_the_ellipsoidal_rhumb() {
+    let (lo, hi) = (1852.0 / 1861.6, 1852.0 / 1842.9);
+    let (mut least, mut most) = (f64::MAX, f64::MIN);
+    let mut seed = 20261213u64;
+    let mut next = move || {
+        seed = seed
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
+        (seed >> 11) as f64 / (1u64 << 53) as f64
+    };
+    let mut cases = 0;
+    while cases < 200 {
+        let lat1 = -80.0 + 160.0 * next();
+        let lat2 = -80.0 + 160.0 * next();
+        let lon1 = -180.0 + 360.0 * next();
+        let lon2 = lon1 - 170.0 + 340.0 * next();
+        let lon2 = (lon2 + 540.0).rem_euclid(360.0) - 180.0;
+        if (lat2 - lat1).abs() < 0.5 {
+            continue;
+        }
+        cases += 1;
+        let pts = json!({"lat1": lat1, "lon1": lon1, "lat2": lat2, "lon2": lon2});
+        let m = call("navigation.sailing.mercator", pts.clone());
+        let r = call("navigation.rhumb.inverse", pts);
+        let dc = (v(&m, "course") - v(&r, "course") + 540.0).rem_euclid(360.0) - 180.0;
+        near(dc, 0.0, 1e-9, "Mercator course vs the rhumb's");
+        assert_eq!(r["distance"]["unit"], "km");
+        let ratio = v(&m, "distance") * 1.852 / v(&r, "distance");
+        assert!(
+            (lo..=hi).contains(&ratio),
+            "sailing over rhumb {ratio} outside {lo}..{hi} for {lat1}, {lon1} to {lat2}, {lon2}"
+        );
+        least = least.min(ratio);
+        most = most.max(ratio);
+    }
+    // The spread reaches toward both ends, so the bound is doing work.
+    assert!(least < 0.997 && most > 1.003, "{least} to {most}");
+}

@@ -2162,7 +2162,7 @@ const JENSON: Reference = Reference {
     year: 1988,
     edition: "Volume 54, issue 11, pages 1593-1600",
     locator: "Delineating a watershed as every cell whose flow path reaches the outlet, and snapping an outlet onto the drainage network before delineating",
-    url: "https://www.asprs.org/wp-content/uploads/pers/1988journal/nov/1988_nov_1593-1600.pdf",
+    url: "https://pubs.usgs.gov/publication/70142175",
 };
 
 /// Every cell whose D8 path reaches `outlet`, the outlet included.

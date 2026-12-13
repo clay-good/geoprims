@@ -4465,9 +4465,9 @@
       "nextExpected": null,
       "validFrom": null,
       "validTo": null,
-      "lastVerified": "2026-11-06",
-      "verificationNote": "Cited for the watershed delineation and pour-point snapping it defines, from ASPRS's open archive of the 1988 journal. The method as implemented here (a basin is every cell whose flow path reaches the outlet, and an outlet is moved onto the drainage network before delineating) is the one every GIS restates, including the WhiteboxTools JensonSnapPourPoints tool that carries their name.",
-      "freeAccessUrl": "https://www.asprs.org/wp-content/uploads/pers/1988journal/nov/1988_nov_1593-1600.pdf",
+      "lastVerified": "2026-12-13",
+      "verificationNote": "Cited for the watershed delineation and pour-point snapping it defines, from ASPRS's open archive of the 1988 journal. That copy is gone: on 2026-12-13 its PDF and the folder holding it both returned 404, so the link is now the USGS Publications Warehouse record for the paper (pubs.usgs.gov, publication 70142175), which names it with its volume and pages but holds no digital copy. The method as implemented here (a basin is every cell whose flow path reaches the outlet, and an outlet is moved onto the drainage network before delineating) is the one every GIS restates, including the WhiteboxTools JensonSnapPourPoints tool that carries their name.",
+      "freeAccessUrl": "https://pubs.usgs.gov/publication/70142175",
       "matchTerms": [
         "Extracting topographic structure"
       ],

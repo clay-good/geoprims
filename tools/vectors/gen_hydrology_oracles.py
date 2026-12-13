@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """raster.hydrology fill, flow direction and flow accumulation against
-WhiteboxTools and RichDEM (add-raster-hydrology tasks 3, 4 and 5).
+WhiteboxTools and RichDEM (add-raster-hydrology tasks 3 to 6).
 
 Writes seeded terrains as Float64 GeoTIFFs (smooth hills, noise, planted
 pits, nested depressions, and on some a no-data hole), floods each with
@@ -26,8 +26,14 @@ network, not the summing, and the direction check already covers them.
     WBT=/path/to/whitebox_tools RD=/path/to/richdem-build/apps \\
         python3 tools/vectors/gen_hydrology_oracles.py
 
-Writes core/crates/gp-raster/tests/data/hydrology_oracles.json and
-hydrology_d8_whitebox.json beside it.
+Streams: a 150 by 150 crop of Copernicus DEM GLO-30, read through GDAL's
+/vsicurl/ from the open-data tile, conditioned by the Python Priority-Flood in
+gen_hydrology.py, through WhiteboxTools' ExtractStreams, StrahlerStreamOrder
+and StreamLinkIdentifier at four thresholds, given the D8 pointer the core's
+rule chooses.
+
+Writes core/crates/gp-raster/tests/data/hydrology_oracles.json,
+hydrology_d8_whitebox.json and hydrology_streams_glo30.json beside it.
 Requires GDAL's Python bindings, WhiteboxTools 2.4.0 and RichDEM 2.3.1
 (verify/Dockerfile pins and builds both)."""
 import array
@@ -255,6 +261,134 @@ def d8_main(wbt_v):
     print(f"{len(directions)} direction and {len(accumulation)} accumulation windows -> {D8}")
 
 
+STREAMS = Path("core/crates/gp-raster/tests/data/hydrology_streams_glo30.json")
+GLO30_TILE = "Copernicus_DSM_COG_10_N39_00_W106_00_DEM"
+GLO30_URL = f"https://copernicus-dem-30m.s3.amazonaws.com/{GLO30_TILE}/{GLO30_TILE}.tif"
+# A 4.5 km square in UTM zone 13N around 39.55 N, 105.85 W (the Front Range
+# west of Georgetown, Colorado): 150 by 150 cells of 30 m.
+CROP = (424710, 4375890, 424710 + 4500, 4375890 + 4500)
+GLO30_ATTRIBUTION = (
+    "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH "
+    "2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+)
+GLO30_LIABILITY = (
+    "The organisations in charge of the Copernicus programme by law or by delegation do not incur any "
+    "liability for any use of the Copernicus WorldDEM-30."
+)
+STREAM_EPS = 1e-4
+THRESHOLDS = [25, 60, 150, 400]
+
+
+def glo30_crop(tmp):
+    """The crop, read from the official open-data tile through GDAL's
+    /vsicurl/ (only the blocks it covers are fetched), warped bilinearly to
+    30 m UTM cells and rounded to the centimeter."""
+    out = tmp / "crop.tif"
+    run(
+        [
+            "gdalwarp", "-q", "-overwrite", "-s_srs", "EPSG:4326", "-t_srs", "EPSG:32613",
+            "-tr", "30", "30", "-te", *map(str, CROP), "-r", "bilinear", "-ot", "Float64",
+            f"/vsicurl/{GLO30_URL}", str(out),
+        ]
+    )
+    return [[round(v, 2) for v in r] for r in read_tif(out)]
+
+
+def condition(z):
+    """Priority-Flood with an epsilon slope, from the Python second
+    implementation in gen_hydrology.py, so both tools start from one drained
+    grid and the comparison is of the stream rules alone."""
+    import ast
+    import heapq
+
+    # Only these two functions: importing the module would print its vectors.
+    src = Path(__file__).with_name("gen_hydrology.py").read_text()
+    keep = [n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name in ("neighbours", "priority_flood")]
+    scope = {"heapq": heapq, "EPS": STREAM_EPS}
+    exec(compile(ast.Module(body=keep, type_ignores=[]), "gen_hydrology.py", "exec"), scope)
+    h, w = len(z), len(z[0])
+    flat = scope["priority_flood"]([v for r in z for v in r], w, h, eps=STREAM_EPS)
+    return [flat[r * w : (r + 1) * w] for r in range(h)]
+
+
+WBT_CODE = {(0, 1): 2, (1, 1): 4, (1, 0): 8, (1, -1): 16, (0, -1): 32, (-1, -1): 64, (-1, 0): 128, (-1, 1): 1}
+
+
+def pointer(z, cell):
+    """D8 by the core's rule (steepest descent, ties to the first in ESRI's
+    order), in WhiteboxTools' codes, with the number of cells that had a tie.
+    Handing WhiteboxTools this pointer keeps the comparison to the stream
+    rules: which way water goes at a tie is the flow-direction test's
+    business, where the two are shown to differ only there."""
+    h, w = len(z), len(z[0])
+    out, ties = [], 0
+    for i in range(h):
+        for j in range(w):
+            best, slopes = None, []
+            for dr, dc in ESRI_ORDER:
+                r, c = i + dr, j + dc
+                if 0 <= r < h and 0 <= c < w:
+                    d = cell * math.sqrt(2) if dr and dc else cell
+                    s = (z[i][j] - z[r][c]) / d
+                    slopes.append(s)
+                    if s > 0 and (best is None or s > best[1]):
+                        best = ((dr, dc), s)
+            out.append(WBT_CODE[best[0]] if best else 0)
+            ties += best is not None and slopes.count(best[1]) > 1
+    return [out[r * w : (r + 1) * w] for r in range(h)], ties
+
+
+def write_ints(path, grid):
+    h, w = len(grid), len(grid[0])
+    ds = gdal.GetDriverByName("GTiff").Create(str(path), w, h, 1, gdal.GDT_Int16)
+    ds.SetGeoTransform((0.0, 30.0, 0.0, h * 30.0, 0.0, -30.0))
+    ds.SetProjection(_utm15())
+    ds.GetRasterBand(1).WriteRaster(0, 0, w, h, array.array("h", [v for r in grid for v in r]).tobytes(), buf_type=gdal.GDT_Int16)
+    ds = None
+
+
+def streams_main(wbt_v):
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        z = condition(glo30_crop(tmp))
+        codes, ties = pointer(z, 30.0)
+        pntr, acc = tmp / "pntr.tif", tmp / "acc.tif"
+        write_ints(pntr, codes)
+        run([WBT, "-r=D8FlowAccumulation", f"--input={pntr}", f"--output={acc}", "--out_type=cells", "--pntr", "--max_procs=1"])
+        networks = []
+        for t in THRESHOLDS:
+            st, order, links = tmp / f"st{t}.tif", tmp / f"ord{t}.tif", tmp / f"lnk{t}.tif"
+            # ExtractStreams keeps accumulation greater than its threshold;
+            # geoprims keeps at least its own. Counts are whole cells, so
+            # half a cell less is the same network.
+            run([WBT, "-r=ExtractStreams", f"--flow_accum={acc}", f"--output={st}", f"--threshold={t - 0.5}", "--zero_background", "--max_procs=1"])
+            run([WBT, "-r=StrahlerStreamOrder", f"--d8_pntr={pntr}", f"--streams={st}", f"--output={order}", "--zero_background", "--max_procs=1"])
+            run([WBT, "-r=StreamLinkIdentifier", f"--d8_pntr={pntr}", f"--streams={st}", f"--output={links}", "--zero_background", "--max_procs=1"])
+            networks.append({"threshold_cells": t, "order": ints(order), "link": ints(links)})
+    STREAMS.write_text(
+        json.dumps(
+            {
+                "about": f"WhiteboxTools ExtractStreams, StrahlerStreamOrder and StreamLinkIdentifier at four "
+                f"thresholds on a 150 by 150 crop of Copernicus DEM GLO-30 ({GLO30_TILE} from the open-data bucket, "
+                f"EGM2008 heights; a surface model), warped to 30 m cells in UTM 13N over {CROP}, rounded "
+                f"to 0.01 m, and conditioned by Priority-Flood with epsilon {STREAM_EPS} m. WhiteboxTools is "
+                "given the D8 pointer the core's rule chooses, ties included, so only the stream rules are "
+                "compared. Order and link id are 0 off the network. tools/vectors/gen_hydrology_oracles.py",
+                "attribution": GLO30_ATTRIBUTION,
+                "liability": GLO30_LIABILITY,
+                "whitebox": wbt_v,
+                "cell_size": 30.0,
+                "ties": ties,
+                "rows": rows_text(z),
+                "networks": networks,
+            },
+            separators=(",", ":"),
+        )
+        + "\n"
+    )
+    print(f"{len(networks)} networks -> {STREAMS}")
+
+
 def main():
     rng = random.Random(20261213)
     wbt_v, rd_v = versions()
@@ -314,6 +448,7 @@ def main():
     )
     print(f"{len(cases)} cases -> {FIX} ({wbt_v}; {rd_v})")
     d8_main(wbt_v)
+    streams_main(wbt_v)
 
 
 if __name__ == "__main__":

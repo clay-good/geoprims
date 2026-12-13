@@ -48,12 +48,14 @@ The threshold is the model of what a channel is, and nothing here picks it: a di
 - verifiedBy: golden vectors v001 to v004 and `core/crates/gp-raster/tests/hydrology.rs` `stream_order_rule`
 - verifiedOn: 2026-11-06
 
-Parity with WhiteboxTools `StrahlerStreamOrder`, which the change's task 2 asks for, is still pending: it lives in the differential container, which this machine cannot build.
+The networks also agree with WhiteboxTools 2.4.0 on a real DEM, a crop of Copernicus GLO-30, at four thresholds (see Differential tests). The crop is chosen here rather than taken from a publication, so this example still counts as the specification's own.
 
 ## Differential tests
 
 - `tools/vectors/gen_streams.py` builds the 20 vectors in `core/vectors/raster.hydrology.streams.jsonl` from a second implementation written in Python. Its ordering works differently from the core's: it passes over the network repeatedly, ordering whatever has all its tributaries already ordered, rather than sweeping once in topological order, so the two agree only if both are right. The cases are the spec's order rule at four thresholds, a threshold no cell reaches, a valley at three thresholds, an outward-draining cone at two, a valley with a no-data hole, six seeded random terrains, and three refusals. Six of them pin every link's order, cell count and outlet area.
-- Pending: WhiteboxTools, which the change's reference container pins (task 2); it could not be installed on this machine, so no parity figure is claimed.
+- `core/crates/gp-raster/tests/hydrology_oracles.rs` `streams_match_whitebox_on_glo30` runs a 150 by 150 crop of Copernicus DEM GLO-30 (tile N39 W106, 30 m cells in UTM 13N west of Georgetown, Colorado) from `tools/vectors/gen_hydrology_oracles.py`, conditioned by the Python Priority-Flood above, through WhiteboxTools 2.4.0 ExtractStreams, StrahlerStreamOrder and StreamLinkIdentifier at thresholds of 25, 60, 150 and 400 cells. WhiteboxTools is given the D8 pointer this tool's rule chooses, so only the stream rules are compared; the flow-direction note covers ties. Across the four networks (3,027, 1,516, 817 and 472 channel cells; 566, 216, 83 and 23 links; up to fifth order) the channel cells, the links found, the links of each order and every cell's order agree, with one exception. Run 2026-12-13 on WhiteboxTools built from the source `verify/Dockerfile` pins.
+- The exception is a WhiteboxTools defect. Its StrahlerStreamOrder adds one to a channel cell with no lower neighbour each time a walk from a source reaches it, so a lone first-order channel ends as second order where it leaves the window, and a fifth-order trunk as sixth. Those outlet cells (21 over the four networks) are the only place the test lets the two differ, and only with WhiteboxTools higher; 13 of them actually differ, in every one of the four networks. Links that are only such a cell are counted apart and match in number (11 over the four networks).
+- The GLO-30 crop carries its attribution in the fixture: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
 ## Invariants
 

@@ -1,5 +1,5 @@
 //! Hydrology against WhiteboxTools 2.4.0 and RichDEM 2.3.1 (add-raster-hydrology
-//! tasks 3 to 5): filling here, then D8 directions and accumulation below. Seeded terrains with planted and nested pits, a third of them with
+//! tasks 3 to 6): filling here, then D8 directions, accumulation and streams. Seeded terrains with planted and nested pits, a third of them with
 //! a no-data hole, flat-filled by both references
 //! (tools/vectors/gen_hydrology_oracles.py).
 //!
@@ -253,4 +253,167 @@ fn d8_accumulation_matches_whitebox() {
         }
     }
     assert!(cells > 15_000, "only {cells} cells compared");
+}
+
+/// Whether no neighbour of cell i inside the window is lower: water leaves the
+/// window there, or would pool if it were inside.
+fn is_outlet(z: &[f64], w: usize, i: usize) -> bool {
+    let h = z.len() / w;
+    let (r, c) = ((i / w) as i64, (i % w) as i64);
+    !(-1..=1).any(|dr| {
+        (-1..=1).any(|dc| {
+            let (rr, cc) = (r + dr, c + dc);
+            (dr, dc) != (0, 0)
+                && rr >= 0
+                && cc >= 0
+                && rr < h as i64
+                && cc < w as i64
+                && z[rr as usize * w + cc as usize] < z[i]
+        })
+    })
+}
+
+/// Streams on a real DEM: a 150 by 150 crop of Copernicus GLO-30, conditioned
+/// by the Python Priority-Flood, at four thresholds. WhiteboxTools is handed
+/// the D8 pointer this tool's rule chooses, so what is compared is the stream
+/// rules alone: which cells are channel, their Strahler order, and how the
+/// network splits into links.
+#[test]
+fn streams_match_whitebox_on_glo30() {
+    let fx = windows("hydrology_streams_glo30.json");
+    let cell = fx["cell_size"].as_f64().unwrap();
+    let rows: Vec<Value> = fx["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|r| json!({ "row": r }))
+        .collect();
+    let w = fx["rows"][0].as_str().unwrap().split(',').count();
+    let z: Vec<f64> = parse(&fx["rows"], f64::NAN)
+        .into_iter()
+        .map(|v| v.unwrap())
+        .collect();
+    let networks = fx["networks"].as_array().unwrap();
+    assert_eq!(networks.len(), 4);
+    let mut highest = 0u64;
+    for net in networks {
+        let t = net["threshold_cells"].as_u64().unwrap();
+        let input = json!({
+            "elevations": rows,
+            "cell_size": format!("{cell} m"),
+            "threshold_cells": t,
+        })
+        .to_string();
+        let out: Value =
+            serde_json::from_str(&REGISTRY.invoke("raster.hydrology.streams", &input)).unwrap();
+        assert_eq!(out["ok"], true, "threshold {t}: {out}");
+        let r = &out["result"];
+        // Each cell's order is the highest of the links through it: a
+        // junction ends the links above it and starts the one below, whose
+        // order is never lower.
+        let theirs: Vec<u64> = net["order"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|o| o.as_u64().unwrap())
+            .collect();
+        let their_link: Vec<u64> = net["link"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|o| o.as_u64().unwrap())
+            .collect();
+        let mut ours = vec![0u64; theirs.len()];
+        let links = r["links"].as_array().unwrap();
+        for v in r["vertices"].as_array().unwrap() {
+            let col = (v["east"]["value"].as_f64().unwrap() / cell - 0.5).round() as usize;
+            let row = (v["south"]["value"].as_f64().unwrap() / cell - 0.5).round() as usize;
+            let link = v["link"].as_u64().unwrap() as usize;
+            let i = row * w + col;
+            ours[i] = ours[i].max(links[link - 1]["order"].as_u64().unwrap());
+        }
+        // WhiteboxTools' StrahlerStreamOrder adds one to a channel cell with
+        // no lower neighbour each time a walk from a source reaches it
+        // (`output.increment` in strahler_order.rs, for "no downslope
+        // neighbour, e.g. at the edge of the grid"), so a lone first-order
+        // channel ends as second order there. Those outlet cells are the
+        // only place it may differ, and only by reading higher.
+        for (i, (x, y)) in ours.iter().zip(&theirs).enumerate() {
+            let at = format!(
+                "threshold {t}, row {}, column {}: geoprims {x}, WhiteboxTools {y}",
+                i / w + 1,
+                i % w + 1
+            );
+            if *x > 0 && is_outlet(&z, w, i) {
+                assert!(y >= x, "{at}");
+            } else {
+                assert_eq!(x, y, "{at}");
+            }
+        }
+        assert_eq!(
+            r["channel_cells"].as_u64().unwrap(),
+            theirs.iter().filter(|o| **o != 0).count() as u64,
+            "threshold {t}: channel cells"
+        );
+        // Links: the same number in all, and the same number of each order.
+        // A link's order is that of its cells away from an outlet; a link
+        // that is only an outlet cell (a junction where water leaves the
+        // window) has no such cell in WhiteboxTools' grid, so those are
+        // counted apart and must be as many in both.
+        let mut their_links: std::collections::BTreeMap<u64, (Option<u64>, bool)> =
+            std::collections::BTreeMap::new();
+        for (i, l) in their_link.iter().enumerate().filter(|(_, l)| **l > 0) {
+            let e = their_links.entry(*l).or_insert((None, true));
+            if !is_outlet(&z, w, i) {
+                assert!(
+                    e.0.is_none_or(|o| o == theirs[i]),
+                    "threshold {t}: WhiteboxTools link {l} has two orders"
+                );
+                e.0 = Some(theirs[i]);
+                e.1 = false;
+            }
+        }
+        assert_eq!(links.len(), their_links.len(), "threshold {t}: links found");
+        let mut by_order_theirs: std::collections::BTreeMap<u64, usize> = Default::default();
+        let mut outlet_links_theirs = 0;
+        for (order, only_outlet) in their_links.values() {
+            match order {
+                Some(o) if !only_outlet => *by_order_theirs.entry(*o).or_default() += 1,
+                _ => outlet_links_theirs += 1,
+            }
+        }
+        let mut by_order_ours: std::collections::BTreeMap<u64, usize> = Default::default();
+        let mut outlet_links_ours = 0;
+        for l in links {
+            let only_outlet = l["cells"].as_u64() == Some(1) && {
+                let v = r["vertices"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .find(|v| v["link"] == l["link"])
+                    .unwrap();
+                let col = (v["east"]["value"].as_f64().unwrap() / cell - 0.5).round() as usize;
+                let row = (v["south"]["value"].as_f64().unwrap() / cell - 0.5).round() as usize;
+                is_outlet(&z, w, row * w + col)
+            };
+            if only_outlet {
+                outlet_links_ours += 1;
+            } else {
+                *by_order_ours
+                    .entry(l["order"].as_u64().unwrap())
+                    .or_default() += 1;
+            }
+        }
+        assert_eq!(
+            by_order_ours, by_order_theirs,
+            "threshold {t}: links per order"
+        );
+        assert_eq!(
+            outlet_links_ours, outlet_links_theirs,
+            "threshold {t}: links that are only an outlet cell"
+        );
+        highest = highest.max(r["highest_order"].as_u64().unwrap());
+    }
+    // A network of a few orders, or the comparison proves little.
+    assert!(highest >= 4, "highest order only {highest}");
 }

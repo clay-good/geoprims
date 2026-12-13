@@ -22,6 +22,7 @@ pub mod nzgd;
 pub mod osi;
 pub mod ostn15;
 pub mod rdnap;
+pub mod sageoid;
 
 use gp_base::tool::{Registry, ToolDef};
 
@@ -37,6 +38,7 @@ pub static TOOLS: &[&ToolDef] = &[
     &chenyx06::CHENYX06,
     &rdnap::RDNAP_FORWARD,
     &rdnap::RDNAP_INVERSE,
+    &sageoid::SAGEOID2010,
 ];
 
 pub static REGISTRY: Registry = Registry {

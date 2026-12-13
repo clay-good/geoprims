@@ -47,23 +47,29 @@ function heightStack(args, result) {
   const pad = (hi - lo) * 0.15 || 1;
   const Y = (v) => 190 - ((v - lo + pad) / (hi - lo + 2 * pad)) * 150;
   // Each surface is named just above its right end, so a long name stays in the drawing.
-  const rule = (v, cls, label) => `${line(cls, [40, Y(v)], [300, Y(v)])}${text('dg-muted-text', 300, Y(v) - 4, label, 'end')}`;
+  const rule = (v, cls, label, below = false) => `${line(cls, [40, Y(v)], [300, Y(v)])}${text('dg-muted-text', 300, Y(v) + (below ? 12 : -4), label, 'end')}`;
+  // A geoid close to the ellipsoid on this scale would put the two names on
+  // top of each other, so the lower surface is then named under its line.
+  const close = Math.abs(Y(0) - Y(N)) < 16;
   // The geoid is drawn wavy, because it is: it is an equipotential surface,
   // not a second ellipsoid.
   const wave = (v) => {
     const y = Y(v);
     let d = `M40 ${f1(y)}`;
     for (let x = 40; x < 285; x += 35) d += `q17.5 ${x % 70 === 40 ? -4 : 4} 35 0`;
-    return `<path class="dg-muted dg-dash" d="${d}"/>${text('dg-muted-text', 300, y - 7, `Geoid, N ${disp(result, 'geoid_height')}`, 'end')}`;
+    return `<path class="dg-muted dg-dash" d="${d}"/>${text('dg-muted-text', 300, close && N < 0 ? y + 14 : y - 7, `Geoid, N ${disp(result, 'geoid_height')}`, 'end')}`;
   };
   const body = [
-    rule(0, 'dg-grid', 'Ellipsoid'),
+    rule(0, 'dg-grid', 'Ellipsoid', close && N >= 0),
     wave(N),
     ground === null ? '' : rule(ground, 'dg-runway', `Terrain ${args.terrain ?? ''}`),
     dot(145, Y(h), 'dg-dot-now'),
     text('dg-label', 145, Y(h) - 10, `Here: ${disp(result, 'ellipsoidal')} above the ellipsoid`, 'middle'),
-    arrow(60, Y(0), 60, Y(h), 'dg-accent', `h ${disp(result, 'ellipsoidal')}`, 0.5, -1),
-    arrow(100, Y(N), 100, Y(h), 'dg-accent', `H ${disp(result, 'orthometric')}`, 0.5, 1),
+    // The two arrows stand in from the edge with their names on the outer
+    // sides, so a four-digit height stays inside the drawing and the names
+    // stay clear of each other when the geoid is close to the ellipsoid.
+    arrow(84, Y(0), 84, Y(h), 'dg-accent', `h ${disp(result, 'ellipsoidal')}`, 0.5, -1),
+    arrow(112, Y(N), 112, Y(h), 'dg-accent', `H ${disp(result, 'orthometric')}`, 0.5, 1),
     ground === null ? '' : arrow(200, Y(ground), 200, Y(h), 'dg-accent', `AGL ${disp(result, 'agl')}`, 0.5, 1),
   ].join('');
   const title = `Height references here: ${disp(result, 'ellipsoidal')} above the ellipsoid, ${disp(result, 'orthometric')} above the geoid, which is itself ${disp(result, 'geoid_height')} above the ellipsoid` +
@@ -146,6 +152,7 @@ function bearingTurn(args, result) {
 export const DIAGRAMS = {
   'geodesy.frame.to-local': skyPlot,
   'geodesy.height.convert': heightStack,
+  'geodesy.height.sageoid2010': heightStack,
   'geodesy.magnetic.true-to-magnetic': magneticCompass,
   'geodesy.datum.nad83': datumShift,
   'geodesy.parse.bearing-difference': bearingTurn,

@@ -5036,6 +5036,26 @@
       "matchTerms": [
         "Hipparcos"
       ]
+    },
+    {
+      "id": "chandler-merry-2010-sageoid10",
+      "name": "The South African Geoid 2010: SAGEOID10",
+      "issuer": "G. Chandler and C. L. Merry, PositionIT",
+      "currentEdition": "PositionIT, June 2010, pp. 29-33",
+      "currentReleaseDate": "2010-06-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-13",
+      "verificationNote": "Read on 2026-12-13 as the PDF the International Service for the Geoid hosts beside the model: the hybrid method, the 2.5' grid from 35°S to 22°S and 16°E to 33°E, cross-validation RMS 7 cm, Table 2's 39 independent benchmarks (mean 0.4 cm, standard deviation 7 cm, worst 28 cm near Port Shepstone), and the provisos that the model is valid only inside South Africa and only for TrigNet ITRF2005 heights to the Land Levelling Datum. It prints no worked point. The grid is CD:NGI's SAGEOID2010.dat as PROJ-data distributes it (za_cdngi_sageoid2010.tif, CC BY 4.0, sha256 3e13e63b…59a1e), because CD:NGI's original is on an FTP server; 28 places and 5,000 random points agree with PROJ 9.9.0's vgridshift on the same grid.",
+      "freeAccessUrl": "https://www.isgeoid.polimi.it/Geoid/Africa/SouthAfrica/The%20South%20African.pdf",
+      "matchTerms": [
+        "The South African Geoid 2010: SAGEOID10"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
     }
   ]
 }

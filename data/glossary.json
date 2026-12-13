@@ -218,6 +218,14 @@
       ]
     },
     {
+      "id": "cd-ngi",
+      "term": "CD:NGI",
+      "expansion": "Chief Directorate: National Geospatial Information",
+      "definition": "South Africa's national mapping and geodetic agency, which runs the TrigNet GNSS network and publishes the SAGEOID2010 geoid.",
+      "source": "chandler-merry-2010-sageoid10",
+      "relatedTools": []
+    },
+    {
       "id": "cfr",
       "term": "CFR",
       "expansion": "Code of Federal Regulations",
@@ -774,7 +782,8 @@
         "geodesy.datum.ostn15",
         "geodesy.datum.ostn15-inverse",
         "geodesy.datum.rdnaptrans",
-        "geodesy.datum.rdnaptrans-inverse"
+        "geodesy.datum.rdnaptrans-inverse",
+        "geodesy.height.sageoid2010"
       ]
     },
     {

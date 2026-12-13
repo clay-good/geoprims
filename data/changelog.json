@@ -2,6 +2,15 @@
   "note": "User-facing changes, newest first. kind is result-change (a published result moved: every superseded golden vector must be listed here), added, fixed, or changed. A result change beyond tolerance also bumps the tool version. Rendered at /changelog/ and checked by tools/trust/changelog.test.mjs.",
   "entries": [
     {
+      "date": "2026-12-13",
+      "kind": "added",
+      "tools": [
+        "geodesy.height.sageoid2010"
+      ],
+      "vectors": [],
+      "summary": "South African heights by SAGEOID2010. A GNSS height in South Africa becomes a height on the Land Levelling Datum, or back, by the hybrid geoid CD:NGI publishes, which its authors put at 7 cm. The geoid is 4 to 38 m above the ellipsoid across the grid. It agrees with PROJ on the same grid at 5,000 random points. The grid is a 512 KB download the first time it runs, and an offline pack. The tool is experimental."
+    },
+    {
       "date": "2026-11-21",
       "kind": "fixed",
       "tools": [

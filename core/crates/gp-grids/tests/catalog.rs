@@ -50,6 +50,10 @@ fn put_assets() {
             "beta2007@2009/beta2007.grid",
             "assets/data/beta2007/2009/beta2007.grid",
         ),
+        (
+            "sageoid2010@2010/sageoid2010.grid",
+            "assets/data/sageoid2010/2010/sageoid2010.grid",
+        ),
     ] {
         let full = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../..")
@@ -100,6 +104,7 @@ fn catalog_lint_examples_vectors() {
             "geodesy.grid-ref.irish-inverse",
             "geodesy.grid-ref.itm-forward",
             "geodesy.grid-ref.itm-inverse",
+            "geodesy.height.convert",
             "geodesy.projection.etrs89-forward",
             "geodesy.projection.etrs89-inverse",
             "geodesy.projection.lv95-forward",

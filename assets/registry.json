@@ -481,6 +481,30 @@
         "mcp-server"
       ],
       "interpolation": "Bilinear between the nodes of the finer of NSGI's two nested grids that reaches the point, the ETRS89 to RD direction by iteration, as RDNAPTRANS™2018 sections 2.3 and 2.5 specify"
+    },
+    {
+      "id": "sageoid2010",
+      "version": "2010",
+      "title": "SAGEOID2010: the South African hybrid geoid (SAGEOID10)",
+      "issuer": "Chief Directorate: National Geospatial Information (CD:NGI), South Africa",
+      "license": "CC BY 4.0",
+      "attribution": "Derived from SAGEOID2010 by the Chief Directorate: National Geospatial Information (CD:NGI), South Africa, licensed under CC BY 4.0.",
+      "sourceUrl": "https://cdn.proj.org/za_cdngi_sageoid2010.tif",
+      "retrievedAt": "2026-12-13",
+      "files": {
+        "sageoid2010.grid": {
+          "sha256": "cf2b0f10f8c84c562fb4d70ea8f96628a5de371fb8349b62cc03d137151478af",
+          "bytes": 512127
+        }
+      },
+      "tiling": "one file for South Africa, 17° by 13°, far coarser than the 1° privacy floor",
+      "loadPolicy": "on-demand",
+      "offlinePack": "Convert GNSS heights in South Africa to Land Levelling Datum heights offline with SAGEOID2010.",
+      "consumers": [
+        "web-assets",
+        "mcp-server"
+      ],
+      "interpolation": "Bilinear between the 2.5′ nodes, as PROJ's vgridshift applies the same grid"
     }
   ]
 }

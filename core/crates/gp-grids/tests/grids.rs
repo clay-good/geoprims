@@ -445,3 +445,60 @@ fn ch1903plus_moves_switzerland_south_west_and_up_and_round_trips() {
         "100 m of height moved the latitude {d} m"
     );
 }
+
+#[test]
+fn sageoid2010_heights_round_trip_and_stay_in_the_grids_range() {
+    // add-international-grids, geodesy/national-grids: GNSS heights to the
+    // South African Land Levelling Datum by CD:NGI's SAGEOID2010, read from
+    // the committed package.
+    gp_base::assets::put(
+        "sageoid2010@2010/sageoid2010.grid",
+        &std::fs::read(format!(
+            "{}/../../../assets/data/sageoid2010/2010/sageoid2010.grid",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .unwrap(),
+    );
+    let call = |input: serde_json::Value| -> Value {
+        serde_json::from_str(&REGISTRY.invoke("geodesy.height.sageoid2010", &input.to_string()))
+            .unwrap()
+    };
+    let num = |v: &Value, f: &str| v["result"][f]["value"].as_f64().unwrap();
+    for (lat, lon, h) in [
+        (-25.74, 28.21, 1400.0),
+        (-33.93, 18.43, 40.0),
+        (-29.86, 31.02, 30.0),
+        (-34.83, 20.01, 30.0),
+        (-22.35, 30.04, 560.0),
+    ] {
+        let up = call(serde_json::json!({"lat": lat, "lon": lon, "height": h}));
+        assert_eq!(up["ok"], true, "{up}");
+        let n = num(&up, "geoid_height");
+        // The grid's own nodes run from 3.81 m to 37.98 m (gdalinfo -stats on
+        // za_cdngi_sageoid2010.tif), and bilinear interpolation cannot leave
+        // that range.
+        assert!((3.81..=37.99).contains(&n), "{lat}, {lon}: N {n}");
+        assert!((num(&up, "converted") - (h - n)).abs() < 1e-9, "{up}");
+        assert_eq!(num(&up, "ellipsoidal"), h, "{up}");
+        let back = call(serde_json::json!({
+            "lat": lat, "lon": lon, "height": num(&up, "converted"), "from": "orthometric"
+        }));
+        assert_eq!(back["ok"], true, "{back}");
+        assert!((num(&back, "converted") - h).abs() < 1e-9, "{back}");
+        assert_eq!(num(&back, "geoid_height"), n, "{back}");
+    }
+    // The grid's corners answer; a step past any edge does not.
+    for (lat, lon) in [(-35.0, 16.0), (-22.0, 33.0)] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["ok"], true, "{lat}, {lon}: {r}");
+    }
+    for (lat, lon) in [
+        (-35.01, 25.0),
+        (-21.99, 25.0),
+        (-28.0, 15.99),
+        (-28.0, 33.01),
+    ] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{lat}, {lon}: {r}");
+    }
+}

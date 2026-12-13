@@ -21,6 +21,7 @@ export const MODULE_EXCEPTIONS = [
   ['geodesy.datum.osi-polynomial', 'national-grids'],
   ['geodesy.datum.ostn15', 'national-grids'],
   ['geodesy.datum.rdnaptrans', 'national-grids'],
+  ['geodesy.height.sageoid2010', 'national-grids'],
 ];
 
 export function moduleFor(toolId) {

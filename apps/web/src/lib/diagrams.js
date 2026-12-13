@@ -103,6 +103,7 @@ const DIAGRAMS = Object.fromEntries(
     'navigation.vessel.under-keel-clearance',
     'raster.hydrology.streams',
     'raster.hydrology.watershed',
+    'geodesy.height.sageoid2010',
   ].map((id) => [id, PARTS[id.split('.')[0]][id]]),
 );
 

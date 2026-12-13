@@ -1119,6 +1119,12 @@
             "ellipsoidal-to-orthometric",
             "orthometric-to-ellipsoidal"
           ]
+        },
+        {
+          "want": "turn a GNSS height in South Africa into a Land Levelling Datum height by SAGEOID2010",
+          "tools": [
+            "sageoid2010"
+          ]
         }
       ]
     },

@@ -9,7 +9,7 @@ Density altitude before a flight. Ground sample distance for a drone survey. A t
 
 ## Why trust it
 
-- **Accurate.** Reference methods, not shortcuts: Karney geodesics rather than haversine, checked against GeographicLib, PROJ, H3, and published worked examples.
+- **Accurate.** Reference methods, not shortcuts: Karney geodesics rather than haversine, checked against GeographicLib, PROJ, H3, WhiteboxTools, RichDEM, and published worked examples.
 - **Cited.** Every result names its source, edition, and section. The build fails if a source goes out of date.
 - **Honest.** Assumptions like datum, true vs. magnetic north, and rules of thumb show up as warnings, not fine print. Tools that pass full verification are marked stable; the rest say experimental.
 - **Private.** No ads, accounts, tracking, or server-side math. Your inputs never leave your device.

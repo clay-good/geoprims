@@ -42,12 +42,13 @@ D8 commits a whole cell's water to one of eight directions, so on a hillslope th
 - verifiedBy: golden vectors v001 to v004 and `core/crates/gp-raster/tests/hydrology.rs` `flow_direction_scenarios`
 - verifiedOn: 2026-11-06
 
-Parity with WhiteboxTools `D8Pointer` and `DInfPointer`, which the change's task 2 asks for, is still pending: both live in the differential container, which this machine cannot build.
+D8 also agrees with WhiteboxTools 2.4.0 `D8Pointer` on 1,000 seeded windows, except at exact ties (see Differential tests). The windows are seeded here rather than published, so this example still counts as the specification's own.
 
 ## Differential tests
 
 - `tools/vectors/gen_flowdir.py` builds the 22 vectors in `core/vectors/raster.hydrology.flow-direction.jsonl` from a second implementation written in Python from the papers, sharing no code with the core: the spec's ramp in all three encodings and by D-infinity, ramps the other three ways, a plane falling south-east, Tarboton's outward-draining cone by both methods and in TauDEM codes, an unconditioned pit, a no-data hole, six seeded random terrains, and two refusals. Nine of them pin the whole pointer grid row by row; the rest pin the counts and the steepest slope.
-- Pending: WhiteboxTools and richdem, which the change's reference container pins (task 2). Neither could be installed on this machine, so no parity figure is claimed.
+- `core/crates/gp-raster/tests/hydrology_oracles.rs` runs 1,000 seeded windows (3 to 12 cells a side, 53,669 cells, some with flats or no-data cells) from `tools/vectors/gen_hydrology_oracles.py` through WhiteboxTools 2.4.0 D8Pointer, built from the source `verify/Dockerfile` pins, in its own codes. Elevations are rounded to 0.1 m so equal slopes occur. All 53,669 cells agree except 63, and the test checks that each of those is an exact tie: two neighbours fall equally steeply, this tool keeps the first in ESRI's order (east first), and WhiteboxTools keeps the first in its own (north-east first). Cells with no lower neighbour (2,358 of them) are 0 in both. Run 2026-12-13.
+- Not compared: D-infinity against WhiteboxTools DInfPointer, whose facet rules depart from Tarboton 1997 as written (a facet counts only when both its neighbours are lower, and the last tie wins). The Python second implementation above covers it.
 
 ## Invariants
 

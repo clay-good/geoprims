@@ -44,12 +44,13 @@ D8's count is exact for its own rule but the rule itself is a staircase: a hills
 - verifiedBy: golden vectors v001 and v002 and `core/crates/gp-raster/tests/hydrology.rs` `flow_accumulation_scenarios`
 - verifiedOn: 2026-11-06
 
-Parity with WhiteboxTools `D8FlowAccumulation` and richdem, which the change's task 2 asks for, is still pending: both live in the differential container, which this machine cannot build.
+D8 accumulation also agrees exactly with WhiteboxTools 2.4.0 `D8FlowAccumulation` on 150 seeded windows (see Differential tests). The windows are seeded here rather than published, so this example still counts as the specification's own.
 
 ## Differential tests
 
 - `tools/vectors/gen_flowaccum.py` builds the 19 vectors in `core/vectors/raster.hydrology.flow-accumulation.jsonl`. Its D8 oracle uses a different method from the core's: it walks every cell's water downhill one step at a time, needing no ordering at all, so the two agree only if both are right. Its D-infinity oracle sums from the highest cell down with Tarboton's proportional split. The cases are the spec's east ramp by both methods, ramps south and south-east, a valley that gathers along its floor, an outward-draining cone, a pit, a no-data hole, six seeded random terrains, and two refusals; eight of them pin the whole accumulation grid row by row.
-- Pending: WhiteboxTools and richdem, which the change's reference container pins (task 2). Neither could be installed on this machine, so no parity figure is claimed.
+- `core/crates/gp-raster/tests/hydrology_oracles.rs` runs 150 seeded windows (3 to 20 cells a side, 19,666 cells, some with no-data cells, none with a tie between two steepest neighbours) from `tools/vectors/gen_hydrology_oracles.py` through WhiteboxTools 2.4.0 D8FlowAccumulation counting cells, built from the source `verify/Dockerfile` pins. Every cell agrees exactly. Ties are left out because they change which way water goes, not how it is summed, and the flow-direction comparison covers them. Run 2026-12-13.
+- Not compared: D-infinity accumulation, since WhiteboxTools' D-infinity pointer departs from Tarboton 1997 as written, and RichDEM's accumulation, which has not been run against this tool. The Python second implementation above covers both methods.
 
 ## Invariants
 

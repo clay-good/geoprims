@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""raster.hydrology.fill against WhiteboxTools and RichDEM
-(add-raster-hydrology task 3).
+"""raster.hydrology fill, flow direction and flow accumulation against
+WhiteboxTools and RichDEM (add-raster-hydrology tasks 3, 4 and 5).
 
 Writes seeded terrains as Float64 GeoTIFFs (smooth hills, noise, planted
 pits, nested depressions, and on some a no-data hole), floods each with
@@ -14,10 +14,20 @@ work. The epsilon slopes are not comparable this way: RichDEM steps by the
 next representable double and WhiteboxTools by its own flat increment, while
 geoprims steps by a fixed epsilon in meters.
 
+Flow direction: 1,000 small windows, their elevations rounded to a tenth of
+a meter so that ties happen, through WhiteboxTools' D8Pointer. A tie (two
+neighbours falling equally steeply) is the one place the two may differ,
+since each keeps the first steepest neighbour in its own order.
+
+Flow accumulation: 150 windows without ties, through WhiteboxTools'
+D8FlowAccumulation counting cells. Ties are left out because they change the
+network, not the summing, and the direction check already covers them.
+
     WBT=/path/to/whitebox_tools RD=/path/to/richdem-build/apps \\
         python3 tools/vectors/gen_hydrology_oracles.py
 
-Writes core/crates/gp-raster/tests/data/hydrology_oracles.json.
+Writes core/crates/gp-raster/tests/data/hydrology_oracles.json and
+hydrology_d8_whitebox.json beside it.
 Requires GDAL's Python bindings, WhiteboxTools 2.4.0 and RichDEM 2.3.1
 (verify/Dockerfile pins and builds both)."""
 import array
@@ -37,6 +47,9 @@ FIX = Path("core/crates/gp-raster/tests/data/hydrology_oracles.json")
 WBT = os.environ.get("WBT", "whitebox_tools")
 RD = os.environ.get("RD", "")
 NO_DATA = -9999.0
+D8 = Path("core/crates/gp-raster/tests/data/hydrology_d8_whitebox.json")
+# The D8 neighbours in ESRI's order, which geoprims scans: east first.
+ESRI_ORDER = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
 
 
 def rd(name):
@@ -144,6 +157,104 @@ def padded(z):
     return [[low] * (w + 2)] + [[low] + r + [low] for r in z] + [[low] * (w + 2)]
 
 
+def window(rng, digits):
+    """A small window: a tilted plane with bumps and noise; some with a flat
+    patch and some with a no-data cell or two."""
+    h, w = rng.randint(3, 20 if digits > 1 else 12), rng.randint(3, 20 if digits > 1 else 12)
+    gx, gy = rng.uniform(-2, 2), rng.uniform(-2, 2)
+    bumps = [
+        (rng.uniform(0, h), rng.uniform(0, w), rng.uniform(-4, 4), rng.uniform(1, 3))
+        for _ in range(rng.randint(0, 3))
+    ]
+    z = []
+    for i in range(h):
+        row = []
+        for j in range(w):
+            v = 100 + gy * i + gx * j
+            v += sum(a * math.exp(-((i - r) ** 2 + (j - c) ** 2) / (2 * s * s)) for r, c, a, s in bumps)
+            row.append(round(v + rng.uniform(-0.5, 0.5), digits))
+        z.append(row)
+    if digits == 1 and rng.random() < 0.15:
+        r0, c0 = rng.randrange(h), rng.randrange(w)
+        for r in range(r0, min(h, r0 + 2)):
+            for c in range(c0, min(w, c0 + 2)):
+                z[r][c] = 100.0
+    if rng.random() < 0.15:
+        for _ in range(rng.randint(1, 2)):
+            z[rng.randrange(h)][rng.randrange(w)] = None
+    return z
+
+
+def has_tie(z, cell):
+    """Whether any cell has two neighbours of equal steepest descent, by the
+    same arithmetic as the core."""
+    h, w = len(z), len(z[0])
+    for i in range(h):
+        for j in range(w):
+            if z[i][j] is None:
+                continue
+            slopes = []
+            for dr, dc in ESRI_ORDER:
+                r, c = i + dr, j + dc
+                if 0 <= r < h and 0 <= c < w and z[r][c] is not None:
+                    d = cell * math.sqrt(2) if dr and dc else cell
+                    slopes.append((z[i][j] - z[r][c]) / d)
+            best = max(slopes, default=0.0)
+            if best > 0 and slopes.count(best) > 1:
+                return True
+    return False
+
+
+def ints(path):
+    ds = gdal.Open(str(path))
+    band = ds.GetRasterBand(1)
+    nd = band.GetNoDataValue()
+    return [None if (nd is not None and v == nd) else int(v) for r in band.ReadAsArray().tolist() for v in r]
+
+
+def d8_main(wbt_v):
+    rng = random.Random(20261214)
+    directions, accumulation = [], []
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        for k in range(1000):
+            z = window(rng, 1)
+            cell = rng.choice([1.0, 2.5, 10.0, 30.0])
+            dem = tmp / f"w{k}.tif"
+            write_tif(dem, z, cell)
+            pf = tmp / f"p{k}.tif"
+            run([WBT, "-r=D8Pointer", f"--dem={dem}", f"--output={pf}", "--max_procs=1"])
+            directions.append({"cell_size": cell, "rows": rows_text(z), "whitebox": ints(pf)})
+        while len(accumulation) < 150:
+            k = len(accumulation)
+            z = window(rng, 4)
+            cell = rng.choice([1.0, 2.5, 10.0, 30.0])
+            if has_tie(z, cell):
+                continue
+            dem = tmp / f"a{k}.tif"
+            write_tif(dem, z, cell)
+            af = tmp / f"acc{k}.tif"
+            run([WBT, "-r=D8FlowAccumulation", f"--input={dem}", f"--output={af}", "--out_type=cells", "--max_procs=1"])
+            accumulation.append({"cell_size": cell, "rows": rows_text(z), "whitebox": ints(af)})
+    D8.write_text(
+        json.dumps(
+            {
+                "about": "WhiteboxTools D8Pointer (its own codes, 1 north-east to 128 north, 0 for no "
+                "lower neighbour) on 1,000 windows rounded to 0.1 m so ties occur, and "
+                "D8FlowAccumulation (--out_type=cells) on 150 tie-free windows, from Float64 "
+                f"GeoTIFFs; no-data is {NO_DATA:g} in, null out. tools/vectors/gen_hydrology_oracles.py",
+                "whitebox": wbt_v,
+                "no_data": NO_DATA,
+                "d8": directions,
+                "accumulation": accumulation,
+            },
+            separators=(",", ":"),
+        )
+        + "\n"
+    )
+    print(f"{len(directions)} direction and {len(accumulation)} accumulation windows -> {D8}")
+
+
 def main():
     rng = random.Random(20261213)
     wbt_v, rd_v = versions()
@@ -202,6 +313,7 @@ def main():
         + "\n"
     )
     print(f"{len(cases)} cases -> {FIX} ({wbt_v}; {rd_v})")
+    d8_main(wbt_v)
 
 
 if __name__ == "__main__":

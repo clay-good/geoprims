@@ -5,6 +5,24 @@
       "date": "2026-12-13",
       "kind": "added",
       "tools": [
+        "geodesy.height.nzgeoid2016"
+      ],
+      "vectors": [],
+      "summary": "New Zealand heights by NZGeoid2016. A GNSS height in New Zealand becomes an NZVD2016 height, or back, by the quasigeoid LINZ publishes, which LINZ puts at better than 3 cm in towns. It agrees with PROJ on the same grid at 5,000 random points. The grid is a 10 MB download the first time it runs, and an offline pack. The grid stops at 180°, so the Chatham Islands get no answer. The tool is experimental."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "fixed",
+      "tools": [
+        "geodesy.height.sageoid2010"
+      ],
+      "vectors": [],
+      "summary": "SAGEOID2010's help no longer says the global geoid is off by decimetres in South Africa. That was not measured; the difference from EGM96 is up to about a metre across the grid."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "added",
+      "tools": [
         "geodesy.height.raf20"
       ],
       "vectors": [],

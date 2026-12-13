@@ -529,6 +529,30 @@
         "mcp-server"
       ],
       "interpolation": "Bilinear between the nodes, 1.5′ of latitude by 2′ of longitude, as PROJ's vgridshift applies the same grid"
+    },
+    {
+      "id": "nzgeoid2016",
+      "version": "2016",
+      "title": "NZGeoid2016: the New Zealand Quasigeoid 2016, the reference surface of NZVD2016",
+      "issuer": "Land Information New Zealand (LINZ)",
+      "license": "CC BY 4.0",
+      "attribution": "Sourced from the LINZ Data Service and licensed for reuse under the CC BY 4.0 licence.",
+      "sourceUrl": "https://cdn.proj.org/nz_linz_nzgeoid2016.tif",
+      "retrievedAt": "2026-12-13",
+      "files": {
+        "nzgeoid2016.grid": {
+          "sha256": "c87cee971d86427fb3b9c010b141d5bb357e920dfcece8c493dfa355966ed213",
+          "bytes": 10093266
+        }
+      },
+      "tiling": "one file for New Zealand and its continental shelf, 20° by 35°, far coarser than the 1° privacy floor; whole rather than tiled, so fetching it reveals nothing finer than the country",
+      "loadPolicy": "on-demand",
+      "offlinePack": "Convert GNSS heights in New Zealand to NZVD2016 heights offline with NZGeoid2016.",
+      "consumers": [
+        "web-assets",
+        "mcp-server"
+      ],
+      "interpolation": "Bilinear between the one arc-minute nodes, as PROJ's vgridshift applies the same grid"
     }
   ]
 }

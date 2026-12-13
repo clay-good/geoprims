@@ -551,3 +551,63 @@ fn raf20_heights_round_trip_and_stay_in_the_grids_range() {
         assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{lat}, {lon}: {r}");
     }
 }
+
+#[test]
+fn nzgeoid2016_heights_round_trip_and_stay_in_the_grids_range() {
+    // add-international-grids, geodesy/national-grids: GNSS heights to
+    // NZVD2016 heights by LINZ's NZGeoid2016, read from the committed package.
+    gp_base::assets::put(
+        "nzgeoid2016@2016/nzgeoid2016.grid",
+        &std::fs::read(format!(
+            "{}/../../../assets/data/nzgeoid2016/2016/nzgeoid2016.grid",
+            env!("CARGO_MANIFEST_DIR")
+        ))
+        .unwrap(),
+    );
+    let call = |input: serde_json::Value| -> Value {
+        serde_json::from_str(&REGISTRY.invoke("geodesy.height.nzgeoid2016", &input.to_string()))
+            .unwrap()
+    };
+    let num = |v: &Value, f: &str| v["result"][f]["value"].as_f64().unwrap();
+    for (lat, lon, h) in [
+        (-36.85, 174.76, 60.0),
+        (-41.28, 174.78, 40.0),
+        (-43.60, 170.14, 3740.0),
+        (-46.90, 168.13, 30.0),
+        (-37.69, 178.55, 150.0),
+    ] {
+        let up = call(serde_json::json!({"lat": lat, "lon": lon, "height": h}));
+        assert_eq!(up["ok"], true, "{up}");
+        let n = num(&up, "geoid_height");
+        // The grid's own nodes run from -46.63 m to 54.32 m (gdalinfo -stats
+        // on nz_linz_nzgeoid2016.tif), and bilinear interpolation cannot leave
+        // that range.
+        assert!((-46.63..=54.32).contains(&n), "{lat}, {lon}: N {n}");
+        assert!((num(&up, "converted") - (h - n)).abs() < 1e-9, "{up}");
+        let back = call(serde_json::json!({
+            "lat": lat, "lon": lon, "height": num(&up, "converted"), "from": "orthometric"
+        }));
+        assert!((num(&back, "converted") - h).abs() < 1e-9, "{back}");
+        assert_eq!(num(&back, "geoid_height"), n, "{back}");
+    }
+    for (lat, lon) in [(-60.0, 160.0), (-25.0, 180.0)] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["ok"], true, "{lat}, {lon}: {r}");
+    }
+    // 180° and -180° are one meridian: both answer, the same, as PROJ's
+    // vgridshift answers both (-50.259651 m at 25°S for h = 0).
+    let east = call(serde_json::json!({"lat": -25.0, "lon": 180.0, "height": 0}));
+    let west = call(serde_json::json!({"lat": -25.0, "lon": -180.0, "height": 0}));
+    assert_eq!(east["result"], west["result"]);
+    assert!((num(&east, "converted") + 50.259651).abs() < 1e-6, "{east}");
+    // Past each edge, and the Chatham Islands, east of 180°.
+    for (lat, lon) in [
+        (-60.01, 170.0),
+        (-24.99, 170.0),
+        (-40.0, 159.99),
+        (-43.95, -176.56),
+    ] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{lat}, {lon}: {r}");
+    }
+}

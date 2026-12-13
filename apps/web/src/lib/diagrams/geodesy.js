@@ -154,6 +154,7 @@ export const DIAGRAMS = {
   'geodesy.height.convert': heightStack,
   'geodesy.height.sageoid2010': heightStack,
   'geodesy.height.raf20': heightStack,
+  'geodesy.height.nzgeoid2016': heightStack,
   'geodesy.magnetic.true-to-magnetic': magneticCompass,
   'geodesy.datum.nad83': datumShift,
   'geodesy.parse.bearing-difference': bearingTurn,

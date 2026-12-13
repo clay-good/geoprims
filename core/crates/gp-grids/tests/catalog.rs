@@ -50,6 +50,10 @@ fn put_assets() {
             "beta2007@2009/beta2007.grid",
             "assets/data/beta2007/2009/beta2007.grid",
         ),
+        (
+            "nzgeoid2016@2016/nzgeoid2016.grid",
+            "assets/data/nzgeoid2016/2016/nzgeoid2016.grid",
+        ),
         ("raf20@2020/raf20.grid", "assets/data/raf20/2020/raf20.grid"),
         (
             "sageoid2010@2010/sageoid2010.grid",

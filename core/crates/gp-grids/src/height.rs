@@ -54,8 +54,13 @@ pub fn run(ctx: &mut Ctx, g: &HeightGrid) -> Result<Json, ToolError> {
             format!("The {} grid could not be read: {e}.", g.name),
         )
     })?;
-    let n = grid
-        .at(lat, lon)
+    // Longitudes are read into [-180°, 180°), so a grid that reaches 180°
+    // (NZGeoid2016) would miss its own east edge, read as -180°. The meridian
+    // is the same either way, and PROJ's vgridshift answers both, so a point
+    // off the grid is tried again a turn east and a turn west.
+    let n = [lon, lon + 360.0, lon - 360.0]
+        .into_iter()
+        .find_map(|l| grid.at(lat, l))
         .ok_or_else(|| ToolError::new(ErrorCode::OutOfDomain, g.outside).at("/lat"))?;
     let (h, big_h) = if from_ellipsoidal {
         (height, height - n)

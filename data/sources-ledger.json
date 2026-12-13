@@ -5076,6 +5076,26 @@
       "editionStatus": "current",
       "legalStatus": null,
       "editionCheck": false
+    },
+    {
+      "id": "linz-nzgeoid2016",
+      "name": "New Zealand Quasigeoid 2016 (NZGeoid2016)",
+      "issuer": "Land Information New Zealand (LINZ)",
+      "currentEdition": "As published, read 2026-12-13",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-13",
+      "verificationNote": "Read at linz.govt.nz on 2026-12-13 (served to a browser user agent): NZGeoid2016 is the reference surface of NZVD2016, computed from EIGEN-6C4, gravity observations and a digital elevation model without GNSS or levelling; coverage 160°E to 170°W and 25°S to 60°S at one arc-minute; expected accuracy better than 3 cm in urban areas, from marks with both GNSS and levelling. No worked point is printed. The grid is nzgeoid2016.gtx as PROJ-data distributes it (nz_linz_nzgeoid2016.tif, CC BY 4.0, sha256 b986261d…d1f027), which stops at 180°, so the Chatham Islands are not covered here; 29 places and 5,000 random points agree with PROJ 9.9.0's vgridshift on the same grid.",
+      "freeAccessUrl": "https://www.linz.govt.nz/guidance/geodetic-system/coordinate-systems-used-new-zealand/vertical-datums/gravity-and-geoid/new-zealand-quasigeoid-2016-nzgeoid2016",
+      "matchTerms": [
+        "New Zealand Quasigeoid 2016 (NZGeoid2016)"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
     }
   ]
 }

@@ -783,6 +783,7 @@
         "geodesy.datum.ostn15-inverse",
         "geodesy.datum.rdnaptrans",
         "geodesy.datum.rdnaptrans-inverse",
+        "geodesy.height.nzgeoid2016",
         "geodesy.height.raf20",
         "geodesy.height.sageoid2010"
       ]

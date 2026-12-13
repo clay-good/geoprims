@@ -20,6 +20,7 @@ pub mod ch1903;
 pub mod chenyx06;
 pub mod height;
 pub mod nzgd;
+pub mod nzgeoid;
 pub mod osi;
 pub mod ostn15;
 pub mod raf20;
@@ -42,6 +43,7 @@ pub static TOOLS: &[&ToolDef] = &[
     &rdnap::RDNAP_INVERSE,
     &sageoid::SAGEOID2010,
     &raf20::RAF20,
+    &nzgeoid::NZGEOID2016,
 ];
 
 pub static REGISTRY: Registry = Registry {

@@ -1131,6 +1131,12 @@
           "tools": [
             "raf20"
           ]
+        },
+        {
+          "want": "turn a GNSS height in New Zealand into an NZVD2016 height by NZGeoid2016",
+          "tools": [
+            "nzgeoid2016"
+          ]
         }
       ]
     },

@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "kind": "added",
+      "tools": [
+        "geodesy.datum.rgf93"
+      ],
+      "vectors": [],
+      "summary": "New experimental tool: old French NTF coordinates to RGF93 and back by IGN's grid of geocentric translations gr3df97a, the step the Lambert-93 tools pointed to but did not have. It reproduces every intermediate of the EPSG registry's worked example and agrees with PROJ 9.9.0 within 0.5 mm at 5,000 random points."
+    },
+    {
+      "date": "2026-12-13",
       "kind": "changed",
       "tools": [
         "geodesy.datum.ch1903plus",

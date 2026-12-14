@@ -55,6 +55,9 @@ fn put_assets() {
             "assets/data/nzgeoid2016/2016/nzgeoid2016.grid",
         ),
         ("raf20@2020/raf20.grid", "assets/data/raf20/2020/raf20.grid"),
+        ("gr3df97a@1997/tx.grid", "assets/data/gr3df97a/1997/tx.grid"),
+        ("gr3df97a@1997/ty.grid", "assets/data/gr3df97a/1997/ty.grid"),
+        ("gr3df97a@1997/tz.grid", "assets/data/gr3df97a/1997/tz.grid"),
         (
             "sageoid2010@2010/sageoid2010.grid",
             "assets/data/sageoid2010/2010/sageoid2010.grid",
@@ -112,6 +115,7 @@ fn catalog_lint_examples_vectors() {
             "geodesy.height.convert",
             "geodesy.projection.etrs89-forward",
             "geodesy.projection.etrs89-inverse",
+            "geodesy.projection.lambert93-forward",
             "geodesy.projection.lv95-forward",
             "geodesy.projection.lv95-inverse",
             "geodesy.projection.nztm-forward",

@@ -25,6 +25,7 @@ pub mod osi;
 pub mod ostn15;
 pub mod raf20;
 pub mod rdnap;
+pub mod rgf93;
 pub mod sageoid;
 
 use gp_base::tool::{Registry, ToolDef};
@@ -44,6 +45,7 @@ pub static TOOLS: &[&ToolDef] = &[
     &sageoid::SAGEOID2010,
     &raf20::RAF20,
     &nzgeoid::NZGEOID2016,
+    &rgf93::RGF93,
 ];
 
 pub static REGISTRY: Registry = Registry {

@@ -531,6 +531,38 @@
       "interpolation": "Bilinear between the nodes, 1.5′ of latitude by 2′ of longitude, as PROJ's vgridshift applies the same grid"
     },
     {
+      "id": "gr3df97a",
+      "version": "1997",
+      "title": "gr3df97a: IGN's grid of geocentric translations from NTF to RGF93",
+      "issuer": "Institut national de l'information géographique et forestière (IGN), France",
+      "license": "Licence Ouverte (Etalab)",
+      "attribution": "Derived from gr3df97a by IGN France, under the Licence Ouverte (Etalab).",
+      "sourceUrl": "https://cdn.proj.org/fr_ign_gr3df97a.tif",
+      "retrievedAt": "2026-12-13",
+      "files": {
+        "tx.grid": {
+          "sha256": "9a509173c7122ede67ef8378653b4016a1628145fd068ca06ba2d5c8a4d3ebaa",
+          "bytes": 69294
+        },
+        "ty.grid": {
+          "sha256": "09bded7f223db42052080961c4e2754a87fc38ff6aafb82dd5b20f29e768f887",
+          "bytes": 69294
+        },
+        "tz.grid": {
+          "sha256": "548202ba35f1d9c2b80f559b05dbb6c60cb66821054c88555f7d62ff47696eec",
+          "bytes": 69294
+        }
+      },
+      "tiling": "one file per translation axis, each covering mainland France and Corsica, 15.5° by 11°, far coarser than the 1° privacy floor",
+      "loadPolicy": "on-demand",
+      "offlinePack": "Move old NTF positions in France to RGF93 offline with IGN's gr3df97a grid.",
+      "consumers": [
+        "web-assets",
+        "mcp-server"
+      ],
+      "interpolation": "Bilinear between the 0.1° nodes, read at the RGF93 position or, from NTF, at the approximate one IGN's mean translation gives, as IOGP Guidance Note 7-2 section 4.3.1.1 describes"
+    },
+    {
       "id": "nzgeoid2016",
       "version": "2016",
       "title": "NZGeoid2016: the New Zealand Quasigeoid 2016, the reference surface of NZVD2016",

@@ -1020,6 +1020,16 @@
       ]
     },
     {
+      "id": "ign",
+      "term": "IGN",
+      "expansion": "Institut national de l'information géographique et forestière",
+      "definition": "France's national mapping agency, which publishes the RGF93 datum, the NTF to RGF93 grid gr3df97a, and the RAF20 height surface.",
+      "source": "epsg-method-1087",
+      "relatedTools": [
+        "geodesy.datum.rgf93"
+      ]
+    },
+    {
       "id": "ign69",
       "term": "IGN69",
       "expansion": "NGF-IGN 1969",
@@ -1621,6 +1631,16 @@
       ]
     },
     {
+      "id": "ntf",
+      "term": "NTF",
+      "expansion": "Nouvelle Triangulation de la France",
+      "definition": "France's older datum, on the Clarke 1880 (IGN) ellipsoid, that the Lambert I to IV zones and Lambert II étendu are drawn on; IGN's grid gr3df97a moves it to RGF93.",
+      "source": "epsg-method-1087",
+      "relatedTools": [
+        "geodesy.datum.rgf93"
+      ]
+    },
+    {
       "id": "nubi",
       "term": "NUBI",
       "expansion": "Nubian plate",
@@ -1967,6 +1987,7 @@
       "definition": "France's datum: the European ETRS89 as realized in France. Lambert-93 and the CC conic zones are drawn on it, and its realizations v1, v2, and v2b differ by a few centimeters.",
       "source": "epsg-crs-registry",
       "relatedTools": [
+        "geodesy.datum.rgf93",
         "geodesy.height.raf20"
       ]
     },

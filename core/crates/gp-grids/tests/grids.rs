@@ -611,3 +611,69 @@ fn nzgeoid2016_heights_round_trip_and_stay_in_the_grids_range() {
         assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{lat}, {lon}: {r}");
     }
 }
+
+#[test]
+fn rgf93_round_trips_and_stops_at_the_grids_edge() {
+    // add-international-grids, geodesy/national-grids: NTF to RGF93 by IGN's
+    // gr3df97a, read from the committed packages.
+    for axis in ["x", "y", "z"] {
+        gp_base::assets::put(
+            &format!("gr3df97a@1997/t{axis}.grid"),
+            &std::fs::read(format!(
+                "{}/../../../assets/data/gr3df97a/1997/t{axis}.grid",
+                env!("CARGO_MANIFEST_DIR")
+            ))
+            .unwrap(),
+        );
+    }
+    let call = |input: serde_json::Value| -> Value {
+        serde_json::from_str(&REGISTRY.invoke("geodesy.datum.rgf93", &input.to_string())).unwrap()
+    };
+    let num = |r: &Value, k: &str| r["result"][k]["value"].as_f64().unwrap();
+    let mut worst: f64 = 0.0;
+    for lat in [41.4, 43.0, 45.0, 47.0, 49.0, 51.0] {
+        for lon in [-4.5, -1.0, 2.5, 6.0, 9.4] {
+            let f = call(serde_json::json!({"lat": lat, "lon": lon}));
+            assert_eq!(f["ok"], true, "{f}");
+            // The grid's translations, inside the range of its nodes.
+            for (k, lo, hi) in [
+                ("tx", -171.8, -159.5),
+                ("ty", -67.2, -54.4),
+                ("tz", 314.1, 323.5),
+            ] {
+                assert!((lo..=hi).contains(&num(&f, k)), "{k} {f}");
+            }
+            // NTF and RGF93 positions are tens of metres apart everywhere in
+            // the grid; at 5,000 random points the move was 31.8 to 81.7 m.
+            let shift = num(&f, "shift");
+            assert!((30.0..85.0).contains(&shift), "{shift} m at {lat}, {lon}");
+            let b = call(serde_json::json!({
+                "lat": num(&f, "lat"),
+                "lon": num(&f, "lon"),
+                "height": num(&f, "height"),
+                "direction": "to-ntf",
+            }));
+            let dlat = (num(&b, "lat") - lat) * 111_200.0;
+            let dlon = (num(&b, "lon") - lon) * 111_200.0 * lat.to_radians().cos();
+            worst = worst.max(dlat.hypot(dlon));
+        }
+    }
+    // The forward reads the grid where IGN's mean translation lands, not at
+    // the exact RGF93 point the reverse reads it at; the difference is under
+    // a millimetre.
+    assert!(worst < 1e-3, "round trip off by {worst} m");
+    // The reverse reads the grid at the point given, so the corners answer
+    // and a step past them does not.
+    for (lat, lon) in [(41.0, -5.5), (52.0, 10.0), (41.0, 10.0), (52.0, -5.5)] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "direction": "to-ntf"}));
+        assert_eq!(r["ok"], true, "{r}");
+    }
+    for (lat, lon) in [(40.99, 3.0), (52.01, 3.0), (46.0, -5.51), (46.0, 10.01)] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "direction": "to-ntf"}));
+        assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{r}");
+    }
+    // Without a height the NTF height is taken as 0, the same as giving it.
+    let a = call(serde_json::json!({"lat": 46.0, "lon": 2.0}));
+    let b = call(serde_json::json!({"lat": 46.0, "lon": 2.0, "height": 0}));
+    assert_eq!(a["result"], b["result"]);
+}

@@ -731,6 +731,26 @@
       "editionCheck": true
     },
     {
+      "id": "epsg-method-1087",
+      "name": "EPSG coordinate operation method 1087, Geocentric translation by grid interpolation (IGN)",
+      "issuer": "IOGP",
+      "currentEdition": "Revised 2025-08-19",
+      "currentReleaseDate": "2025-08-19",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-13",
+      "verificationNote": "Read at epsg.org on 2026-12-13: the method page, revision date 2025-08-19 (change IDs 2019.093 and 2025.003), prints the NTF to RGF93 worked example with every intermediate; its Z line shows +320.189 where the sum uses 320.170.",
+      "freeAccessUrl": "https://epsg.org/coord-operation-method_1087/Geocentric-translation-by-Grid-Interpolation-IGN.html",
+      "matchTerms": [
+        "EPSG coordinate operation method 1087"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
       "id": "espenak-meeus",
       "name": "Espenak and Meeus Delta T polynomials",
       "issuer": "NASA GSFC",

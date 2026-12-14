@@ -927,6 +927,12 @@
           ]
         },
         {
+          "want": "move an old French NTF position to RGF93 by IGN's grid",
+          "tools": [
+            "rgf93"
+          ]
+        },
+        {
           "want": "put a satellite position onto ETRS89 for a European grid",
           "tools": [
             "etrf"

@@ -17,6 +17,7 @@ export const MODULE_EXCEPTIONS = [
   ['geodesy.datum.beta2007', 'national-grids'],
   ['geodesy.datum.ch1903plus', 'national-grids'],
   ['geodesy.datum.chenyx06', 'national-grids'],
+  ['geodesy.datum.nad83csrs-epoch', 'national-grids'],
   ['geodesy.datum.nzgd2000', 'national-grids'],
   ['geodesy.datum.osi-polynomial', 'national-grids'],
   ['geodesy.datum.ostn15', 'national-grids'],

@@ -18,6 +18,7 @@
 pub mod beta2007;
 pub mod ch1903;
 pub mod chenyx06;
+pub mod csrs;
 pub mod height;
 pub mod nzgd;
 pub mod nzgeoid;
@@ -46,6 +47,7 @@ pub static TOOLS: &[&ToolDef] = &[
     &raf20::RAF20,
     &nzgeoid::NZGEOID2016,
     &rgf93::RGF93,
+    &csrs::NAD83CSRS_EPOCH,
 ];
 
 pub static REGISTRY: Registry = Registry {

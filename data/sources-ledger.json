@@ -751,6 +751,26 @@
       "editionCheck": true
     },
     {
+      "id": "epsg-method-1114",
+      "name": "EPSG coordinate operation method 1114, Geographic3D offset using NEU velocity grid (NTv2_Vel)",
+      "issuer": "IOGP",
+      "currentEdition": "Revised 2025-08-19",
+      "currentReleaseDate": "2025-08-19",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-13",
+      "verificationNote": "Read at epsg.org on 2026-12-13: the method page, revision date 2025-08-19 (change IDs 2022.042, 2023.044, 2023.074 and 2025.003), gives the formula and a Manitoba example from NAD83(CSRS)v6 at 2010.0 to v3 at 1997.0; its printed velocities (east 2.46 mm/yr) are not what the v7 grid gives at the point (2.42), though the result agrees to its printed precision.",
+      "freeAccessUrl": "https://epsg.org/coord-operation-method_1114/Geographic3D-Offset-using-NEU-velocity-grid-NTv2-Vel.html",
+      "matchTerms": [
+        "EPSG coordinate operation method 1114"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
       "id": "espenak-meeus",
       "name": "Espenak and Meeus Delta T polynomials",
       "issuer": "NASA GSFC",

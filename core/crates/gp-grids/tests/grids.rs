@@ -677,3 +677,92 @@ fn rgf93_round_trips_and_stops_at_the_grids_edge() {
     let b = call(serde_json::json!({"lat": 46.0, "lon": 2.0, "height": 0}));
     assert_eq!(a["result"], b["result"]);
 }
+
+#[test]
+fn nad83csrs_epochs_round_trip_scale_with_time_and_stop_at_the_grid() {
+    // add-international-grids, geodesy/national-grids: NAD83(CSRS) between
+    // epochs by NRCan's velocity grid v7, read from the committed packages.
+    for c in ["e", "n", "u"] {
+        gp_base::assets::put(
+            &format!("nad83v70vg@7.0/v{c}.grid"),
+            &std::fs::read(format!(
+                "{}/../../../assets/data/nad83v70vg/7.0/v{c}.grid",
+                env!("CARGO_MANIFEST_DIR")
+            ))
+            .unwrap(),
+        );
+    }
+    let call = |lat: f64, lon: f64, h: f64, t1: f64, t2: f64| -> Value {
+        let input = serde_json::json!({
+            "lat": lat, "lon": lon, "height": format!("{h} m"), "from_epoch": t1, "to_epoch": t2,
+        });
+        serde_json::from_str(&REGISTRY.invoke("geodesy.datum.nad83csrs-epoch", &input.to_string()))
+            .unwrap()
+    };
+    let num = |r: &Value, k: &str| -> f64 {
+        r["result"][k]["value"]
+            .as_f64()
+            .or_else(|| r["result"][k].as_f64())
+            .unwrap()
+    };
+    for (lat, lon, h) in [
+        (45.42, -75.70, 80.0),
+        (49.90, -97.14, 210.0),
+        (58.77, -94.17, 20.0),
+        (51.04, -114.07, 1030.0),
+        (49.28, -123.12, 20.0),
+        (74.70, -94.83, 40.0),
+    ] {
+        let f = call(lat, lon, h, 1997.0, 2010.0);
+        assert_eq!(f["ok"], true, "{f}");
+        // Twice the years, twice the move: the velocities are read at the
+        // starting point, so the motion is linear in time (to a part in a
+        // million, as the ground distance is measured along the move).
+        let f2 = call(lat, lon, h, 1997.0, 2023.0);
+        assert!(
+            (num(&f2, "shift") - 2.0 * num(&f, "shift")).abs() < 1e-6 * num(&f, "shift"),
+            "{f2}"
+        );
+        assert!((num(&f2, "height_change") - 2.0 * num(&f, "height_change")).abs() < 1e-9);
+        // The move is the velocities times 13 years: the grid's horizontal
+        // speed, at most about 44 mm a year anywhere in it. The velocities
+        // apply at the point's height and the shift is measured on the
+        // ellipsoid, so the two differ by the factor h / R, under 0.02%.
+        let speed = num(&f, "v_north").hypot(num(&f, "v_east"));
+        let moved = speed * 13.0 / 1000.0;
+        assert!(
+            (num(&f, "shift") - moved).abs() <= moved * (h / 6.3e6 + 1e-9),
+            "{f}"
+        );
+        assert!((num(&f, "height_change") - num(&f, "v_up") * 13.0 / 1000.0).abs() < 1e-9);
+        assert!(speed < 45.0 && num(&f, "v_up").abs() < 30.0, "{f}");
+        // Back to 1997.0 from the 2010.0 position: the grid is read a few
+        // millimetres away, so the start returns to well under a millimetre.
+        let b = call(
+            num(&f, "lat"),
+            num(&f, "lon"),
+            num(&f, "height"),
+            2010.0,
+            1997.0,
+        );
+        assert!(((num(&b, "lat") - lat) * 111_200.0).abs() < 1e-6, "{b}");
+        assert!(((num(&b, "lon") - lon) * 111_200.0).abs() < 1e-6, "{b}");
+        assert!((num(&b, "height") - h).abs() < 1e-6, "{b}");
+    }
+    // Around Hudson Bay the ground rises: Churchill about 9 mm a year.
+    let c = call(58.77, -94.17, 20.0, 1997.0, 2010.0);
+    assert!((8.0..10.5).contains(&num(&c, "v_up")), "{c}");
+    // The grid's edges: 41°N to 85°N, 142°W to 40°W.
+    for (lat, lon) in [(41.0, -142.0), (85.0, -40.0)] {
+        assert_eq!(call(lat, lon, 0.0, 1997.0, 2010.0)["ok"], true);
+    }
+    for (lat, lon) in [
+        (40.99, -80.0),
+        (85.01, -80.0),
+        (60.0, -142.01),
+        (60.0, -39.99),
+    ] {
+        let r = call(lat, lon, 0.0, 1997.0, 2010.0);
+        assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{r}");
+    }
+}

@@ -308,6 +308,16 @@
       ]
     },
     {
+      "id": "csrs",
+      "term": "CSRS",
+      "expansion": "Canadian Spatial Reference System",
+      "definition": "Canada's realization of NAD83, fixed to the North American plate; its versions are tied to reference epochs (1997.0, 2002.0, 2010.0), and NRCan's velocity grid carries a position between them.",
+      "source": "epsg-method-1114",
+      "relatedTools": [
+        "geodesy.datum.nad83csrs-epoch"
+      ]
+    },
+    {
       "id": "csv",
       "term": "CSV",
       "expansion": "comma-separated values",
@@ -824,6 +834,7 @@
         "geodesy.datum.gda2020",
         "geodesy.datum.itrf",
         "geodesy.datum.nad83",
+        "geodesy.datum.nad83csrs-epoch",
         "geodesy.datum.plate-motion"
       ]
     },
@@ -1422,6 +1433,7 @@
       "definition": "The North American datum on the GRS 80 ellipsoid, fixed to the North American plate. Realizations include NAD 83(2011).",
       "source": "nadcon5",
       "relatedTools": [
+        "geodesy.datum.nad83csrs-epoch",
         "geodesy.height.convert",
         "geodesy.height.ellipsoidal-to-orthometric",
         "geodesy.height.orthometric-to-ellipsoidal",

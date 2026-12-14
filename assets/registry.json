@@ -563,6 +563,38 @@
       "interpolation": "Bilinear between the 0.1° nodes, read at the RGF93 position or, from NTF, at the approximate one IGN's mean translation gives, as IOGP Guidance Note 7-2 section 4.3.1.1 describes"
     },
     {
+      "id": "nad83v70vg",
+      "version": "7.0",
+      "title": "NAD83v70VG: NRCan's Canadian velocity grid v7 for NAD83(CSRS)",
+      "issuer": "Natural Resources Canada (NRCan), Canadian Geodetic Survey",
+      "license": "Open Government Licence – Canada",
+      "attribution": "Contains information licensed under the Open Government Licence – Canada; derived from NAD83v70VG by Natural Resources Canada.",
+      "sourceUrl": "https://cdn.proj.org/ca_nrc_NAD83v70VG.tif",
+      "retrievedAt": "2026-12-13",
+      "files": {
+        "ve.grid": {
+          "sha256": "57b8b6b34e84d20c3456451d8bbb4e1d1f729d5f649ecb9253f5c08246ba8699",
+          "bytes": 289604
+        },
+        "vn.grid": {
+          "sha256": "8d1e6517298e5020dd6767091998d59546072c4193a874627f1f37ee0ca66f4c",
+          "bytes": 289604
+        },
+        "vu.grid": {
+          "sha256": "0ca6ba78eb1d5ba3f24f57d1307e6d3a75e9d77b44a88ce52e2b426c9d3a59c3",
+          "bytes": 289604
+        }
+      },
+      "tiling": "one file per velocity component, each covering Canada, 102° by 44°, far coarser than the 1° privacy floor",
+      "loadPolicy": "on-demand",
+      "offlinePack": "Carry NAD83(CSRS) positions between epochs offline with NRCan's velocity grid.",
+      "consumers": [
+        "web-assets",
+        "mcp-server"
+      ],
+      "interpolation": "Bilinear between the 0.25° nodes at the position given, as PROJ's deformation step reads it; NRCan's own tools read it biquadratically"
+    },
+    {
       "id": "nzgeoid2016",
       "version": "2016",
       "title": "NZGeoid2016: the New Zealand Quasigeoid 2016, the reference surface of NZVD2016",

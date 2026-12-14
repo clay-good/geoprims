@@ -8,6 +8,7 @@ pub mod codes;
 pub mod compass;
 pub mod crs;
 mod crs_registry;
+pub mod csrs;
 pub mod dms;
 pub mod ellipsoid;
 pub mod exact;

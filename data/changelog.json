@@ -5,6 +5,15 @@
       "date": "2026-12-13",
       "kind": "added",
       "tools": [
+        "geodesy.datum.nad83csrs-epoch"
+      ],
+      "vectors": [],
+      "summary": "New experimental tool: a Canadian NAD83(CSRS) position carried between coordinate epochs, such as 1997.0 to 2010.0, by NRCan's Canadian velocity grid v7. It reproduces the EPSG registry's worked example to the precision printed and agrees with PROJ 9.9.0 within a micrometre at 5,000 random points."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "added",
+      "tools": [
         "geodesy.datum.rgf93"
       ],
       "vectors": [],

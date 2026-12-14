@@ -927,6 +927,12 @@
           ]
         },
         {
+          "want": "carry a Canadian NAD83(CSRS) position between epochs by NRCan's velocity grid",
+          "tools": [
+            "nad83csrs-epoch"
+          ]
+        },
+        {
           "want": "move an old French NTF position to RGF93 by IGN's grid",
           "tools": [
             "rgf93"

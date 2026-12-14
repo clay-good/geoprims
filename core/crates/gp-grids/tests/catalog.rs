@@ -56,6 +56,18 @@ fn put_assets() {
         ),
         ("raf20@2020/raf20.grid", "assets/data/raf20/2020/raf20.grid"),
         ("gr3df97a@1997/tx.grid", "assets/data/gr3df97a/1997/tx.grid"),
+        (
+            "nad83v70vg@7.0/ve.grid",
+            "assets/data/nad83v70vg/7.0/ve.grid",
+        ),
+        (
+            "nad83v70vg@7.0/vn.grid",
+            "assets/data/nad83v70vg/7.0/vn.grid",
+        ),
+        (
+            "nad83v70vg@7.0/vu.grid",
+            "assets/data/nad83v70vg/7.0/vu.grid",
+        ),
         ("gr3df97a@1997/ty.grid", "assets/data/gr3df97a/1997/ty.grid"),
         ("gr3df97a@1997/tz.grid", "assets/data/gr3df97a/1997/tz.grid"),
         (
@@ -112,6 +124,7 @@ fn catalog_lint_examples_vectors() {
             "geodesy.grid-ref.irish-inverse",
             "geodesy.grid-ref.itm-forward",
             "geodesy.grid-ref.itm-inverse",
+            "geodesy.datum.plate-motion",
             "geodesy.height.convert",
             "geodesy.projection.etrs89-forward",
             "geodesy.projection.etrs89-inverse",

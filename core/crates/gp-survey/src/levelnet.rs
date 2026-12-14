@@ -13,7 +13,7 @@ use libm::sqrt;
 
 use crate::lsq::{chi2_inv, cholesky, solve};
 
-const GHILANI_ADJ: Reference = Reference {
+pub(crate) const GHILANI_ADJ: Reference = Reference {
     title: "Adjustment Computations: Spatial Data Analysis",
     issuer: "Ghilani, C. D., Wiley",
     year: 2017,

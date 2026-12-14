@@ -1,7 +1,8 @@
 //! Least-squares adjustment of a small horizontal network (add-survey-suite,
 //! cogo-and-traverse "Least-squares adjustment (experimental)"): distances,
 //! angles, and direction sets with standard deviations, adjusted by weighted
-//! Gauss-Newton iteration (Ghilani and Wolf 2021, chapters 11, 16, and 19),
+//! Gauss-Newton iteration (Ghilani, Adjustment Computations, the chapters on
+//! trilateration, triangulation, traverses and networks, and error ellipses),
 //! with standard errors, 95% error ellipses, the reference variance, and a
 //! two-tailed chi-square test of it.
 
@@ -15,7 +16,15 @@ use gp_base::tool::{Ctx, Example, Field, Kind, Layer, Precision, Q, Related, Too
 use gp_base::units::Quantity as QT;
 use libm::{atan2, cos, exp, log, sin, sqrt};
 
-use crate::{GHILANI, common_unit, direction, len, unit};
+use crate::levelnet::GHILANI_ADJ;
+use crate::{common_unit, direction, len, unit};
+
+/// The same book the leveling network cites, located at the chapters this
+/// tool follows. Its worked examples are golden vectors v007 to v011.
+const ADJUSTMENT_COMPUTATIONS: gp_base::tool::Reference = gp_base::tool::Reference {
+    locator: "The chapters on adjusting trilateration, triangulation, and traverses and networks by least squares, and on error ellipses",
+    ..GHILANI_ADJ
+};
 
 const MAX_UNKNOWN: usize = 200;
 const MAX_OBS: usize = 2_000;
@@ -305,15 +314,15 @@ pub static LEAST_SQUARES: ToolDef = ToolDef {
         "EXPERIMENTAL_TOOL",
     ],
     model: "Weighted Gauss-Newton least squares (weights 1/σ²) on linearized distance, angle, and direction equations, each direction set with its own orientation unknown. Reference variance vᵀWv / r; two-tailed χ² test at 95%; 95% error ellipses scaled by √(2 F(0.05; 2, r)), or by 2.4477 without redundancy",
-    accuracy: "Converges to the least-squares solution for well-conditioned networks with approximate coordinates near the truth. Experimental: check it against your adjustment software before relying on it",
+    accuracy: "Reproduces five worked examples in Ghilani’s Adjustment Computations, 4th edition (trilateration, an angle intersection, a link traverse, and a 19-observation network) to the digits the book prints for adjusted coordinates, standard errors, reference variances, and ellipse orientations, and six other networks against an independent NumPy solver. It converges for well-conditioned networks whose starting coordinates are near the truth. Experimental: check it against your adjustment software before relying on it",
     when_to_use: "Use this when a small control or boundary network has more measurements than it strictly needs and you want one adjusted set of coordinates. Enter the fixed control, rough coordinates for the new points, and the distances, angles, and direction sets with their standard deviations. It returns adjusted points, 95% error ellipses, residuals, and a chi-square test. The ellipses can then feed a relative precision check.",
     limitations: "This is a two-dimensional plane adjustment. It does not handle heights, GNSS vectors, or latitude and longitude, and distances must already be horizontal and on your grid. It needs starting coordinates close to the truth, or it may not converge. A passed test means the standard deviations fit the data; it does not prove there is no blunder. The tool is experimental, so check it against your adjustment software before you rely on it.",
-    references: &[GHILANI],
+    references: &[ADJUSTMENT_COMPUTATIONS],
     examples: &[Example {
         id: "primary",
         title: "One new point from two control points",
         input: r#"{"control":[{"name":"A","northing":"1000 m","easting":"1000 m"},{"name":"B","northing":"1000 m","easting":"1400 m"}],"unknowns":[{"name":"P","northing":"1300 m","easting":"1200 m"}],"distances":[{"from":"A","to":"P","distance":"360.567 m","sd":"0.005 m"},{"from":"B","to":"P","distance":"360.551 m","sd":"0.005 m"}],"angles":[{"backsight":"B","station":"A","foresight":"P","angle":"303-41-26","sd":5},{"backsight":"P","station":"B","foresight":"A","angle":"303-41-20","sd":5}]}"#,
-        source: "Weighted least squares after Ghilani and Wolf (2021), chapter 16",
+        source: "Weighted least squares as in Ghilani, Adjustment Computations, with distances and angles weighted by 1/σ²",
     }],
     primary_example: "primary",
     visualization: &[Layer {

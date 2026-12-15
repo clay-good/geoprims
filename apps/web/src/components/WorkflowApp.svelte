@@ -12,6 +12,7 @@
   import { publicInputs } from '../lib/private.mjs';
   import { planText } from '../lib/plan.mjs';
   import { workflowExport } from '../lib/export.mjs';
+  import T from '../lib/i18n/en.js';
 
   // `workflow` is the data file's entry; `guide` its build-time run (steps with
   // results and links); `tools` the slice of each step's tool the page needs.
@@ -21,7 +22,7 @@
   const isList = (schema) => schema.type === 'array';
   const columns = (schema) => Object.keys(schema.items?.properties ?? {});
   const NUMBER = /^[-+]?[\d.]+(e[-+]?\d+)?$/i;
-  const FRIENDLY = { degC: '°C', degF: '°F', deg: 'degrees', m2: 'm²', km2: 'km²' };
+  const FRIENDLY = { degC: '°C', degF: '°F', deg: T.workflow.degrees, m2: 'm²', km2: 'km²' };
 
   // List inputs edit as one row per line, columns in the tool's order, as on a tool page.
   function toText(input, v) {
@@ -45,7 +46,7 @@
   // profiles"): one "Use my <kind>" control per kind the inputs declare. The
   // profile store loads when a reader opens one, not with the page.
   const profileKinds = [...new Set(workflow.inputs.filter((i) => i.profile).map((i) => i.profile.kind))];
-  const kindTitle = (k) => (k === 'gnss-receiver' ? 'GNSS receiver' : k);
+  const kindTitle = (k) => (k === 'gnss-receiver' ? T.workflow.gnssReceiver : k);
   let store = $state.raw(null);
   let pick = $state({});
   async function loadStore() {
@@ -107,7 +108,7 @@
   const onMap = mapsTool(visualTool);
 
   /** The step a failure belongs to, named for the reader. */
-  const stepName = (i) => `step ${i + 1} (${tools[steps[i].tool].title})`;
+  const stepName = (i) => T.workflow.stepName(i + 1, tools[steps[i].tool].title);
   // The tool field an error names, when it is one of this workflow's inputs.
   const badInput = $derived.by(() => {
     if (failed < 0) return null;
@@ -195,9 +196,9 @@
     });
     try {
       await navigator.clipboard.writeText(text);
-      copied = 'Copied the plan.';
+      copied = T.workflow.copied;
     } catch {
-      copied = 'Copying is blocked here; select the steps and copy them instead.';
+      copied = T.workflow.copyBlocked;
     }
     setTimeout(() => (copied = ''), 3000);
   }
@@ -212,14 +213,14 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 0);
   }
 
-  const shownValue = (v) => (Array.isArray(v) ? `${v.length} rows` : typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
+  const shownValue = (v) => (Array.isArray(v) ? T.workflow.rows(v.length) : typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v));
   const fieldTitle = (tool, name) => tools[tool].inputs.properties[name]?.title ?? name.replaceAll('_', ' ');
 </script>
 
 <form class="card inputs workflow-inputs" onsubmit={(e) => e.preventDefault()}>
   <div class="inputs-head">
-    <h2>Your values</h2>
-    {#if isExample}<span class="chip">Showing an example. Change anything.</span>{:else}<button type="button" class="quiet" onclick={reset}>Back to the example</button>{/if}
+    <h2>{T.workflow.yourValues}</h2>
+    {#if isExample}<span class="chip">{T.workflow.showingExample}</span>{:else}<button type="button" class="quiet" onclick={reset}>{T.workflow.backToExample}</button>{/if}
   </div>
   {#snippet field(input)}
     {@const schema = schemaOf(input)}
@@ -237,7 +238,7 @@
         </span>
       {/if}
       {#if badInput === input.name}<span class="field-error">{steps[failed].result.error.message}</span>{/if}
-      <span class="help">{schema.description ?? ''}{isList(schema) ? ` · one per line: ${columns(schema).map((c) => schema.items.properties[c].title.toLowerCase()).join(', ')}` : ''}{schema['x-unit'] && schema['x-unit'] !== '1' ? ` · plain numbers mean ${FRIENDLY[schema['x-unit']] ?? schema['x-unit']}` : ''}</span>
+      <span class="help">{schema.description ?? ''}{isList(schema) ? T.workflow.onePerLine(columns(schema).map((c) => schema.items.properties[c].title.toLowerCase()).join(', ')) : ''}{schema['x-unit'] && schema['x-unit'] !== '1' ? T.workflow.plainNumbers(FRIENDLY[schema['x-unit']] ?? schema['x-unit']) : ''}</span>
     </label>
   {/snippet}
   <div class="fields">
@@ -245,26 +246,26 @@
   </div>
   {#each profileKinds as k (k)}
     <details class="more profile-use" ontoggle={(e) => e.currentTarget.open && loadStore()}>
-      <summary>Use my {kindTitle(k)}</summary>
+      <summary>{T.workflow.useMy(kindTitle(k))}</summary>
       {#if store}
         {@const all = choices(k)}
         {#if Object.keys(all).length}
           <label>
-            <span class="label-text">{kindTitle(k)[0].toUpperCase() + kindTitle(k).slice(1)} profile</span>
+            <span class="label-text">{T.workflow.kindProfile(kindTitle(k)[0].toUpperCase() + kindTitle(k).slice(1))}</span>
             <select bind:value={pick[k]}>
-              {#each Object.keys(all) as n (n)}<option value={n}>{n}{all[n].example ? ' (Example)' : ''}</option>{/each}
+              {#each Object.keys(all) as n (n)}<option value={n}>{n}{all[n].example ? T.workflow.example : ''}</option>{/each}
             </select>
           </label>
-          <button type="button" class="quiet" onclick={() => useProfile(k)}>Fill from this {kindTitle(k)}</button>
+          <button type="button" class="quiet" onclick={() => useProfile(k)}>{T.workflow.fillFrom(kindTitle(k))}</button>
         {:else}
-          <p class="help">No {kindTitle(k)} profiles yet: save one from a tool's profile panel.</p>
+          <p class="help">{T.workflow.noProfiles(kindTitle(k))}</p>
         {/if}
-      {:else}<p class="help">Loading…</p>{/if}
+      {:else}<p class="help">{T.workflow.loading}</p>{/if}
     </details>
   {/each}
   {#if more.length}
     <details class="more">
-      <summary>More options</summary>
+      <summary>{T.workflow.moreOptions}</summary>
       <div class="fields">
         {#each more as input}{@render field(input)}{/each}
       </div>
@@ -272,31 +273,31 @@
   {/if}
 </form>
 
-<section class="card answer workflow-answer" aria-live="polite" class:stale aria-label="The plan">
+<section class="card answer workflow-answer" aria-live="polite" class:stale aria-label={T.workflow.thePlan}>
   {#if failed >= 0}
-    <p class="sentence"><strong>Stopped at {stepName(failed)}:</strong> {steps[failed].result?.error?.message ?? 'no result'}</p>
+    <p class="sentence"><strong>{T.workflow.stoppedAt(stepName(failed))}</strong> {steps[failed].result?.error?.message ?? T.workflow.noResultLower}</p>
   {:else}
-    <p class="status">All {done} steps worked out from your values.</p>
+    <p class="status">{T.workflow.allWorked(done)}</p>
   {/if}
   <ol class="journey workflow-steps">
     {#each steps as s, i}
       <li class="journey-step" class:waiting={s.status === 'waiting'} class:failed={s.status === 'failed'}>
-        <p class="step-num">Step {i + 1}</p>
+        <p class="step-num">{T.workflow.step(i + 1)}</p>
         <h3><a href={s.href}>{tools[s.tool].title}</a></h3>
         {#if s.status === 'ok'}
           <p class="sentence">{s.result.summary}</p>
         {:else if s.status === 'failed'}
-          <p class="sentence field-error">{s.result?.error?.message ?? 'No result.'}</p>
+          <p class="sentence field-error">{s.result?.error?.message ?? T.workflow.noResult}</p>
         {:else}
-          <p class="help">Waiting for step {s.waitingOn + 1}.</p>
+          <p class="help">{T.workflow.waitingFor(s.waitingOn + 1)}</p>
         {/if}
         <p class="help">{s.why}</p>
       </li>
     {/each}
   </ol>
   <div class="actions">
-    <button type="button" onclick={copyPlan}>Copy the plan</button>
-    {#if workflow.export}<button type="button" onclick={downloadFile} disabled={!file}>Download {workflow.export.label}</button>{/if}
+    <button type="button" onclick={copyPlan}>{T.workflow.copyPlan}</button>
+    {#if workflow.export}<button type="button" onclick={downloadFile} disabled={!file}>{T.workflow.download(workflow.export.label)}</button>{/if}
     <span role="status" class="help">{copied}</span>
   </div>
 </section>
@@ -311,14 +312,14 @@
 {/if}
 
 <details class="card assumptions">
-  <summary>Assumptions ({guide.assumptions.length + fromProfiles.length})</summary>
-  <p class="help">Values this workflow fixes for you. Open the step's tool to change one.</p>
+  <summary>{T.workflow.assumptions(guide.assumptions.length + fromProfiles.length)}</summary>
+  <p class="help">{T.workflow.assumptionsHelp}</p>
   <ul>
     {#each fromProfiles as [k, f] (k)}
-      <li class="from-profile">{kindTitle(k)[0].toUpperCase() + kindTitle(k).slice(1)}: from profile {f.name}</li>
+      <li class="from-profile">{T.workflow.fromProfile(kindTitle(k)[0].toUpperCase() + kindTitle(k).slice(1), f.name)}</li>
     {/each}
     {#each guide.assumptions as a}
-      <li>Step {a.step + 1}, {tools[a.tool].title}: {fieldTitle(a.tool, a.name)} = {shownValue(a.value)} (<a href={steps[a.step].href}>change</a>)</li>
+      <li>{T.workflow.assumption(a.step + 1, tools[a.tool].title, fieldTitle(a.tool, a.name), shownValue(a.value))} (<a href={steps[a.step].href}>{T.workflow.change}</a>)</li>
     {/each}
   </ul>
 </details>

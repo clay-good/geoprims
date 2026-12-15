@@ -18,6 +18,7 @@
   import { isNumeric, isSigned, flipped, stepLabel, stepped, stepsOf } from '../lib/fields.mjs';
   import { keyboardInset, trackKeyboard } from '../lib/keyboard.mjs';
   import { assetMessage } from '../lib/messages.js';
+  import T from '../lib/i18n/en.js';
   import { publicInputs } from '../lib/private.mjs';
   import { cameFrom, chainHref, chainState, chainTargets, routeOf } from '../lib/chain.mjs';
   import { degrees, pairOf } from '../lib/coordinate.mjs';
@@ -89,7 +90,7 @@
   }
 
   // Unit symbols people read (the core accepts all of these spellings).
-  const FRIENDLY = { degC: '°C', degF: '°F', deg: 'degrees', arcsec: 'arc-seconds', arcmin: 'arc-minutes', m2: 'm²', km2: 'km²', ft2: 'ft²', ppm: 'parts per million' };
+  const FRIENDLY = { degC: '°C', degF: '°F', deg: T.tool.degrees, arcsec: T.tool.arcSeconds, arcmin: T.tool.arcMinutes, m2: 'm²', km2: 'km²', ft2: 'ft²', ppm: T.tool.ppm };
   const friendly = (u) => FRIENDLY[u] ?? u;
   /** Example text as a person would type it: "30 degC" becomes "30 °C". */
   const readable = (text) => text.replace(/(\d)\s*deg([CF])\b/g, '$1 °$2');
@@ -152,7 +153,7 @@
   const profileChip = $derived.by(() => {
     if (!profileSource) return '';
     const same = Object.entries(profileSource.values).every(([k, v]) => values[k] === toText(k, v));
-    return same ? `From profile: ${profileSource.name}` : `Edited from ${profileSource.name}`;
+    return same ? T.tool.fromProfile(profileSource.name) : T.tool.editedFrom(profileSource.name);
   });
   /** Fills the form from a saved profile's inputs, then recomputes. */
   function setInputs(v) {
@@ -395,7 +396,7 @@
   function swapRead() {
     if (!read?.ambiguous) return;
     const { lat, lon } = read.ambiguous;
-    read = { ...read, lat, lon, ambiguous: { lat: lon, lon: lat }, message: `Read as lat, lon: ${degrees(lat)}°, ${degrees(lon)}°` };
+    read = { ...read, lat, lon, ambiguous: { lat: lon, lon: lat }, message: T.tool.readAs(degrees(lat), degrees(lon)) };
     applyRead(lat, lon);
   }
 
@@ -449,8 +450,8 @@
           ok: true,
           csv: { fileName: file.name, parsed, lat: swapped ? suggested.lon : suggested.lat, lon: swapped ? suggested.lat : suggested.lon, swapped, crs: 'wgs84', zone: '', hemisphere: 'N', unit: 'legal' },
           text: swapped
-            ? `The column named latitude holds values beyond ±90, so the columns look swapped. Check them below.`
-            : `Which columns are latitude and longitude?`,
+            ? T.tool.csvSwapped
+            : T.tool.csvWhich,
         },
       };
       return;
@@ -483,10 +484,10 @@
     const c = note.csv;
     let filled;
     if (c.crs === 'wgs84') filled = csvRows(schema, c.parsed, Number(c.lat), Number(c.lon));
-    else if (!String(c.zone).trim()) filled = { ok: false, message: c.crs === 'utm' ? 'Enter the UTM zone, 1 to 60.' : 'Enter the State Plane zone, like 3702 or Pennsylvania South.' };
+    else if (!String(c.zone).trim()) filled = { ok: false, message: c.crs === 'utm' ? T.tool.enterUtmZone : T.tool.enterSpcsZone };
     else {
       const crs = c.crs === 'utm' ? { kind: 'utm', zone: Number(c.zone), hemisphere: c.hemisphere } : { kind: 'spcs', zone: String(c.zone).trim(), unit: c.unit };
-      if (crs.kind === 'utm' && !(Number.isInteger(crs.zone) && crs.zone >= 1 && crs.zone <= 60)) filled = { ok: false, message: 'A UTM zone is a whole number from 1 to 60.' };
+      if (crs.kind === 'utm' && !(Number.isInteger(crs.zone) && crs.zone >= 1 && crs.zone <= 60)) filled = { ok: false, message: T.tool.utmZoneRange };
       else filled = await csvProjected(schema, c.parsed, Number(c.lon), Number(c.lat), crs, compute.invokeBatch);
     }
     const reported = { ...c.parsed, converted: filled.converted, datum: filled.datum };
@@ -566,19 +567,19 @@
   const two = ['lat1', 'lon1', 'lat2', 'lon2'].every((k) => k in tool.inputs.properties);
   async function onShortcut(e) {
     const act = {
-      'copy-json': () => result?.ok && copy('json').then(() => say('Result copied as JSON')),
-      'copy-link': () => copy('link').then(() => say('Link copied')),
+      'copy-json': () => result?.ok && copy('json').then(() => say(T.tool.copiedJson)),
+      'copy-link': () => copy('link').then(() => say(T.tool.linkCopied)),
       swap: () => {
         if (!two) return false;
         [values.lat1, values.lat2] = [values.lat2, values.lat1];
         [values.lon1, values.lon2] = [values.lon2, values.lon1];
         edited();
-        say('Swapped A and B');
+        say(T.tool.swapped);
       },
       play: () => {
         if (!(tl && sceneEnd > 0)) return false;
         togglePlay();
-        say(playing ? 'Playing' : 'Paused');
+        say(playing ? T.tool.playing : T.tool.paused);
       },
     }[e.detail];
     if (act && act() !== false) e.preventDefault();
@@ -665,14 +666,14 @@
         // A link made before a field was renamed or removed still opens.
         const { inputs, dropped } = migrateState(tool, d.result.state.i, linkMigrations.tools);
         for (const [k] of fields) values[k] = toText(k, inputs[k]);
-        if (dropped.length) linkNote = `This link had ${dropped.length === 1 ? 'a value' : 'values'} for ${dropped.join(', ')}, which this tool no longer takes; ${dropped.length === 1 ? 'it was' : 'they were'} left out.`;
+        if (dropped.length) linkNote = T.tool.linkDropped(dropped.length === 1 ? T.tool.aValue : T.tool.values, dropped.join(', '), dropped.length === 1 ? T.tool.itWas : T.tool.theyWere);
         isExample = false;
         // A "send to" link says which tool the value came from.
         const id = d.result.state.c;
         if (id) from = cameFrom(d.result.state, await allTools());
         run();
       } else if (!d.ok) {
-        linkNote = d.error.code === 'UNSUPPORTED' ? d.error.message : 'This link could not be read, so the example is shown.';
+        linkNote = d.error.code === 'UNSUPPORTED' ? d.error.message : T.tool.linkUnreadable;
       }
     }
     // The page was rendered in each tool's own units; show the user's settings.
@@ -683,10 +684,10 @@
 </script>
 
 <div class="tool-grid">
-<section class="card answer" aria-live="polite" class:stale aria-label="Answer">
-  {#if stale && elapsedMs !== null}<p class="status">Calculating for {(elapsedMs / 1000).toFixed(1)} s…</p>{/if}
+<section class="card answer" aria-live="polite" class:stale aria-label={T.tool.answer}>
+  {#if stale && elapsedMs !== null}<p class="status">{T.tool.calculating((elapsedMs / 1000).toFixed(1))}</p>{/if}
   {#if from}
-    <p class="came-from">From <a href={from.href}>{from.title}</a></p>
+    <p class="came-from">{T.tool.from} <a href={from.href}>{from.title}</a></p>
   {/if}
   {#if profileChip}<p class="came-from profile-chip">{profileChip}</p>{/if}
   {#if result?.ok}
@@ -694,14 +695,14 @@
     <p class="sentence">{result.summary}</p>
     {#if inlineDg}<div class="inline-diagram" aria-hidden="true">{@html inlineDg.markup}</div>{/if}
     {#if result.comparison}<p class="comparison">{result.comparison}</p>{/if}
-    {#if fileOut}<div class="actions file-download"><button type="button" onclick={downloadFile}>Download {fileOut.name}</button></div>{/if}
+    {#if fileOut}<div class="actions file-download"><button type="button" onclick={downloadFile}>{T.tool.download(fileOut.name)}</button></div>{/if}
     {#each statuses as st}
-      <p class="status"><span class="mark" aria-hidden="true">{st.mark}</span> <strong>{st.phrase}</strong> <span class="against">Against {#if st.source.url}<a href={st.source.url}>{st.source.label}</a>{:else}{st.source.label}{/if}.</span></p>
+      <p class="status"><span class="mark" aria-hidden="true">{st.mark}</span> <strong>{st.phrase}</strong> <span class="against">{T.tool.against} {#if st.source.url}<a href={st.source.url}>{st.source.label}</a>{:else}{st.source.label}{/if}.</span></p>
     {/each}
     {#if warnings.length}
       <ul class="warnings">
         {#each warnings as w}
-          <li class={severityOf(w.code)}>{#if severityOf(w.code) === 'caution'}<span aria-hidden="true">⚠ </span><span class="sr-only">Caution: </span>{/if}{w.message}</li>
+          <li class={severityOf(w.code)}>{#if severityOf(w.code) === 'caution'}<span aria-hidden="true">⚠ </span><span class="sr-only">{T.tool.caution} </span>{/if}{w.message}</li>
         {/each}
       </ul>
     {/if}
@@ -723,19 +724,19 @@
           <div>
             <dt>{tool.outputs.properties[k]?.title ?? k}</dt>
             <dd class:words={!/\d/.test(v)}>
-              <button type="button" class="copy-row" title="Copy this value" onclick={() => copyRow(k, v)}>{v}{#if copiedRow === k}<span class="copied" role="status"> Copied ✓</span>{/if}</button>
-              <button type="button" class="send-open" aria-expanded={sendOpen === k} aria-label={`Send ${tool.outputs.properties[k]?.title ?? k} to another tool`} title="Send this value to another tool" onclick={() => openSend(k, v)}>→</button>
+              <button type="button" class="copy-row" title={T.tool.copyValue} onclick={() => copyRow(k, v)}>{v}{#if copiedRow === k}<span class="copied" role="status"> {T.tool.copiedShort}</span>{/if}</button>
+              <button type="button" class="send-open" aria-expanded={sendOpen === k} aria-label={T.tool.sendLabel(tool.outputs.properties[k]?.title ?? k)} title={T.tool.sendTitle} onclick={() => openSend(k, v)}>→</button>
             </dd>
             {#if sendOpen === k}
-              <div class="send-to" role="group" aria-label="Send this value to">
+              <div class="send-to" role="group" aria-label={T.tool.sendTo}>
                 {#if sendLinks[k]?.length}
                   <ul>
                     {#each sendLinks[k] as target}
-                      <li><a href={target.href}>{target.title} <span class="send-field">as {target.fieldTitle.toLowerCase()}</span></a></li>
+                      <li><a href={target.href}>{target.title} <span class="send-field">{T.tool.as(target.fieldTitle.toLowerCase())}</span></a></li>
                     {/each}
                   </ul>
                 {:else}
-                  <p class="help">{sendLinks[k] ? 'No other tool takes this kind of value.' : 'Looking…'}</p>
+                  <p class="help">{sendLinks[k] ? T.tool.noTarget : T.tool.looking}</p>
                 {/if}
               </div>
             {/if}
@@ -743,12 +744,12 @@
         {/each}
       </dl>
       {#if secondary.length > FACTS}
-        <button type="button" class="quiet more" onclick={() => (allFacts = !allFacts)}>{allFacts ? 'Show fewer' : `Show all ${secondary.length} results`}</button>
+        <button type="button" class="quiet more" onclick={() => (allFacts = !allFacts)}>{allFacts ? T.tool.showFewer : T.tool.showAll(secondary.length)}</button>
       {/if}
     {/if}
     {#if result?.ok}
       <details class="provenance" ontoggle={(e) => e.currentTarget.open && !assetRegistry && fetch('/assets/registry.json').then((r) => r.json()).then((r) => (assetRegistry = r), () => (assetRegistry = { assets: [] }))}>
-        <summary>Provenance</summary>
+        <summary>{T.tool.provenance}</summary>
         <dl>
           {#each provenanceRows(result.meta, assetRegistry) as row}<dt>{row.label}</dt><dd>{row.value}</dd>{/each}
         </dl>
@@ -756,21 +757,21 @@
     {/if}
     {#if handoff}<p class="handoff"><a href={handoff.href}>{handoff.title} →</a> <span class="help">{handoff.note}</span></p>{/if}
     <div class="actions">
-      <button type="button" class="primary" onclick={() => copy('value')}>{copied === 'value' ? 'Copied ✓' : 'Copy'}</button>
-      <button type="button" class="quiet" onclick={() => copy('reference')} title="The answer with its inputs, method, sources, versions, and the notice">{copied === 'reference' ? 'Copied ✓' : 'Copy with reference'}</button>
-      <button type="button" class="quiet" onclick={share}>{copied === 'link' ? 'Link copied ✓' : 'Share'}</button>
-      <button type="button" class="quiet" onclick={() => (exportOpen = !exportOpen)} aria-expanded={exportOpen}>Download</button>
+      <button type="button" class="primary" onclick={() => copy('value')}>{copied === 'value' ? T.tool.copiedShort : T.tool.copy}</button>
+      <button type="button" class="quiet" onclick={() => copy('reference')} title={T.tool.copyReferenceTitle}>{copied === 'reference' ? T.tool.copiedShort : T.tool.copyReference}</button>
+      <button type="button" class="quiet" onclick={share}>{copied === 'link' ? T.tool.linkCopiedShort : T.tool.share}</button>
+      <button type="button" class="quiet" onclick={() => (exportOpen = !exportOpen)} aria-expanded={exportOpen}>{T.tool.downloadMenu}</button>
       {#if hasUnits}
-        <label class="units-switch"><span class="sr-only">Units</span>
-          <select bind:value={unitProfile} onchange={() => setProfile(unitProfile)} title="Units for every tool (also in Settings)">
-            {#each PROFILES as [id, label]}<option value={id}>{id ? label : 'Units: each tool’s own'}</option>{/each}
+        <label class="units-switch"><span class="sr-only">{T.tool.units}</span>
+          <select bind:value={unitProfile} onchange={() => setProfile(unitProfile)} title={T.tool.unitsTitle}>
+            {#each PROFILES as [id, label]}<option value={id}>{id ? label : T.tool.unitsOwn}</option>{/each}
           </select>
         </label>
       {/if}
-      {#if !embedded}<button type="button" class="quiet star" aria-pressed={pinned} aria-label={pinned ? 'Unpin tool' : 'Pin tool'} title={pinned ? 'Pinned to your home page' : 'Pin to your home page'} onclick={pin}>{pinned ? '★' : '☆'}</button>{/if}
+      {#if !embedded}<button type="button" class="quiet star" aria-pressed={pinned} aria-label={pinned ? T.tool.unpin : T.tool.pinTool} title={pinned ? T.tool.pinnedTitle : T.tool.pinTitle} onclick={pin}>{pinned ? '★' : '☆'}</button>{/if}
     </div>
     {#if exportOpen}
-      <div class="export-menu" role="group" aria-label="Download this result as">
+      <div class="export-menu" role="group" aria-label={T.tool.downloadAs}>
         {#each exportable as format}
           <button type="button" class="quiet" onclick={() => download(format)}>{format.label}</button>
         {/each}
@@ -781,21 +782,21 @@
     <p class="error">{plain?.message ?? result.error.message}</p>
     {#if plain?.hint ?? result.error.hint}<p class="hint">{plain?.hint ?? result.error.hint}</p>{/if}
     <div class="actions">
-      {#if badField}<button type="button" class="quiet" onclick={goToField}>Go to {tool.inputs.properties[badField].title.toLowerCase()}</button>{/if}
-      {#if plain?.packHref}<a class="button quiet" href={plain.packHref}>Download optional data</a>{/if}
-      {#if plain?.manualHref}<a class="button quiet" href={plain.manualHref}>Enter a zone or offset</a>{/if}
-      <button type="button" class="quiet" onclick={tryExample}>Try the example</button>
+      {#if badField}<button type="button" class="quiet" onclick={goToField}>{T.tool.goTo(tool.inputs.properties[badField].title.toLowerCase())}</button>{/if}
+      {#if plain?.packHref}<a class="button quiet" href={plain.packHref}>{T.tool.downloadData}</a>{/if}
+      {#if plain?.manualHref}<a class="button quiet" href={plain.manualHref}>{T.tool.enterZone}</a>{/if}
+      <button type="button" class="quiet" onclick={tryExample}>{T.tool.tryExample}</button>
     </div>
   {/if}
   {#if embedded}
-    <p class="report-line"><a class="open-tool" href={toolHref}>Open the full tool, with your values →</a></p>
+    <p class="report-line"><a class="open-tool" href={toolHref}>{T.tool.openFull}</a></p>
   {:else}
-  <p class="report-line">{#if linkNote}<span class="notice">{linkNote} </span>{/if}<span>Something look off?</span> <button type="button" class="report-button" onclick={openReport}>Report a problem</button></p>
+  <p class="report-line">{#if linkNote}<span class="notice">{linkNote} </span>{/if}<span>{T.tool.lookOff}</span> <button type="button" class="report-button" onclick={openReport}>{T.tool.report}</button></p>
   {/if}
 </section>
 
 {#if result?.ok && answerHidden}
-  <button type="button" class="answer-bar" onclick={() => answerCard?.scrollIntoView({ behavior: 'smooth', block: 'start' })} aria-label={`Answer: ${answer}. Show the full answer.`}>
+  <button type="button" class="answer-bar" onclick={() => answerCard?.scrollIntoView({ behavior: 'smooth', block: 'start' })} aria-label={T.tool.answerBar(answer)}>
     <span class="answer-bar-value">{answerParts[0]}{#if answerParts[1]}<span class="unit"> {answerParts[1]}</span>{/if}</span>
     <span class="answer-bar-go" aria-hidden="true">↑</span>
   </button>
@@ -804,15 +805,15 @@
 <form class="card inputs" onsubmit={(e) => e.preventDefault()}>
   <div class="inputs-head">
     {#if fields.length}
-      <h2>Your values</h2>
-      {#if isExample}<span class="chip">Showing an example. Change anything.</span>{/if}
+      <h2>{T.tool.yourValues}</h2>
+      {#if isExample}<span class="chip">{T.tool.showingExample}</span>{/if}
     {:else}
-      <h2>No values to enter</h2>
+      <h2>{T.tool.noValues}</h2>
     {/if}
   </div>
   {#snippet field([name, schema])}
     <label class:invalid={badField === name}>
-      <span class="label-text">{schema.title}{#if !required.has(name)}<span class="optional"> optional</span>{/if}</span>
+      <span class="label-text">{schema.title}{#if !required.has(name)}<span class="optional">{T.tool.optional}</span>{/if}</span>
       {#if schema.enum}
         <select id={`field-${name}`} aria-invalid={badField === name} aria-describedby={badField === name ? 'field-error' : undefined} bind:value={values[name]} onchange={edited}>
           {#if !required.has(name)}<option value="">—</option>{/if}
@@ -864,7 +865,7 @@
             spellcheck="false"
           />
           {#if isSigned(name, schema)}
-            <button type="button" class="sign" onclick={() => flipSign(name)} aria-label={`Change the sign of ${schema.title}`} title="Plus or minus">±</button>
+            <button type="button" class="sign" onclick={() => flipSign(name)} aria-label={T.tool.changeSign(schema.title)} title={T.tool.plusMinus}>±</button>
           {/if}
         </span>
       {/if}
@@ -872,75 +873,75 @@
         <!-- Shown only in Field mode, where a gloved thumb beats a keypad. -->
         <span class="steps">
           {#each stepsOf(schema) as delta}
-            <button type="button" onclick={() => stepField(name, delta)} aria-label={`${delta < 0 ? 'Lower' : 'Raise'} ${schema.title} by ${Math.abs(delta)}`}>{stepLabel(delta)}</button>
+            <button type="button" onclick={() => stepField(name, delta)} aria-label={T.tool.step(delta < 0 ? T.tool.lower : T.tool.raise, schema.title, Math.abs(delta))}>{stepLabel(delta)}</button>
           {/each}
         </span>
       {/if}
       {#if badField === name}<span class="field-error" id="field-error">{result.error.message}</span>{/if}
-      <span class="help">{readable(schema.description ?? '')}{isList(schema) ? ` · one per line: ${columns(schema).map((c) => schema.items.properties[c].title.toLowerCase()).join(', ')}` : ''}{schema['x-unit'] && schema['x-unit'] !== '1' ? ` · plain numbers mean ${friendly(schema['x-unit'])}` : ''}</span>
+      <span class="help">{readable(schema.description ?? '')}{isList(schema) ? T.tool.onePerLine(columns(schema).map((c) => schema.items.properties[c].title.toLowerCase()).join(', ')) : ''}{schema['x-unit'] && schema['x-unit'] !== '1' ? T.tool.plainNumbers(friendly(schema['x-unit'])) : ''}</span>
     </label>
     {#if takesPoints(schema)}
       <div class="import-block">
           <span class="import-row">
             <label class="import-button">
               <input type="file" class="sr-only" accept=".geojson,.json,.kml,.kmz,.gpx,.csv,.tsv,.wkt,.wkb,.txt" onchange={(e) => importInto(name, e.currentTarget.files?.[0])} />
-              Import a file
+              {T.tool.importFile}
             </label>
-            <span class="import-hint">KML, KMZ, GPX, GeoJSON, CSV, WKT, or WKB — or drop it on the box. Read on this device.</span>
+            <span class="import-hint">{T.tool.importHint}</span>
           </span>
           {#if importNote[name]}<span class="import-note" class:bad={!importNote[name].ok} role="status">{importNote[name].text}</span>{/if}
           {#if importNote[name]?.csv}
             <span class="csv-map">
-              <label class="csv-pick csv-crs">Coordinates are
+              <label class="csv-pick csv-crs">{T.tool.coordinatesAre}
                 <select value={importNote[name].csv.crs} onchange={(e) => pickCrs(name, e.currentTarget.value)}>
                   {#each CSV_CRS as c}<option value={c.id}>{c.label}</option>{/each}
                 </select>
               </label>
               {#if importNote[name].csv.crs === 'utm'}
-                <label class="csv-pick">Zone
+                <label class="csv-pick">{T.tool.zone}
                   <input type="text" inputmode="numeric" bind:value={importNote[name].csv.zone} placeholder="17" autocomplete="off" />
                 </label>
-                <label class="csv-pick">Hemisphere
-                  <select bind:value={importNote[name].csv.hemisphere}><option value="N">North</option><option value="S">South</option></select>
+                <label class="csv-pick">{T.tool.hemisphere}
+                  <select bind:value={importNote[name].csv.hemisphere}><option value="N">{T.tool.north}</option><option value="S">{T.tool.south}</option></select>
                 </label>
               {:else if importNote[name].csv.crs === 'spcs'}
-                <label class="csv-pick">Zone
+                <label class="csv-pick">{T.tool.zone}
                   <input type="text" bind:value={importNote[name].csv.zone} placeholder="3702" autocomplete="off" />
                 </label>
-                <label class="csv-pick">Unit
+                <label class="csv-pick">{T.tool.unit}
                   <select bind:value={importNote[name].csv.unit}>{#each SPCS_UNITS as [id, label]}<option value={id}>{label}</option>{/each}</select>
                 </label>
               {/if}
-              <label class="csv-pick">{importNote[name].csv.crs === 'wgs84' ? 'Latitude' : 'Northing'}
+              <label class="csv-pick">{importNote[name].csv.crs === 'wgs84' ? T.tool.latitude : T.tool.northing}
                 <select bind:value={importNote[name].csv.lat}>
-                  {#each importNote[name].csv.parsed.headers as h, i}<option value={i}>{h || `column ${i + 1}`}</option>{/each}
+                  {#each importNote[name].csv.parsed.headers as h, i}<option value={i}>{h || T.tool.columnN(i + 1)}</option>{/each}
                 </select>
               </label>
-              <label class="csv-pick">{importNote[name].csv.crs === 'wgs84' ? 'Longitude' : 'Easting'}
+              <label class="csv-pick">{importNote[name].csv.crs === 'wgs84' ? T.tool.longitude : T.tool.easting}
                 <select bind:value={importNote[name].csv.lon}>
-                  {#each importNote[name].csv.parsed.headers as h, i}<option value={i}>{h || `column ${i + 1}`}</option>{/each}
+                  {#each importNote[name].csv.parsed.headers as h, i}<option value={i}>{h || T.tool.columnN(i + 1)}</option>{/each}
                 </select>
               </label>
-              <button type="button" class="quiet" onclick={() => { const c = importNote[name].csv; [c.lat, c.lon] = [c.lon, c.lat]; importNote = { ...importNote }; }}>Swap</button>
-              <button type="button" class="primary" onclick={() => useColumns(name)}>Use these columns</button>
+              <button type="button" class="quiet" onclick={() => { const c = importNote[name].csv; [c.lat, c.lon] = [c.lon, c.lat]; importNote = { ...importNote }; }}>{T.tool.swap}</button>
+              <button type="button" class="primary" onclick={() => useColumns(name)}>{T.tool.useColumns}</button>
             </span>
           {/if}
       </div>
     {/if}
   {/snippet}
   {#if !fields.length}
-    <p class="help">This fixed reference reads its dated source entry directly.</p>
+    <p class="help">{T.tool.fixedReference}</p>
   {:else if pair}
     <div class="coordinate-field">
       <label>
-        <span class="label-text">Paste a coordinate<span class="optional"> any notation</span></span>
+        <span class="label-text">{T.tool.pasteCoordinate}<span class="optional">{T.tool.anyNotation}</span></span>
         <input
           type="text"
           inputmode="text"
           autocomplete="off"
           autocorrect="off"
           spellcheck="false"
-          placeholder="40°26'46&quot;N 79°58'56&quot;W, 9q8yyk8yuv, 849VCWC8+R9"
+          placeholder={T.tool.coordinatePlaceholder}
           bind:value={pasted}
           oninput={readPasted}
         />
@@ -949,7 +950,7 @@
         <p class="read" role="status" class:bad={!read.ok}>
           {read.message}
           {#if read.ambiguous}
-            <button type="button" class="quiet" onclick={swapRead}>Swap to {degrees(read.ambiguous.lat)}°, {degrees(read.ambiguous.lon)}°</button>
+            <button type="button" class="quiet" onclick={swapRead}>{T.tool.swapTo(degrees(read.ambiguous.lat), degrees(read.ambiguous.lon))}</button>
           {/if}
         </p>
       {/if}
@@ -961,35 +962,35 @@
     </div>
     {#if moreFields.length}
       <details class="more-options" open={moreFields.some(([k]) => values[k] !== '' || k === badField)}>
-        <summary>More options <span class="count">{moreFields.length}</span></summary>
+        <summary>{T.tool.moreOptions} <span class="count">{moreFields.length}</span></summary>
         <div class="fields">
           {#each moreFields as f}{@render field(f)}{/each}
         </div>
       </details>
     {/if}
     <div class="actions">
-      <button type="button" class="quiet" onclick={tryExample}>Try the example</button>
-      <button type="button" class="quiet" onclick={clearAll}>Clear</button>
+      <button type="button" class="quiet" onclick={tryExample}>{T.tool.tryExample}</button>
+      <button type="button" class="quiet" onclick={clearAll}>{T.tool.clear}</button>
     </div>
   {/if}
   {#if !embedded}
     {#each profileKinds as { kind, title } (kind)}
       <details class="batch" ontoggle={(e) => e.currentTarget.open && loadProfiles()}>
-        <summary>{title} profiles</summary>
-        {#if ProfilePanel}<ProfilePanel {tool} {kind} getInputs={args} {setInputs} onLoaded={(name, v) => (profileSource = { name, values: v })} />{:else}<p class="help">Loading…</p>{/if}
+        <summary>{T.tool.profiles(title)}</summary>
+        {#if ProfilePanel}<ProfilePanel {tool} {kind} getInputs={args} {setInputs} onLoaded={(name, v) => (profileSource = { name, values: v })} />{:else}<p class="help">{T.tool.loading}</p>{/if}
       </details>
     {/each}
   {/if}
   {#if !embedded && tool['x-raster']}
     <details class="batch" ontoggle={(e) => e.currentTarget.open && loadRaster()}>
-      <summary>Process local GeoTIFF files</summary>
-      {#if RasterPanel && compute}<RasterPanel {tool} {compute} getInputs={args} />{:else}<p class="help">Loading…</p>{/if}
+      <summary>{T.tool.rasterFiles}</summary>
+      {#if RasterPanel && compute}<RasterPanel {tool} {compute} getInputs={args} />{:else}<p class="help">{T.tool.loading}</p>{/if}
     </details>
   {/if}
   {#if !embedded && batchable}
     <details class="batch" ontoggle={(e) => e.currentTarget.open && loadBatch()}>
-      <summary>Run many at once from a CSV</summary>
-      {#if BatchPanel && compute}<BatchPanel {tool} {compute} />{:else}<p class="help">Loading…</p>{/if}
+      <summary>{T.tool.batch}</summary>
+      {#if BatchPanel && compute}<BatchPanel {tool} {compute} />{:else}<p class="help">{T.tool.loading}</p>{/if}
     </details>
   {/if}
 </form>
@@ -1000,62 +1001,62 @@
     {@html dg.markup}
     <div class="diagram-actions">
       {#if dg.rotatable}
-        <label class="diagram-view">Turn <input type="range" min="0" max="359" step="1" bind:value={dgView.turn} aria-valuetext={`${dgView.turn}°`} /></label>
-        <label class="diagram-view">Tilt <input type="range" min="10" max="90" step="1" bind:value={dgView.tilt} aria-valuetext={`seen from ${dgView.tilt}° above`} /></label>
+        <label class="diagram-view">{T.tool.turn} <input type="range" min="0" max="359" step="1" bind:value={dgView.turn} aria-valuetext={`${dgView.turn}°`} /></label>
+        <label class="diagram-view">{T.tool.tilt} <input type="range" min="10" max="90" step="1" bind:value={dgView.tilt} aria-valuetext={T.tool.seenFrom(dgView.tilt)} /></label>
       {/if}
-      <button type="button" class="quiet" onclick={exportSvg}>Download SVG</button>
+      <button type="button" class="quiet" onclick={exportSvg}>{T.tool.downloadSvg}</button>
     </div>
     {#if tl && sceneEnd > 0}
-      <div class="timeline" role="group" aria-label="Scene playback">
-        <button type="button" aria-pressed={playing} onclick={togglePlay}>{playing ? 'Pause' : 'Play'}</button>
+      <div class="timeline" role="group" aria-label={T.tool.playback}>
+        <button type="button" aria-pressed={playing} onclick={togglePlay}>{playing ? T.tool.pause : T.tool.play}</button>
         <input
           type="range"
           min="0"
           max={sceneEnd}
           step="any"
           value={playhead}
-          aria-label="Scene time"
-          aria-valuetext={`${Math.round(playhead)} seconds of ${Math.round(sceneEnd)}`}
+          aria-label={T.tool.sceneTime}
+          aria-valuetext={T.tool.sceneSeconds(Math.round(playhead), Math.round(sceneEnd))}
           oninput={(e) => {
             playing = false;
             setPlayhead(Number(e.currentTarget.value));
           }}
         />
-        <select aria-label="Speed" bind:value={speed}>
+        <select aria-label={T.tool.speed} bind:value={speed}>
           <option value={0.5}>0.5×</option>
           <option value={1}>1×</option>
           <option value={2}>2×</option>
           <option value={4}>4×</option>
         </select>
-        <label><input type="checkbox" bind:checked={loop} /> Loop</label>
+        <label><input type="checkbox" bind:checked={loop} /> {T.tool.loop}</label>
       </div>
     {/if}
   </figure>
 {/if}
 
 {#if !dg && tl && sceneEnd > 0}
-  <div class="timeline card" role="group" aria-label="Scene playback">
-    <button type="button" aria-pressed={playing} onclick={togglePlay}>{playing ? 'Pause' : 'Play'}</button>
+  <div class="timeline card" role="group" aria-label={T.tool.playback}>
+    <button type="button" aria-pressed={playing} onclick={togglePlay}>{playing ? T.tool.pause : T.tool.play}</button>
     <input
       type="range"
       min="0"
       max={sceneEnd}
       step="any"
       value={playhead}
-      aria-label="Scene time"
-      aria-valuetext={`${Math.round(playhead)} seconds of ${Math.round(sceneEnd)}`}
+      aria-label={T.tool.sceneTime}
+      aria-valuetext={T.tool.sceneSeconds(Math.round(playhead), Math.round(sceneEnd))}
       oninput={(e) => {
         playing = false;
         setPlayhead(Number(e.currentTarget.value));
       }}
     />
-    <select aria-label="Speed" bind:value={speed}>
+    <select aria-label={T.tool.speed} bind:value={speed}>
       <option value={0.5}>0.5×</option>
       <option value={1}>1×</option>
       <option value={2}>2×</option>
       <option value={4}>4×</option>
     </select>
-    <label><input type="checkbox" bind:checked={loop} /> Loop</label>
+    <label><input type="checkbox" bind:checked={loop} /> {T.tool.loop}</label>
   </div>
 {/if}
 

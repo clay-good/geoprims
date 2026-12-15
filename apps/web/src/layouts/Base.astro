@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { capTitle, description as capDescription } from '../lib/head.mjs';
 import { buildHashOf, catalog } from '../lib/catalog.mjs';
 import { icon } from '../lib/icons.mjs';
+import T from '../lib/i18n/en.js';
 interface Props { title: string; description: string; canonical: string; noindex?: boolean; jsonld?: object[]; og?: { eyebrow?: string; title?: string; answer?: string; caption?: string } }
 const props = Astro.props;
 const { canonical, noindex = false, jsonld = [], og = {} } = props;
@@ -61,46 +62,46 @@ const ogAlt = [ogTitle, og.answer].filter(Boolean).join(': ');
         <a class="brand" href="/">
           <span class="mark" set:html={icon('reticle', { size: 26 })} />
           <span class="brand-text">
-            <span class="name">geoprims</span>
-            <span class="what">Field-grade geospatial math</span>
+            <span class="name">{T.site.brand}</span>
+            <span class="what">{T.site.tagline}</span>
           </span>
         </a>
         <div class="header-tools">
         <button type="button" class="header-search" data-palette aria-keyshortcuts="/ Control+K Meta+K">
           <span set:html={icon('search', { size: 18 })} />
-          <span class="label">Search tools</span>
+          <span class="label">{T.site.search}</span>
           <kbd aria-hidden="true">/</kbd>
         </button>
-        <button type="button" class="audio-toggle" data-audio-toggle hidden aria-pressed="false" aria-label="Mute sounds">
+        <button type="button" class="audio-toggle" data-audio-toggle hidden aria-pressed="false" aria-label={T.site.mute} data-mute={T.site.mute} data-unmute={T.site.unmute}>
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z" /><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></svg>
-          <span class="label">Sound</span>
+          <span class="label">{T.site.sound}</span>
         </button>
         <button type="button" class="theme-toggle" data-theme-toggle>
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
-          <span class="label">Dark</span>
+          <span class="label">{T.site.dark}</span>
         </button>
         </div>
       </div>
     </header>
     <main class="wrap"><slot /></main>
     <footer class="site">
-      <div class="wrap"><nav aria-label="Site">
-        <a href="/tools/">All tools</a>
-        <a href="/units/">Units</a>
-        <a href="/learn/">Learn</a>
-        <a href="/agents/">Agents</a>
-        <a href="https://github.com/clay-good/geoprims">Source</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/security/">Security</a>
-        <a href="/accuracy/">Accuracy</a>
-        <a href="/disclaimer/">Disclaimer</a>
-        <a href="/licenses/">Licenses</a>
-        <button type="button" class="link footer-report" data-report data-core={catalog.coreVersion} data-build={buildHashOf({ domain: 'units' })}>Report a problem</button>
+      <div class="wrap"><nav aria-label={T.site.siteNav}>
+        <a href="/tools/">{T.site.allTools}</a>
+        <a href="/units/">{T.site.units}</a>
+        <a href="/learn/">{T.site.learn}</a>
+        <a href="/agents/">{T.site.agents}</a>
+        <a href="https://github.com/clay-good/geoprims">{T.site.source}</a>
+        <a href="/privacy/">{T.site.privacy}</a>
+        <a href="/security/">{T.site.security}</a>
+        <a href="/accuracy/">{T.site.accuracy}</a>
+        <a href="/disclaimer/">{T.site.disclaimer}</a>
+        <a href="/licenses/">{T.site.licenses}</a>
+        <button type="button" class="link footer-report" data-report data-core={catalog.coreVersion} data-build={buildHashOf({ domain: 'units' })}>{T.site.report}</button>
       </nav></div>
     </footer>
     <div class="update card" role="status" hidden>
-      <p>A new version is ready. Your results stay as they are until you reload.</p>
-      <span class="update-actions"><button type="button" class="later">Later</button> <button type="button" class="reload">Reload</button></span>
+      <p>{T.site.updateReady}</p>
+      <span class="update-actions"><button type="button" class="later">{T.site.later}</button> <button type="button" class="reload">{T.site.reload}</button></span>
     </div>
     <script>
       import { wireTheme } from '../lib/display.js';
@@ -133,7 +134,7 @@ const ogAlt = [ogTitle, og.answer].filter(Boolean).join(': ');
       const showMute = () => {
         mute.hidden = !audioOn();
         mute.setAttribute('aria-pressed', String(audioMuted()));
-        mute.setAttribute('aria-label', audioMuted() ? 'Unmute sounds' : 'Mute sounds');
+        mute.setAttribute('aria-label', audioMuted() ? mute.dataset.unmute : mute.dataset.mute);
       };
       mute.addEventListener('click', () => setAudioMuted(!audioMuted()));
       addEventListener('gp-audio', showMute);

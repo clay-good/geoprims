@@ -4,6 +4,7 @@
   // the bot check only now, posts once, and never retries on its own.
   import { onMount } from 'svelte';
   import { buildPayload, buildSitePayload, openState, reportText, sendState, tokenIsFresh, LIMITS, viewportClass } from '../lib/report.js';
+  import T from '../lib/i18n/en.js';
 
   // A tool report carries `tool`, `args`, and `result`; a page report carries `site` instead.
   let { tool = null, args = {}, result = null, site = null, onclose } = $props();
@@ -29,7 +30,7 @@
       ? buildPayload({ tool, args, result, includeInputs, note, kind, display: display(), pagePath: location.pathname + location.hash })
       : buildSitePayload({ site, note, kind, display: display(), pagePath: location.pathname }),
   );
-  const preview = $derived(JSON.stringify({ ...payload, token: '(added when you send)' }, null, 2));
+  const preview = $derived(JSON.stringify({ ...payload, token: T.report.tokenPlaceholder }, null, 2));
 
   function loadTurnstile() {
     if (window.turnstile) return Promise.resolve();
@@ -68,8 +69,8 @@
         },
         // A bot check that errors or cannot run fails the send rather than
         // leaving it on "Sending…"; the reader can still copy the report.
-        'error-callback': () => tokenWaiters.splice(0).forEach((w) => w.reject(new Error('bot check failed'))),
-        'unsupported-callback': () => tokenWaiters.splice(0).forEach((w) => w.reject(new Error('bot check unsupported'))),
+        'error-callback': () => tokenWaiters.splice(0).forEach((w) => w.reject(new Error('bot check failed'))), // i18n-ignore: not shown
+        'unsupported-callback': () => tokenWaiters.splice(0).forEach((w) => w.reject(new Error('bot check unsupported'))), // i18n-ignore: not shown
       });
       return 'ready';
     } catch {
@@ -88,7 +89,7 @@
       setTimeout(() => {
         const i = tokenWaiters.indexOf(waiter);
         if (i >= 0) tokenWaiters.splice(i, 1);
-        reject(new Error('bot check timed out'));
+        reject(new Error('bot check timed out')); // i18n-ignore: not shown
       }, TOKEN_WAIT_MS);
     });
   }
@@ -121,51 +122,49 @@
 </script>
 
 <dialog bind:this={dialog} class="report" aria-labelledby="report-title" onclose={onclose}>
-  <h2 id="report-title">Report a problem</h2>
+  <h2 id="report-title">{T.report.title}</h2>
   <p>
-    {#if tool}This sends the tool, its version, the inputs and results shown below, and your note to geoprims.{:else}This
-    sends this page's address, the site version, and your note to geoprims.{/if} Nothing else: no account, no address,
-    no device details. A Cloudflare bot check runs only while this dialog is open.
+    {#if tool}{T.report.sendsTool}{:else}{T.report.sendsPage}{/if} {T.report.nothingElse}
   </p>
 
   {#if status === 'paused'}
-    <p role="status">Reporting is paused for a moment. Copy the report and try again later.</p>
-    <div class="actions"><button type="button" onclick={copyReport}>{copied ? 'Copied' : 'Copy report'}</button><button type="button" onclick={close}>Close</button></div>
+    <p role="status">{T.report.paused}</p>
+    <div class="actions"><button type="button" onclick={copyReport}>{copied ? T.report.copied : T.report.copy}</button><button type="button" onclick={close}>{T.report.close}</button></div>
   {:else if status === 'offline'}
-    <p role="status">Reporting needs a connection. Copy the report now and send it later; nothing is queued.</p>
-    <div class="actions"><button type="button" onclick={copyReport}>{copied ? 'Copied' : 'Copy report'}</button><button type="button" onclick={close}>Close</button></div>
+    <p role="status">{T.report.offline}</p>
+    <div class="actions"><button type="button" onclick={copyReport}>{copied ? T.report.copied : T.report.copy}</button><button type="button" onclick={close}>{T.report.close}</button></div>
   {:else if status === 'sent'}
-    <p role="status">Report sent. Thanks. Updates appear on the <a href="/known-issues/">known-issues page</a>.</p>
-    <div class="actions"><button type="button" onclick={close}>Close</button></div>
+    <p role="status">{T.report.sent} <a href="/known-issues/">{T.report.knownIssues}</a>.</p>
+    <div class="actions"><button type="button" onclick={close}>{T.report.close}</button></div>
   {:else}
     <form onsubmit={(e) => { e.preventDefault(); send(); }}>
       <label>
-        What kind of problem?
+        {T.report.kind}
         <select bind:value={kind}>
-          <option value="wrong-result">Wrong result</option>
-          <option value="broken">Something is broken</option>
-          <option value="confusing">Confusing</option>
-          <option value="other">Other</option>
+          <option value="wrong-result">{T.report.wrongResult}</option>
+          <option value="broken">{T.report.broken}</option>
+          <option value="confusing">{T.report.confusing}</option>
+          <option value="other">{T.report.other}</option>
         </select>
       </label>
       <label>
-        Note (optional)
-        <textarea bind:value={note} maxlength={LIMITS.noteChars} rows="3" placeholder={tool ? 'Expected 7,900 ft per the POH chart' : 'What went wrong, or what you expected'}></textarea>
+        {T.report.note}
+        <textarea bind:value={note} maxlength={LIMITS.noteChars} rows="3" placeholder={tool ? T.report.notePlaceholderTool : T.report.notePlaceholderPage}></textarea>
         <span class="help" aria-live="polite">{note.length} / {LIMITS.noteChars}</span>
       </label>
-      {#if tool}<label class="check"><input type="checkbox" bind:checked={includeInputs} /> Include my inputs and results</label>{/if}
+      {#if tool}<label class="check"><input type="checkbox" bind:checked={includeInputs} /> {T.report.includeInputs}</label>{/if}
       <details open>
-        <summary>Exactly what will be sent</summary>
-        <pre class="payload" tabindex="0" aria-label="Report payload preview">{preview}</pre>
+        <summary>{T.report.exactly}</summary>
+        <pre class="payload" tabindex="0" aria-label={T.report.payloadLabel}>{preview}</pre>
       </details>
       <div id="report-check"></div>
       <p role="status" aria-live="polite">
-        {#if status === 'loading'}Loading the bot check…{:else if status === 'sending'}Sending…{:else if status === 'failed'}Couldn't send. Copy the report instead?{/if}
+        {#if status === 'loading'}{T.report.loading}{:else if status === 'sending'}{T.report.sending}{:else if status === 'failed'}{T.report.failed}{/if}
       </p>
       <div class="actions">
-        <button type="submit" disabled={status !== 'ready' && status !== 'failed'}>Send report</button>
-        {#if status === 'failed'}<button type="button" onclick={copyReport}>{copied ? 'Copied' : 'Copy report'}</button>{/if}
-        <button type="button" onclick={close}>Cancel</button>
+        <button type="submit" disabled={status !== 'ready' && status !== 'failed'}>{T.report.send}</button>
+        {#if status === 'failed'}<button type="button" onclick={copyReport}>{copied ? T.report.copied : T.report.copy}</button>{/if}
+        <button type="button" onclick={close}>{T.report.cancel}</button>
       </div>
     </form>
   {/if}

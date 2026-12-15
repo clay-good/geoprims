@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { clientTool, tool } from '../src/lib/catalog.mjs';
+import { inlined } from './inlined.mjs';
 
-const component = await readFile(new URL('../src/components/RasterPanel.svelte', import.meta.url), 'utf8');
-const toolApp = await readFile(new URL('../src/components/ToolApp.svelte', import.meta.url), 'utf8');
+const component = await inlined(new URL('../src/components/RasterPanel.svelte', import.meta.url));
+const toolApp = await inlined(new URL('../src/components/ToolApp.svelte', import.meta.url));
 
 test('only tools with a raster manifest contract load the local-file panel', () => {
   assert.match(toolApp, /tool\['x-raster'\]/);

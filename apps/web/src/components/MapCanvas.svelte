@@ -12,6 +12,7 @@
   import { canvasDefault, coordFormat, reducedMotion } from '../lib/prefs.js';
   import { say } from '../lib/keys.js';
   import { sound } from '../lib/sound.js';
+  import T from '../lib/i18n/en.js';
 
   let { tool, args, result, compute, onmove } = $props();
 
@@ -39,7 +40,7 @@
   let target = null;
   // The canvas's text alternative: the view, what it shows, and the answer.
   let shown = $state('');
-  const desc = $derived(shown ? `${mode === 'globe' ? 'Globe' : `${PROJECTION_NAMES[mode]} map`} showing ${shown}. ${result?.summary ?? ''}` : '');
+  const desc = $derived(shown ? T.map.desc(mode === 'globe' ? T.map.globe : T.map.projectionMap(PROJECTION_NAMES[mode]), shown, result?.summary ?? '') : '');
   let readout = $state('');
   let scaleBar = $state({ px: 0, label: '' });
   let legend = $state([]);
@@ -216,20 +217,20 @@
       layers = [...isogonicLayers(iso), ...layers];
     }
     const cellCount = layers.filter((l) => l.cell).length;
-    const what = layers.filter((l) => !l.cell && l.role !== 'coverage').map((l) => (l.grid ? `the ${l.gridKind ? `${l.gridKind.toUpperCase()} ` : ''}grid around the result` : l.iso ? (l.zone ? 'a compass zone edge' : 'an isogonic line') : l.kind === 'sky' ? "the sun's path through the sky around the site, the ring its horizon" : l.kind === 'line' ? (l.contour ? 'a contour line' : l.terminator ? `the day-night boundary at ${l.timestamp}` : l.flown ? 'the route flown through the playhead' : l.planned ? 'the planned route' : l.offset ? 'the cross-track offset from the point to the track' : l.track ? 'the track' : l.path === 'great-circle' ? 'a dotted great circle on a sphere' : l.role === 'comparison' ? 'a dashed comparison line' : l.arrows ? 'the flight path with its direction' : l.role === 'input' ? 'the input line' : 'the route line') : l.kind === 'polygon' ? 'the polygon' : l.aircraft ? 'the aircraft at the playhead' : l.label ? `point ${l.label}` : `the ${l.role === 'result' ? 'result' : 'input'} point`));
+    const what = layers.filter((l) => !l.cell && l.role !== 'coverage').map((l) => (l.grid ? T.map.gridAround(l.gridKind ? `${l.gridKind.toUpperCase()} ` : '') : l.iso ? (l.zone ? T.map.zoneEdge : T.map.isogonicLine) : l.kind === 'sky' ? T.map.sunPath : l.kind === 'line' ? (l.contour ? T.map.contourLine : l.terminator ? T.map.terminatorAt(l.timestamp) : l.flown ? T.map.routeFlown : l.planned ? T.map.plannedRoute : l.offset ? T.map.offset : l.track ? T.map.track : l.path === 'great-circle' ? T.map.greatCircle : l.role === 'comparison' ? T.map.comparison : l.arrows ? T.map.flightPath : l.role === 'input' ? T.map.inputLine : T.map.routeLine) : l.kind === 'polygon' ? T.map.polygon : l.aircraft ? T.map.aircraft : l.label ? T.map.pointLabel(l.label) : T.map.rolePoint(l.role === 'result' ? T.map.result : T.map.input)));
     const shots = layers.find((l) => l.kind === 'point' && l.role === 'detail');
-    if (shots) what.push(`${shots.points.length} photo trigger points`);
+    if (shots) what.push(T.map.triggerPoints(shots.points.length));
     const cover = layers.find((l) => l.role === 'coverage');
-    if (cover) what.push(`${cover.rings.length} photo footprints, darker where they overlap`);
+    if (cover) what.push(T.map.footprints(cover.rings.length));
     const legged = layers.find((l) => l.legLabels);
-    if (legged) what.push(`each leg labeled with its heading, groundspeed, and time: ${legged.legLabels.join('; ')}`);
+    if (legged) what.push(T.map.legsLabeled(legged.legLabels.join('; ')));
     const compacted = layers.some((l) => l.compacted);
     const aggregated = layers.some((l) => l.aggregated);
-    if (cellCount) what.push(`${cellCount} ${grid} ${cellCount === 1 ? 'cell' : 'cells'}${compacted ? `, drawn dashed because they are the ${aggregated ? 'view-level aggregate of the compacted' : 'compacted'} stand-in for the ${result.result?.count ?? 'many'} the answer counts` : ''}${layers.some((l) => l.cell && l.role === 'result') ? ', the origin highlighted and the rest fading with grid distance' : ''}`);
-    shown = [...new Set(what)].join(', ') || 'the world';
+    if (cellCount) what.push(T.map.cells(cellCount, grid, cellCount === 1 ? T.map.cell : T.map.cellsWord) + (compacted ? T.map.compacted(aggregated ? T.map.aggregate : T.map.compactedWord, result.result?.count ?? T.map.many) : '') + (layers.some((l) => l.cell && l.role === 'result') ? T.map.originHighlighted : ''));
+    shown = [...new Set(what)].join(', ') || T.map.world;
     // What the lines mean: the result path, and the other kind of line for comparison.
     const rhumb = kinds.has('line-rhumb');
-    const named = (r) => (r ? 'Rhumb line: constant heading' : 'Geodesic: the shortest path');
+    const named = (r) => (r ? T.map.rhumbNamed : T.map.geodesicNamed);
     const lengthOf = (path) => {
       const l = layers.find((x) => x.kind === 'line' && x.path === path)?.length;
       return l ? ` · ${l}` : '';
@@ -237,25 +238,25 @@
     const [own, other] = rhumb ? ['rhumb', 'geodesic'] : ['geodesic', 'rhumb'];
     const cellResolutions = [...new Set(layers.filter((l) => Number.isInteger(l.resolution)).map((l) => l.resolution))].sort((a, b) => a - b);
     legend = [
-      layers.some((l) => l.kind === 'line' && l.role === 'result' && l.arrows) && { cls: 'solid', text: layers.some((l) => l.flown) ? 'Route flown through the playhead' : 'Flight path, in order' },
-      layers.some((l) => l.planned) && { cls: 'input', text: 'Planned route' },
-      layers.some((l) => l.terminator) && { cls: 'solid', text: `Day-night boundary · ${result.result.scene_timestamp}` },
-      layers.some((l) => l.contour) && { cls: 'solid', text: 'Contours: equal elevation' },
+      layers.some((l) => l.kind === 'line' && l.role === 'result' && l.arrows) && { cls: 'solid', text: layers.some((l) => l.flown) ? T.map.legendFlown : T.map.legendFlightPath },
+      layers.some((l) => l.planned) && { cls: 'input', text: T.map.legendPlanned },
+      layers.some((l) => l.terminator) && { cls: 'solid', text: T.map.legendTerminator(result.result.scene_timestamp) },
+      layers.some((l) => l.contour) && { cls: 'solid', text: T.map.legendContours },
       layers.some((l) => l.kind === 'line' && l.role === 'result' && !l.arrows && !l.offset && !l.iso && !l.terminator && !l.contour) && { cls: 'solid', text: `${named(rhumb)}${lengthOf(own)}` },
-      layers.some((l) => l.track) && { cls: 'input', text: 'The track' },
-      layers.some((l) => l.iso && l.level !== undefined) && { cls: 'input', text: 'Isogonic lines every 2°; the agonic line (0°) in the accent' },
-      layers.some((l) => l.iso && l.zone) && { cls: 'dashed', text: 'Compass caution (under 6,000 nT) and blackout (under 2,000 nT) zone edges' },
-      layers.some((l) => l.grid) && { cls: 'input', text: tool.id.includes('mgrs') ? 'Grid lines: the square size (at least 1 km) three squares out, and the 100 km square' : layers.some((l) => l.gridKind === 'utm') ? 'Grid lines: UTM zones and latitude bands around the result' : layers.some((l) => ['h3', 's2'].includes(l.gridKind)) ? `Grid lines: neighboring ${grid} cells at the same level` : 'Grid lines: cells of the same size, three out' },
-      layers.some((l) => l.kind === 'sky') && { cls: 'solid', text: `Sun path: the ring is the horizon, the site overhead; bold above ${layers.find((l) => l.kind === 'sky').threshold}°` },
-      layers.some((l) => l.offset) && { cls: 'solid', text: `Cross-track offset${result?.display?.cross_track ? ` · ${result.display.cross_track}` : ''}` },
-      layers.some((l) => l.kind === 'line' && l.role === 'comparison' && l.path === other) && { cls: 'dashed', text: `${named(!rhumb)}, for comparison${lengthOf(other)}` },
-      layers.some((l) => l.path === 'great-circle') && { cls: 'dotted', text: `Great circle on a sphere, for comparison${lengthOf('great-circle')}` },
-      layers.some((l) => l.kind === 'point' && l.role === 'detail') && { cls: 'solid', text: 'Photo trigger points' },
-      layers.some((l) => l.role === 'coverage') && { cls: 'area', text: 'Photo footprints: darker where photos overlap' },
-      layers.some((l) => l.legLabels) && { cls: 'solid', text: 'Each leg: heading (MH magnetic, TH true), groundspeed, and time' },
-      layers.some((l) => l.kind === 'polygon' && !l.cell && !l.grid && l.role !== 'coverage') && { cls: 'area', text: 'The area' },
-      ...cellResolutions.map((resolution, i) => ({ cls: `area cell-weight-${Math.min(i, 2)}`, text: `${grid} resolution ${resolution} cells` })),
-      layers.some((l) => l.cell && !Number.isInteger(l.resolution)) && { cls: 'area', text: layers.some((l) => l.cell && l.role === 'result') ? `${grid} cells: the origin strongest, fading with grid distance` : `${grid} cells` },
+      layers.some((l) => l.track) && { cls: 'input', text: T.map.legendTrack },
+      layers.some((l) => l.iso && l.level !== undefined) && { cls: 'input', text: T.map.legendIsogonic },
+      layers.some((l) => l.iso && l.zone) && { cls: 'dashed', text: T.map.legendZones },
+      layers.some((l) => l.grid) && { cls: 'input', text: tool.id.includes('mgrs') ? T.map.gridMgrs : layers.some((l) => l.gridKind === 'utm') ? T.map.gridUtm : layers.some((l) => ['h3', 's2'].includes(l.gridKind)) ? T.map.gridNeighbors(grid) : T.map.gridSameSize },
+      layers.some((l) => l.kind === 'sky') && { cls: 'solid', text: T.map.legendSky(layers.find((l) => l.kind === 'sky').threshold) },
+      layers.some((l) => l.offset) && { cls: 'solid', text: T.map.legendOffset(result?.display?.cross_track ? ` · ${result.display.cross_track}` : '') },
+      layers.some((l) => l.kind === 'line' && l.role === 'comparison' && l.path === other) && { cls: 'dashed', text: T.map.forComparison(named(!rhumb), lengthOf(other)) },
+      layers.some((l) => l.path === 'great-circle') && { cls: 'dotted', text: T.map.legendGreatCircle(lengthOf('great-circle')) },
+      layers.some((l) => l.kind === 'point' && l.role === 'detail') && { cls: 'solid', text: T.map.legendTriggers },
+      layers.some((l) => l.role === 'coverage') && { cls: 'area', text: T.map.legendFootprints },
+      layers.some((l) => l.legLabels) && { cls: 'solid', text: T.map.legendLegs },
+      layers.some((l) => l.kind === 'polygon' && !l.cell && !l.grid && l.role !== 'coverage') && { cls: 'area', text: T.map.legendArea },
+      ...cellResolutions.map((resolution, i) => ({ cls: `area cell-weight-${Math.min(i, 2)}`, text: T.map.resolutionCells(grid, resolution) })),
+      layers.some((l) => l.cell && !Number.isInteger(l.resolution)) && { cls: 'area', text: layers.some((l) => l.cell && l.role === 'result') ? T.map.cellsFading(grid) : T.map.gridCells(grid) },
     ].filter(Boolean);
     // A result that lands mid-drag was computed for an earlier position:
     // keep the point under the pointer until the drag ends.
@@ -451,7 +452,7 @@
     if (e.detail !== 'canvas') return;
     e.preventDefault();
     setMode(mode === 'globe' ? projection : 'globe');
-    say(mode === 'globe' ? 'Globe' : PROJECTION_NAMES[mode]);
+    say(mode === 'globe' ? T.map.globe : PROJECTION_NAMES[mode]);
   }
 
   // Canvas2D gives the first useful map without a large dependency download.
@@ -517,38 +518,38 @@
 </script>
 
 {#if empty && locatable}
-  <p class="help map-hint">Enter a latitude and longitude to see this on the map.</p>
+  <p class="help map-hint">{T.map.enterPoint}</p>
 {/if}
 <figure class="map card" hidden={empty} bind:this={figure}>
   <div class="map-bar">
-    <div class="segmented" role="group" aria-label="View">
-      <button type="button" aria-pressed={mode !== 'globe'} onclick={() => setMode(projection)}>Map</button>
-      <button type="button" aria-pressed={mode === 'globe'} onclick={() => setMode('globe')}>Globe</button>
+    <div class="segmented" role="group" aria-label={T.map.view}>
+      <button type="button" aria-pressed={mode !== 'globe'} onclick={() => setMode(projection)}>{T.map.map}</button>
+      <button type="button" aria-pressed={mode === 'globe'} onclick={() => setMode('globe')}>{T.map.globe}</button>
     </div>
     {#if mode !== 'globe'}
-      <label class="map-projection"><span class="sr-only">Projection</span>
+      <label class="map-projection"><span class="sr-only">{T.map.projection}</span>
         <select value={projection} onchange={(e) => { projection = e.currentTarget.value; setMode(projection); }}>
-          <option value="map">Web Mercator</option>
-          <option value="equirect">Equirectangular</option>
-          <option value="polar">Polar</option>
+          <option value="map">{T.map.webMercator}</option>
+          <option value="equirect">{T.map.equirectangular}</option>
+          <option value="polar">{T.map.polar}</option>
         </select>
       </label>
     {/if}
-    <div class="map-tools" role="group" aria-label="Zoom">
-      <button type="button" onclick={() => zoom(1 / 1.5)} aria-label="Zoom out">−</button>
-      <button type="button" onclick={() => zoom(1.5)} aria-label="Zoom in">+</button>
-      <button type="button" onclick={() => { keepView = false; reframe(); }} aria-label="Fit the result in view">Fit</button>
+    <div class="map-tools" role="group" aria-label={T.map.zoom}>
+      <button type="button" onclick={() => zoom(1 / 1.5)} aria-label={T.map.zoomOut}>−</button>
+      <button type="button" onclick={() => zoom(1.5)} aria-label={T.map.zoomIn}>+</button>
+      <button type="button" onclick={() => { keepView = false; reframe(); }} aria-label={T.map.fitLabel}>{T.map.fit}</button>
     </div>
     {#if isogonicTool}
-      <button type="button" class="map-compare" aria-pressed={isogonic} onclick={() => (isogonic = !isogonic)}>Isogonic lines</button>
+      <button type="button" class="map-compare" aria-pressed={isogonic} onclick={() => (isogonic = !isogonic)}>{T.map.isogonicLines}</button>
     {/if}
     {#if comparable}
-      <button type="button" class="map-compare" aria-pressed={compare} onclick={() => (compare = !compare)}>Compare methods</button>
+      <button type="button" class="map-compare" aria-pressed={compare} onclick={() => (compare = !compare)}>{T.map.compareMethods}</button>
     {/if}
-    <div class="map-tools" role="group" aria-label="Export">
-      <button type="button" onclick={exportPng} aria-label="Download the view as PNG, with attribution">PNG</button>
-      {#if mode !== 'globe'}<button type="button" onclick={exportSvg} aria-label="Download the map as SVG, with attribution">SVG</button>{/if}
-      <button type="button" onclick={exportGeoJson} aria-label="Download the layers as GeoJSON">GeoJSON</button>
+    <div class="map-tools" role="group" aria-label={T.map.export}>
+      <button type="button" onclick={exportPng} aria-label={T.map.pngLabel}>{T.map.png}</button>
+      {#if mode !== 'globe'}<button type="button" onclick={exportSvg} aria-label={T.map.svgLabel}>{T.map.svg}</button>{/if}
+      <button type="button" onclick={exportGeoJson} aria-label={T.map.geojsonLabel}>{T.map.geojson}</button>
     </div>
   </div>
   <div class="map-stage">
@@ -556,7 +557,7 @@
       data-renderer={renderer}
       bind:this={canvas}
       role="img"
-      aria-label={desc || 'Map'}
+      aria-label={desc || T.map.map}
       tabindex="0"
       onpointerdown={down}
       onpointermove={move}
@@ -566,13 +567,13 @@
     ></canvas>
     <canvas class="map-gpu" bind:this={gpuCanvas} hidden aria-hidden="true"></canvas>
     <div class="map-north" aria-hidden="true">
-      <span class="north-true"><svg viewBox="0 0 16 24" width="16" height="24"><path d="M8 1 L14 21 L8 17 L2 21 Z" /></svg>N</span>
+      <span class="north-true"><svg viewBox="0 0 16 24" width="16" height="24"><path d="M8 1 L14 21 L8 17 L2 21 Z" /></svg>{T.map.trueNorth}</span>
       {#if magnetic !== null}
-        <span class="north-mag" title="Magnetic north"><svg use:turn={magnetic} viewBox="0 0 16 24" width="16" height="24"><path d="M8 1 L8 23 M4 6 L8 1 L12 6" /></svg>MN</span>
+        <span class="north-mag" title={T.map.magneticNorth}><svg use:turn={magnetic} viewBox="0 0 16 24" width="16" height="24"><path d="M8 1 L8 23 M4 6 L8 1 L12 6" /></svg>{T.map.magneticNorthShort}</span>
       {/if}
     </div>
   </div>
-  {#if reducedRenderer}<p class="help map-capability">This browser is using the reduced 2D map renderer.</p>{/if}
+  {#if reducedRenderer}<p class="help map-capability">{T.map.reduced}</p>{/if}
   {#if legend.length}
     <ul class="map-legend">
       {#each legend as l}<li><span class={`swatch ${l.cls}`} aria-hidden="true"></span>{l.text}</li>{/each}
@@ -580,7 +581,7 @@
   {/if}
   <p class="map-readout" aria-hidden="true">
     <span class="scale">{#if scaleBar.px > 0}<span class="scale-bar" use:width={scaleBar.px}></span>{scaleBar.label}{/if}</span>
-    <span>{readout || (canDrag && clickTarget(tool) ? 'Click to set the point, or drag it' : canDrag && tool.inputs.properties.lat1 ? 'Drag A or B to move them' : mode === 'globe' ? 'Drag to turn the globe' : 'Drag to pan, scroll to zoom')}</span>
-    <span>{PROJECTION_NAMES[mode]} · Natural Earth {baseScale || '110m'}{generalized ? ' · Base map generalized at this zoom' : ''}</span>
+    <span>{readout || (canDrag && clickTarget(tool) ? T.map.clickToSet : canDrag && tool.inputs.properties.lat1 ? T.map.dragAB : mode === 'globe' ? T.map.dragGlobe : T.map.dragPan)}</span>
+    <span>{PROJECTION_NAMES[mode]} · {T.map.naturalEarth} {baseScale || '110m'}{generalized ? T.map.generalized : ''}</span>
   </p>
 </figure>

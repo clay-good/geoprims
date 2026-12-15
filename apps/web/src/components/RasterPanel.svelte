@@ -3,6 +3,7 @@
   // runtime streams Rust-produced windows into a bounded preview and summary.
   import { onDestroy } from 'svelte';
   import { previewHistogram, previewPixels, previewReadout, rasterPreview } from '../lib/raster-preview.mjs';
+  import T from '../lib/i18n/en.js';
 
   let { tool, compute, getInputs } = $props();
   const roles = $derived.by(() => {
@@ -10,7 +11,7 @@
     if (raster.bandList) {
       return (getInputs()[raster.bandList] ?? []).map((row) => ({
         name: String(row.name ?? '').trim(),
-        title: String(row.name ?? '').trim() || 'Unnamed band',
+        title: String(row.name ?? '').trim() || T.raster.unnamedBand,
       }));
     }
     return raster.bands.map((name) => ({ name, title: tool.inputs.properties[name].title }));
@@ -62,7 +63,7 @@
     outcome = null;
     cursor = '';
     if (files.length > roles.length) {
-      problem = `Choose 1 multiband file or at most ${roles.length} separate band files.`;
+      problem = T.raster.tooManyFiles(roles.length);
       return;
     }
     loading = true;
@@ -73,9 +74,9 @@
       for (const file of files) {
         const handle = `raster-${crypto.randomUUID()}`;
         const supplied = await compute.openFile(tool.id, handle, file);
-        if (!supplied?.ok) throw new Error(supplied?.error?.message ?? 'The file could not be opened.');
+        if (!supplied?.ok) throw new Error(supplied?.error?.message ?? T.raster.notOpened);
         const inspected = await compute.inspectFile(tool.id, handle);
-        if (!inspected?.ok) throw new Error(inspected?.error?.message ?? 'The file is not a supported GeoTIFF.');
+        if (!inspected?.ok) throw new Error(inspected?.error?.message ?? T.raster.notGeoTiff);
         opened.push({ file, handle, metadata: inspected.metadata });
       }
       sources = opened;
@@ -227,8 +228,8 @@
     return { update: draw };
   }
 
-  const number = (value) => value?.toLocaleString('en-US', { maximumSignificantDigits: 7 }) ?? 'no valid pixels';
-  const grid = (value) => `${value.width.toLocaleString('en-US')} × ${value.height.toLocaleString('en-US')} px`;
+  const number = (value) => value?.toLocaleString('en-US', { maximumSignificantDigits: 7 }) ?? T.raster.noValidPixels;
+  const grid = (value) => T.raster.size(value.width.toLocaleString('en-US'), value.height.toLocaleString('en-US'));
 
   function readPixel(event) {
     if (!outcome?.ok) return;
@@ -237,9 +238,9 @@
     const y = Math.min(outcome.preview.height - 1, Math.floor(((event.clientY - rect.top) / rect.height) * outcome.preview.height));
     const read = previewReadout(outcome.preview, outcome.metadata, x, y);
     const where = read.x === undefined
-      ? `column ${read.column + 1}, row ${read.row + 1}`
+      ? T.raster.columnRow(read.column + 1, read.row + 1)
       : `${number(read.x)}, ${number(read.y)}${read.epsg ? ` (EPSG:${read.epsg})` : ''}`;
-    cursor = `${read.value === null ? 'No-data' : number(read.value)} at ${where}`;
+    cursor = T.raster.at(read.value === null ? T.raster.noData : number(read.value), where);
   }
 
   onDestroy(() => {
@@ -250,34 +251,34 @@
 </script>
 
 <div class="raster-panel">
-  <p class="help">Choose 1 multiband GeoTIFF or 1 file per band. Processing stays on this device; file names, bytes, and private handles are not put in links or reports.</p>
+  <p class="help">{T.raster.help}</p>
   <label class="import-button">
     <input type="file" class="sr-only" accept=".tif,.tiff,image/tiff" multiple onchange={(event) => choose(event.currentTarget.files)} />
-    Choose GeoTIFF files
+    {T.raster.choose}
   </label>
-  {#if loading}<p class="import-note" role="status">Reading raster metadata…</p>{/if}
+  {#if loading}<p class="import-note" role="status">{T.raster.reading}</p>{/if}
   {#if problem}<p class="import-note bad" role="status">{problem}</p>{/if}
 
   {#if sources.length}
     <ul class="raster-files">
       {#each sources as source}
-        <li><strong>{source.file.name}</strong>: {source.metadata.width.toLocaleString('en-US')} × {source.metadata.height.toLocaleString('en-US')} px, {source.metadata.bands} {source.metadata.bands === 1 ? 'band' : 'bands'}{source.metadata.epsg ? `, EPSG:${source.metadata.epsg}` : ''}</li>
+        <li><strong>{source.file.name}</strong>: {T.raster.size(source.metadata.width.toLocaleString('en-US'), source.metadata.height.toLocaleString('en-US'))}, {source.metadata.bands} {source.metadata.bands === 1 ? T.raster.band : T.raster.bands}{source.metadata.epsg ? `, EPSG:${source.metadata.epsg}` : ''}</li>
       {/each}
     </ul>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Raster band mapping">
+    <div class="table-scroll" tabindex="0" role="region" aria-label={T.raster.mappingLabel}>
       <table class="raster-map">
-        <thead><tr><th scope="col">Input band</th><th scope="col">File</th><th scope="col">Band number</th></tr></thead>
+        <thead><tr><th scope="col">{T.raster.inputBand}</th><th scope="col">{T.raster.file}</th><th scope="col">{T.raster.bandNumber}</th></tr></thead>
         <tbody>
           {#each roles as role}
             <tr>
               <th scope="row">{role.title}</th>
               <td>
-                <select aria-label={`File for ${role.title}`} value={assignments[role.name]?.source} onchange={(event) => setSource(role.name, event.currentTarget.value)}>
+                <select aria-label={T.raster.fileFor(role.title)} value={assignments[role.name]?.source} onchange={(event) => setSource(role.name, event.currentTarget.value)}>
                   {#each sources as source, i}<option value={i}>{source.file.name}</option>{/each}
                 </select>
               </td>
               <td>
-                <select aria-label={`Band number for ${role.title}`} value={assignments[role.name]?.band} onchange={(event) => setBand(role.name, event.currentTarget.value)}>
+                <select aria-label={T.raster.bandNumberFor(role.title)} value={assignments[role.name]?.band} onchange={(event) => setBand(role.name, event.currentTarget.value)}>
                   {#each Array(selected(role.name)?.metadata.bands ?? 0) as _, i}<option value={i}>{i + 1}</option>{/each}
                 </select>
               </td>
@@ -288,13 +289,13 @@
     </div>
     <div class="actions">
       {#if running}
-        <button type="button" class="quiet" onclick={() => controller?.abort()}>Cancel</button>
+        <button type="button" class="quiet" onclick={() => controller?.abort()}>{T.raster.cancel}</button>
       {:else}
-        <button type="button" class="primary" disabled={!ready || exporting} onclick={() => start()}>Process raster</button>
+        <button type="button" class="primary" disabled={!ready || exporting} onclick={() => start()}>{T.raster.process}</button>
       {/if}
     </div>
     {#if running || total}
-      <progress class="batch-progress" max={total || 1} value={completed} aria-label="Raster windows done">{completed} of {total}</progress>
+      <progress class="batch-progress" max={total || 1} value={completed} aria-label={T.raster.windowsDone}>{T.raster.progress(completed, total)}</progress>
     {/if}
   {/if}
 
@@ -309,34 +310,34 @@
       {/if}
       {#if canResample}
         <fieldset class="raster-resample">
-          <legend>Align the grids locally</legend>
-          <label>Method
+          <legend>{T.raster.align}</legend>
+          <label>{T.raster.method}
             <select value={resampling.method} onchange={(event) => (resampling.method = event.currentTarget.value)}>
-              <option value="nearest">Nearest neighbor</option>
-              <option value="bilinear">Bilinear</option>
+              <option value="nearest">{T.raster.nearest}</option>
+              <option value="bilinear">{T.raster.bilinear}</option>
             </select>
           </label>
-          <label>Output grid
+          <label>{T.raster.outputGrid}
             <select value={resampling.target} onchange={(event) => (resampling.target = event.currentTarget.value)}>
               <option value="left">{selected(roles[0].name).file.name} — {grid(outcome.error.details.left)}</option>
               <option value="right">{selected(roles[1].name).file.name} — {grid(outcome.error.details.right)}</option>
             </select>
           </label>
-          <button type="button" class="primary" onclick={() => start({ ...resampling })}>Resample and process</button>
+          <button type="button" class="primary" onclick={() => start({ ...resampling })}>{T.raster.resample}</button>
         </fieldset>
       {:else}
-        <p class="help">{roles.length > 2 ? 'All selected grids must match for this index.' : 'These grids cannot be aligned locally because their coordinate systems differ or georeferencing is missing.'}</p>
+        <p class="help">{roles.length > 2 ? T.raster.mustMatch : T.raster.cannotAlign}</p>
       {/if}
     {/if}
   {:else if outcome?.ok}
-    {#if outcome.resampling}<p class="import-note" role="status">Processed with {outcome.resampling.method === 'nearest' ? 'nearest-neighbor' : 'bilinear'} resampling on the {outcome.resampling.target === 'left' ? roles[0].title : roles[1].title} grid.</p>{/if}
+    {#if outcome.resampling}<p class="import-note" role="status">{T.raster.processedWith(outcome.resampling.method === 'nearest' ? T.raster.nearestNeighbor : T.raster.bilinearLower, outcome.resampling.target === 'left' ? roles[0].title : roles[1].title)}</p>{/if}
     <figure class="raster-preview">
       <canvas
         use:paint={{ preview: outcome.preview, min: outcome.summary.min, max: outcome.summary.max }}
         onpointermove={readPixel}
         onpointerleave={() => (cursor = '')}
         role="img"
-        aria-label={`${tool['x-raster'].output} preview from ${number(outcome.summary.min)} to ${number(outcome.summary.max)}`}
+        aria-label={T.raster.previewLabel(tool['x-raster'].output, number(outcome.summary.min), number(outcome.summary.max))}
       ></canvas>
       <figcaption>
         <span>{number(outcome.summary.min)}</span>
@@ -345,33 +346,33 @@
       </figcaption>
     </figure>
     <figure class="raster-histogram">
-      <figcaption>Distribution of {outcome.histogram.sampledPixels.toLocaleString('en-US')} preview pixels</figcaption>
-      <div class="histogram-bars" role="img" aria-label={`Histogram from ${number(outcome.summary.min)} to ${number(outcome.summary.max)} in ${outcome.histogram.counts.length} equal-width bins`}>
+      <figcaption>{T.raster.distribution(outcome.histogram.sampledPixels.toLocaleString('en-US'))}</figcaption>
+      <div class="histogram-bars" role="img" aria-label={T.raster.histogramLabel(number(outcome.summary.min), number(outcome.summary.max), outcome.histogram.counts.length)}>
         {#each outcome.histogram.counts as count}<span style={`--bar: ${outcome.histogram.maxCount ? count / outcome.histogram.maxCount : 0}`} aria-hidden="true"></span>{/each}
       </div>
-      <p class="sr-only">Preview histogram values</p>
+      <p class="sr-only">{T.raster.histogramValues}</p>
       <dl class="sr-only">
         {#each outcome.histogram.counts as count, i}
-          <dt>{number(outcome.histogram.edges[i])} to {number(outcome.histogram.edges[i + 1])}</dt><dd>{count.toLocaleString('en-US')} sampled pixels</dd>
+          <dt>{T.raster.range(number(outcome.histogram.edges[i]), number(outcome.histogram.edges[i + 1]))}</dt><dd>{T.raster.sampledPixels(count.toLocaleString('en-US'))}</dd>
         {/each}
       </dl>
     </figure>
     <dl class="raster-summary">
-      <div><dt>Mean</dt><dd>{number(outcome.summary.mean)}</dd></div>
-      <div><dt>Valid pixels</dt><dd>{outcome.summary.validPixels.toLocaleString('en-US')}</dd></div>
-      <div><dt>No-data pixels</dt><dd>{outcome.summary.noDataPixels.toLocaleString('en-US')}</dd></div>
+      <div><dt>{T.raster.mean}</dt><dd>{number(outcome.summary.mean)}</dd></div>
+      <div><dt>{T.raster.validPixels}</dt><dd>{outcome.summary.validPixels.toLocaleString('en-US')}</dd></div>
+      <div><dt>{T.raster.noDataPixels}</dt><dd>{outcome.summary.noDataPixels.toLocaleString('en-US')}</dd></div>
     </dl>
-    <p class="cursor-readout" aria-live="polite">{cursor || 'Point at the preview to read a pixel value and coordinate.'}</p>
+    <p class="cursor-readout" aria-live="polite">{cursor || T.raster.pointAt}</p>
     <div class="actions">
       {#if exporting}
-        <button type="button" class="quiet" onclick={() => exportController?.abort()}>Cancel download</button>
+        <button type="button" class="quiet" onclick={() => exportController?.abort()}>{T.raster.cancelDownload}</button>
       {:else}
-        <button type="button" class="primary" onclick={download}>Download GeoTIFF</button>
+        <button type="button" class="primary" onclick={download}>{T.raster.download}</button>
       {/if}
     </div>
     {#if exporting}
-      <progress class="batch-progress" max={exportTotal || 1} value={exportCompleted} aria-label="GeoTIFF tiles written">{exportCompleted} of {exportTotal}</progress>
+      <progress class="batch-progress" max={exportTotal || 1} value={exportCompleted} aria-label={T.raster.tilesWritten}>{T.raster.progress(exportCompleted, exportTotal)}</progress>
     {/if}
-    <p class="help">The preview and histogram sample at most 512 × 512 pixels. Statistics use every valid output pixel. The download preserves the output grid and writes one bounded tile at a time; browsers without direct file writing assemble the file in memory.</p>
+    <p class="help">{T.raster.limits}</p>
   {/if}
 </div>

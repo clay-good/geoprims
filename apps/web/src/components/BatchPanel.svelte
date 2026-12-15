@@ -5,6 +5,7 @@
   // Loaded only when a reader opens the panel.
   import { batchErrors, batchInputs, joinedCsv, MAX_ROWS, rowArgs, runBatch, suggestMapping } from '../lib/batch.mjs';
   import { checkSize } from '../lib/import.mjs';
+  import T from '../lib/i18n/en.js';
 
   let { tool, compute } = $props();
   const inputs = batchInputs(tool);
@@ -29,8 +30,8 @@
     const tooBig = checkSize(f.size);
     if (tooBig) return (problem = tooBig);
     const out = await compute.readFile(f.name, await f.text());
-    if (!out.ok || !out.headers) return (problem = out.message ?? 'Batch mode reads a CSV or TSV with a header row.');
-    if (out.rows.length > MAX_ROWS) return (problem = `That file has ${out.rows.length.toLocaleString('en-US')} rows; a batch holds at most ${MAX_ROWS.toLocaleString('en-US')}.`);
+    if (!out.ok || !out.headers) return (problem = out.message ?? T.batch.needsHeader);
+    if (out.rows.length > MAX_ROWS) return (problem = T.batch.tooManyRows(out.rows.length.toLocaleString('en-US'), MAX_ROWS.toLocaleString('en-US')));
     file = f;
     parsed = out;
     mapping = suggestMapping(tool, out.headers);
@@ -71,54 +72,54 @@
 </script>
 
 <div class="batch-panel">
-  <p class="help">One row per case, with a header row. Each column feeds an input; plain numbers take the unit you choose. Everything runs on this device.</p>
+  <p class="help">{T.batch.help}</p>
   <label class="import-button">
     <input type="file" class="sr-only" accept=".csv,.tsv,.txt" onchange={(e) => choose(e.currentTarget.files?.[0])} />
-    Choose a CSV
+    {T.batch.choose}
   </label>
   {#if problem}<p class="import-note bad" role="status">{problem}</p>{/if}
 
   {#if parsed}
-    <p class="import-note" role="status">{file.name}: {parsed.rows.length.toLocaleString('en-US')} rows, {parsed.headers.length} columns.</p>
+    <p class="import-note" role="status">{T.batch.fileSummary(file.name, parsed.rows.length.toLocaleString('en-US'), parsed.headers.length)}</p>
     <table class="batch-map">
-      <thead><tr><th scope="col">Input</th><th scope="col">Column</th><th scope="col">Unit for plain numbers</th></tr></thead>
+      <thead><tr><th scope="col">{T.batch.input}</th><th scope="col">{T.batch.column}</th><th scope="col">{T.batch.unitColumn}</th></tr></thead>
       <tbody>
         {#each inputs as input}
           <tr>
-            <th scope="row">{input.title}{#if input.required}<span class="optional"> required</span>{/if}</th>
+            <th scope="row">{input.title}{#if input.required}<span class="optional"> {T.batch.required}</span>{/if}</th>
             <td>
-              <select bind:value={mapping[input.name]} aria-label={`Column for ${input.title}`}>
+              <select bind:value={mapping[input.name]} aria-label={T.batch.columnFor(input.title)}>
                 <option value={-1}>—</option>
-                {#each parsed.headers as h, i}<option value={i}>{h || `column ${i + 1}`}</option>{/each}
+                {#each parsed.headers as h, i}<option value={i}>{h || T.batch.columnN(i + 1)}</option>{/each}
               </select>
             </td>
-            <td>{#if input.unit}<input type="text" class="batch-unit" bind:value={units[input.name]} aria-label={`Unit for ${input.title}`} autocomplete="off" autocorrect="off" spellcheck="false" />{/if}</td>
+            <td>{#if input.unit}<input type="text" class="batch-unit" bind:value={units[input.name]} aria-label={T.batch.unitFor(input.title)} autocomplete="off" autocorrect="off" spellcheck="false" />{/if}</td>
           </tr>
         {/each}
       </tbody>
     </table>
-    {#if missing.length}<p class="import-note bad">Choose a column for {missing.join(', ')}.</p>{/if}
+    {#if missing.length}<p class="import-note bad">{T.batch.chooseColumnFor(missing.join(', '))}</p>{/if}
     <div class="actions">
       {#if running}
-        <button type="button" class="quiet" onclick={() => controller?.abort()}>Cancel</button>
+        <button type="button" class="quiet" onclick={() => controller?.abort()}>{T.batch.cancel}</button>
       {:else}
-        <button type="button" class="primary" disabled={missing.length > 0} onclick={start}>Run {parsed.rows.length.toLocaleString('en-US')} rows</button>
+        <button type="button" class="primary" disabled={missing.length > 0} onclick={start}>{T.batch.run(parsed.rows.length.toLocaleString('en-US'))}</button>
       {/if}
     </div>
     {#if running || outcome}
-      <progress class="batch-progress" max={total} value={done} aria-label="Rows done">{done} of {total}</progress>
+      <progress class="batch-progress" max={total} value={done} aria-label={T.batch.rowsDone}>{T.batch.progress(done, total)}</progress>
     {/if}
     {#if outcome}
       <p class="import-note" class:bad={outcome.errors.length > 0} role="status">
-        {outcome.cancelled ? 'Cancelled after' : 'Done:'} {outcome.results.length.toLocaleString('en-US')} rows, {(outcome.results.length - outcome.errors.length).toLocaleString('en-US')} worked{outcome.errors.length ? `, ${outcome.errors.length.toLocaleString('en-US')} did not` : ''}.
+        {outcome.cancelled ? T.batch.cancelledAfter : T.batch.done} {T.batch.rowsWorked(outcome.results.length.toLocaleString('en-US'), (outcome.results.length - outcome.errors.length).toLocaleString('en-US'))}{outcome.errors.length ? T.batch.didNot(outcome.errors.length.toLocaleString('en-US')) : ''}.
       </p>
       {#if outcome.errors.length}
         <ul class="batch-errors">
-          {#each outcome.errors.slice(0, 20) as e}<li>Line {e.line}: {e.message}</li>{/each}
-          {#if outcome.errors.length > 20}<li>… and {outcome.errors.length - 20} more, all in the download.</li>{/if}
+          {#each outcome.errors.slice(0, 20) as e}<li>{T.batch.errorLine(e.line, e.message)}</li>{/each}
+          {#if outcome.errors.length > 20}<li>{T.batch.more(outcome.errors.length - 20)}</li>{/if}
         </ul>
       {/if}
-      <div class="actions"><button type="button" class="quiet" onclick={download}>Download results (CSV)</button></div>
+      <div class="actions"><button type="button" class="quiet" onclick={download}>{T.batch.download}</button></div>
     {/if}
   {/if}
 </div>

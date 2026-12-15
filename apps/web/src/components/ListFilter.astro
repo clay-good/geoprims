@@ -1,4 +1,5 @@
 ---
+import T from '../lib/i18n/en.js';
 // The list filter from web/page-template "Lists are findable". Put it above
 // the page's `.tools` lists; ToolCards marks each card with its search text.
 interface Props {
@@ -7,17 +8,17 @@ interface Props {
 }
 const { total, noun } = Astro.props;
 // "Filter 38 geodesy tools", or "Filter 195 tools" when the list has no one noun.
-const placeholder = ['Filter', total, noun, 'tools'].filter((p) => p !== '').join(' ');
+const placeholder = noun ? T.site.filterNoun(total, noun) : T.site.filterAll(total);
 ---
 <div class="filter" role="search">
   <label>
-    <span class="sr-only">Filter these tools</span>
+    <span class="sr-only">{T.site.filterLabel}</span>
     <input type="search" placeholder={placeholder} autocomplete="off" spellcheck="false" />
   </label>
   <p class="filter-count" aria-live="polite"></p>
 </div>
 <p class="filter-empty card" hidden>
-  No tools here match <q></q>. <button type="button" class="quiet" data-palette="">Search all tools</button> or <button type="button" class="link clear">clear the filter</button>.
+  {T.site.noMatch} <q></q>. <button type="button" class="quiet" data-palette="">{T.site.searchAll}</button> {T.site.or} <button type="button" class="link clear">{T.site.clearFilter}</button>.
 </p>
 <script>
   import { mountFilter } from '../lib/filter.js';

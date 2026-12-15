@@ -6,12 +6,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { inlined } from './inlined.mjs';
 
 const web = new URL('..', import.meta.url).pathname;
 const root = join(web, '../..');
 const catalog = JSON.parse(readFileSync(join(root, 'dist/catalog/v1.json'), 'utf8'));
 const page = (id) => readFileSync(join(web, 'dist', ...id.split('.'), 'index.html'), 'utf8');
-const app = readFileSync(join(web, 'src/components/ToolApp.svelte'), 'utf8');
+const app = await inlined(join(web, 'src/components/ToolApp.svelte'));
 
 test('a tool opened cold is filled with its example and says so', () => {
   const problems = [];

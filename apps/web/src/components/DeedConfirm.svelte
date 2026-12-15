@@ -1,5 +1,6 @@
 <script>
   import { deedPlotState, EDITABLE_CALL_FIELDS, reviewRows, sourceParts } from '../lib/deed-confirm.mjs';
+  import T from '../lib/i18n/en.js';
 
   let { text = '', rows = [], schema = {} } = $props();
   let sourceRows = $state(rows);
@@ -26,14 +27,14 @@
   async function confirm() {
     const state = deedPlotState(editable);
     if (state.i.calls.length < 2) {
-      status = 'Enter at least two plottable calls before continuing.';
+      status = T.deed.needTwoCalls;
       return;
     }
-    status = 'Preparing the confirmed plot…';
+    status = T.deed.preparing;
     const compute = await import('../lib/compute.js');
     const encoded = await compute.encodeLink(state);
     if (!encoded?.ok) {
-      status = 'The confirmed calls could not be put in a link.';
+      status = T.deed.noLink;
       return;
     }
     location.assign(`/survey/land/deed-plot/#${encoded.result.fragment}`);
@@ -41,9 +42,9 @@
 </script>
 
 <div class="deed-confirm" role="group" aria-labelledby="deed-confirm-title">
-  <h2 id="deed-confirm-title">Confirm the parsed calls</h2>
-  <p class="help">Select a source phrase to find its row. Edit any reading that does not match the deed. Calls without geometry stay out of the plot, leaving the figure open.</p>
-  <div class="deed-source" aria-label="Original deed with one highlighted phrase per parsed call">
+  <h2 id="deed-confirm-title">{T.deed.title}</h2>
+  <p class="help">{T.deed.help}</p>
+  <div class="deed-source" aria-label={T.deed.sourceLabel}>
     {#each parts as part}
       {#if part.call === null}
         {part.text}
@@ -54,23 +55,23 @@
   </div>
   <div class="table-scroll rows deed-calls">
     <table>
-      <caption>Parsed calls — editable until you confirm</caption>
-      <thead><tr><th scope="col">Call</th>{#each EDITABLE_CALL_FIELDS as field}<th scope="col">{fields[field]?.title ?? field}</th>{/each}<th scope="col">Review note</th></tr></thead>
+      <caption>{T.deed.caption}</caption>
+      <thead><tr><th scope="col">{T.deed.call}</th>{#each EDITABLE_CALL_FIELDS as field}<th scope="col">{fields[field]?.title ?? field}</th>{/each}<th scope="col">{T.deed.reviewNote}</th></tr></thead>
       <tbody>
         {#each editable as row, i}
           <tr class:selected={selected === i} onclick={() => (selected = i)}>
             <th scope="row">{i + 1}</th>
             {#each EDITABLE_CALL_FIELDS as field}
-              <td><input type="text" value={row[field] ?? ''} aria-label={`Call ${i + 1} ${fields[field]?.title ?? field}`} oninput={(event) => edit(i, field, event.currentTarget.value)} /></td>
+              <td><input type="text" value={row[field] ?? ''} aria-label={T.deed.callField(i + 1, fields[field]?.title ?? field)} oninput={(event) => edit(i, field, event.currentTarget.value)} /></td>
             {/each}
-            <td>{row.flags || row.monument || 'Check against the highlighted text.'}</td>
+            <td>{row.flags || row.monument || T.deed.checkText}</td>
           </tr>
         {/each}
       </tbody>
     </table>
   </div>
   <div class="actions">
-    <button type="button" class="primary" onclick={confirm}>Confirm calls and open deed plot</button>
+    <button type="button" class="primary" onclick={confirm}>{T.deed.confirm}</button>
     {#if status}<span class="help" role="status">{status}</span>{/if}
   </div>
 </div>

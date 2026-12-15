@@ -2,6 +2,31 @@
   "note": "User-facing changes, newest first. kind is result-change (a published result moved: every superseded golden vector must be listed here), added, fixed, or changed. A result change beyond tolerance also bumps the tool version. Rendered at /changelog/ and checked by tools/trust/changelog.test.mjs.",
   "entries": [
     {
+      "date": "2026-12-14",
+      "kind": "result-change",
+      "tools": [
+        "indexing.a5.lon-lat-to-cell",
+        "indexing.a5.cell-boundary",
+        "indexing.a5.hierarchy"
+      ],
+      "vectors": [
+        "indexing.a5.lon-lat-to-cell v001",
+        "indexing.a5.lon-lat-to-cell v003",
+        "indexing.a5.lon-lat-to-cell v005",
+        "indexing.a5.cell-boundary v001",
+        "indexing.a5.cell-boundary v002",
+        "indexing.a5.cell-boundary v003",
+        "indexing.a5.cell-boundary v004",
+        "indexing.a5.cell-boundary v005",
+        "indexing.a5.hierarchy v001",
+        "indexing.a5.hierarchy v002",
+        "indexing.a5.hierarchy v003",
+        "indexing.a5.hierarchy v004",
+        "indexing.a5.hierarchy v005"
+      ],
+      "summary": "The A5 tools now follow A5 1.0.0, the first release whose index encoding is declared stable, and are no longer experimental. 1.0 changed the encoding, so the same point has a new index: London at resolution 10 was 63611a8000000000 and is now 6397248000000000, and an index made before 1.0 now names a different cell. Make stored A5 indexes again from their points. Centers, areas, boundaries, parents, and children match a5-js 1.0.0 on 120 cases at every resolution, and each tool has 20 or more golden vectors from it."
+    },
+    {
       "date": "2026-12-13",
       "kind": "added",
       "tools": [

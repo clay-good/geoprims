@@ -1,8 +1,9 @@
-// Generates A5 0.10.1 differential fixtures. Install the pinned reference in
-// a temporary directory, then pass its built module and the output path:
-//   npm install --prefix /tmp/a5-ref a5-js@0.10.1
+// Generates A5 differential fixtures from the pinned a5-js release. Install
+// it in a temporary directory, then pass its built module and the output path:
+//   npm install --prefix /tmp/a5-ref a5-js@1.0.0
 //   node tools/vectors/gen_a5.mjs /tmp/a5-ref/node_modules/a5-js/dist/a5.js core/crates/gp-indexing/tests/data/a5_parity.json
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const [modulePath, outputPath] = process.argv.slice(2);
@@ -42,4 +43,5 @@ const rows = cases.map(([lon, lat, requestedResolution]) => {
   };
 });
 
-writeFileSync(outputPath, `${JSON.stringify({ reference: 'a5-js 0.10.1', rows }, null, 2)}\n`);
+const { version } = JSON.parse(readFileSync(join(dirname(modulePath), '..', 'package.json'), 'utf8'));
+writeFileSync(outputPath, `${JSON.stringify({ reference: `a5-js ${version}`, rows }, null, 2)}\n`);

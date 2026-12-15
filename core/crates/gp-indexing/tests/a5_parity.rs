@@ -1,4 +1,4 @@
-//! Differential parity with the pinned a5-js 0.10.1 reference.
+//! Differential parity with the pinned a5-js 1.0.0 reference.
 
 use a5::{
     LonLat, cell_area, cell_to_boundary, cell_to_children, cell_to_lonlat, cell_to_parent,
@@ -15,9 +15,9 @@ fn near(actual: f64, expected: f64, tolerance: f64, label: &str) {
 }
 
 #[test]
-fn matches_a5_js_0_10_1() {
+fn matches_a5_js_1_0_0() {
     let fixture: Value = serde_json::from_str(include_str!("data/a5_parity.json")).unwrap();
-    assert_eq!(fixture["reference"], "a5-js 0.10.1");
+    assert_eq!(fixture["reference"], "a5-js 1.0.0");
     let rows = fixture["rows"].as_array().unwrap();
     assert_eq!(rows.len(), 120);
 

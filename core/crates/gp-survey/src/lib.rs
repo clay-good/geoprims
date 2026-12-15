@@ -2680,6 +2680,12 @@ pub static PRISMOIDAL: ToolDef = ToolDef {
 fn run_prismoidal(ctx: &mut Ctx) -> Result<Json, ToolError> {
     let (a1, a2, l) = areas_len(ctx)?;
     let am = ctx.req_quantity("area_middle")?.to(unit(QT::Area, "m2"));
+    if am < 0.0 {
+        return Err(ToolError::invalid(
+            "/area_middle",
+            "The middle area cannot be negative. Enter the cut or fill area of the middle section as a positive number.",
+        ));
+    }
     let mean = (a1 + a2) / 2.0;
     if (am - mean).abs() <= 1e-9 * mean.max(1e-12) {
         ctx.warnings.push(

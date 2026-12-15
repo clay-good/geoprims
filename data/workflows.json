@@ -2472,6 +2472,103 @@
       "visual": {
         "step": 3
       }
+    },
+    {
+      "slug": "close-a-traverse",
+      "title": "Close a traverse",
+      "audience": "Surveyors",
+      "summary": "Check the angles of a closed traverse, then its closure and precision, balance it by the compass rule, and find the area it encloses.",
+      "job": "Check a closed traverse, balance it, and get coordinates and area.",
+      "inputs": [
+        {
+          "name": "angles",
+          "tool": "survey.cogo.angular-closure",
+          "field": "angles",
+          "example": [
+            {
+              "angle": "36-44-04"
+            },
+            {
+              "angle": "215-53-04"
+            },
+            {
+              "angle": "51-40-04"
+            },
+            {
+              "angle": "111-06-04"
+            },
+            {
+              "angle": "124-37-04"
+            }
+          ]
+        },
+        {
+          "name": "courses",
+          "tool": "survey.cogo.bowditch",
+          "field": "courses",
+          "example": [
+            {
+              "direction": "S 6-15 W",
+              "distance": "189.53 ft"
+            },
+            {
+              "direction": "S 29-38 E",
+              "distance": "175.18 ft"
+            },
+            {
+              "direction": "N 81-18 W",
+              "distance": "197.78 ft"
+            },
+            {
+              "direction": "N 12-24 W",
+              "distance": "142.39 ft"
+            },
+            {
+              "direction": "N 42-59 E",
+              "distance": "234.58 ft"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "tool": "survey.cogo.angular-closure",
+          "why": "Check the interior angles against (n − 2) × 180° and spread the misclosure equally. Carry the balanced angles into the bearings.",
+          "input": {
+            "angles": {
+              "input": "angles"
+            }
+          }
+        },
+        {
+          "tool": "survey.cogo.bowditch",
+          "why": "From the bearings and distances, find the linear misclosure and precision ratio, then balance by the compass rule.",
+          "input": {
+            "courses": {
+              "input": "courses"
+            }
+          }
+        },
+        {
+          "tool": "survey.cogo.area-by-coordinates",
+          "why": "The balanced coordinates give the area the traverse encloses.",
+          "input": {
+            "points": {
+              "from": [
+                1,
+                "adjusted"
+              ],
+              "columns": [
+                "northing",
+                "easting"
+              ]
+            }
+          }
+        }
+      ],
+      "visual": {
+        "step": 1
+      }
     }
   ]
 }

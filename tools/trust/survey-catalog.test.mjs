@@ -202,3 +202,31 @@ test('every operation in the 57-item design inventory is built', () => {
 test('the survey catalog does not lose registered operations', () => {
   assert.ok(survey.length >= 71, `survey operation count regressed to ${survey.length}`);
 });
+
+test('every survey operation has a derivation note, and the Close a traverse guide runs end to end', async () => {
+  const missing = survey.map((tool) => tool.id).filter((id) => !existsSync(join(root, 'docs/derivations', `${id}.md`)));
+  assert.deepEqual(missing, []);
+  const { workflows } = JSON.parse(readFileSync(join(root, 'data/workflows.json'), 'utf8'));
+  const guide = workflows.find((w) => w.slug === 'close-a-traverse');
+  assert.ok(guide, 'the Close a traverse workflow is missing');
+  assert.equal(guide.title, 'Close a traverse');
+  assert.deepEqual(guide.steps.map((s) => s.tool), [
+    'survey.cogo.angular-closure',
+    'survey.cogo.bowditch',
+    'survey.cogo.area-by-coordinates',
+  ]);
+  const { runChain } = await import('../../packages/runtime/src/chain.mjs');
+  const { nodeHost } = await import('../../packages/runtime/src/node.mjs');
+  const host = nodeHost(join(root, 'dist/wasm'));
+  const run = await runChain(guide, {}, async (id, input) => JSON.parse(await host.invoke(id, JSON.stringify(input))));
+  assert.ok(run.ok, run.steps[run.failed]?.result?.error?.message);
+  const [angles, balance, area] = run.steps.map((s) => s.result.result);
+  // Five angles each read 4″ long: a 20″ misclosure, taken out 4″ apiece.
+  assert.match(run.steps[0].result.summary, /20″/);
+  assert.equal(angles.adjusted.length, 5);
+  // The balanced traverse closes on its start, and the area comes from it.
+  const first = balance.adjusted[0];
+  const last = balance.adjusted.at(-1);
+  assert.ok(Math.abs(first.northing.value - last.northing.value) < 1e-9 && Math.abs(first.easting.value - last.easting.value) < 1e-9);
+  assert.ok(area.area.value > 36_000 && area.area.value < 36_700, JSON.stringify(area.area));
+});

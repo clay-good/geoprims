@@ -59,3 +59,20 @@ test('every operation in the s2, tile, geohash, plus-code, and a5 rows of the in
 test('the indexing catalog does not lose registered operations', () => {
   assert.ok(indexing.length >= 55, `indexing operation count regressed to ${indexing.length}`);
 });
+
+// Task 5.1's aliases: each names the tool a reader typing it means.
+test('the indexing and raster aliases the task names reach their tools', () => {
+  const all = new Map(catalog.tools.map((tool) => [tool.id, tool]));
+  const ALIASES = {
+    hexbin: 'indexing.h3.lat-lng-to-cell',
+    'uber h3': 'indexing.h3.lat-lng-to-cell',
+    's2 cell': 'indexing.s2.lat-lng-to-cell',
+    'slippy tile': 'indexing.tile.from-point',
+    'open location code': 'indexing.plus-code.encode',
+    'vegetation index': 'raster.index.ndvi',
+  };
+  for (const [alias, id] of Object.entries(ALIASES)) {
+    const aliases = (all.get(id)?.aliases ?? []).map((a) => a.toLowerCase());
+    assert.ok(aliases.includes(alias), `${id} should carry the alias "${alias}"`);
+  }
+});

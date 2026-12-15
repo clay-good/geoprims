@@ -658,6 +658,30 @@
       "expect": "indexing.h3.lat-lng-to-cell"
     },
     {
+      "query": "hexbin",
+      "expect": "indexing.h3.lat-lng-to-cell"
+    },
+    {
+      "query": "uber h3",
+      "expect": "indexing.h3.lat-lng-to-cell"
+    },
+    {
+      "query": "s2 cell",
+      "expect": "indexing.s2.lat-lng-to-cell"
+    },
+    {
+      "query": "slippy tile",
+      "expect": "indexing.tile.from-point"
+    },
+    {
+      "query": "open location code",
+      "expect": "indexing.plus-code.encode"
+    },
+    {
+      "query": "vegetation index",
+      "expect": "raster.index.ndvi"
+    },
+    {
       "query": "cellToBoundary",
       "expect": "indexing.h3.cell-info"
     },

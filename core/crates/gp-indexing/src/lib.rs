@@ -504,6 +504,7 @@ pub static TILE_FROM_POINT: ToolDef = ToolDef {
     summary: "The web map tile containing a point at a zoom: XYZ, TMS, and quadkey, with the ground resolution.",
     aliases: &[
         "slippy map tile calculator",
+        "slippy tile",
         "lat long to tile",
         "quadkey calculator",
     ],

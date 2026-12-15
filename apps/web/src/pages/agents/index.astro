@@ -28,8 +28,8 @@ const toolsets = Object.keys(TOOLSETS).map((name) => ({ name, tools: directTools
   </p>
   <pre class="snippet"><code>git clone --branch {tag} --depth 1 https://github.com/clay-good/geoprims</code></pre>
   <p>
-    Or download the release as a zip from <a href={`${releases}/tag/${tag}`}>GitHub</a>. Claude Desktop can also install the
-    <code>geoprims-{mcpPkg.version}.mcpb</code> file from the same page in one click. To build from source instead, clone
+    Or download the release as a zip from <a href={`${releases}/tag/${tag}`}>GitHub</a>. Claude Desktop can also install the{' '}
+    <code>geoprims-{mcpPkg.version}.mcpb</code> file from the same page in one click. To build from source instead, clone{' '}
     <code>main</code> and run <code>npm run build</code> (it needs Rust via rustup and binaryen <code>wasm-opt</code>).
   </p>
 
@@ -65,7 +65,7 @@ const toolsets = Object.keys(TOOLSETS).map((name) => ({ name, tools: directTools
   </ul>
 
   <h2>Options</h2>
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Options">
     <table class="report">
       <thead><tr><th>Option</th><th>Effect</th></tr></thead>
       <tbody>
@@ -80,7 +80,7 @@ const toolsets = Object.keys(TOOLSETS).map((name) => ({ name, tools: directTools
 
   <h2>Toolsets</h2>
   <p>Only stable tools join a toolset, so toolsets grow as tools are promoted.</p>
-  <div class="table-scroll">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Toolsets">
     <table class="report">
       <thead><tr><th>Toolset</th><th>Tools now</th></tr></thead>
       <tbody>

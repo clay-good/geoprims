@@ -121,11 +121,71 @@ test('the footer carries the site links', () => {
 test('no word runs straight into a link or emphasis', () => {
   const glued = [];
   for (const f of htmlFiles(dist)) {
-    const html = readFileSync(f, 'utf8').replace(/<(script|style|svg|pre|code)\b[^>]*>[\s\S]*?<\/\1>/g, '');
-    for (const m of html.matchAll(/([A-Za-z]{2}[.,;:]?|·)<(a|strong|em|abbr|kbd)\b[^>]*>([^<]{0,20})|<\/(a|strong|em|abbr|kbd)>([A-Za-z]{2}[^<]{0,10})/g)) {
+    // Inline <code> counts too: "clone<code>main</code>" shipped on /agents/.
+    const html = readFileSync(f, 'utf8').replace(/<(script|style|svg|pre)\b[^>]*>[\s\S]*?<\/\1>/g, '');
+    for (const m of html.matchAll(/([A-Za-z]{2}[.,;:]?|·)<(a|strong|em|abbr|kbd|code)\b[^>]*>([^<]{0,20})|<\/(a|strong|em|abbr|kbd|code)>([A-Za-z]{2}[^<]{0,10})/g)) {
       glued.push(`${f.slice(dist.length)}: ${m[0].replace(/<[^>]*>/g, '|')}`);
     }
   }
   assert.deepEqual(glued, []);
 });
 
+
+// A box that scrolls sideways has to take keyboard focus, or someone without
+// a mouse cannot read the columns past its edge (WCAG 2.1.1; axe
+// scrollable-region-focusable found the tool's row tables, the deed calls,
+// and the agents and verification tables without it).
+export function unreachableScrollers(html) {
+  return [...html.matchAll(/<div\b[^>]*\bclass="table-scroll\b[^"]*"[^>]*>/g)]
+    .map((m) => m[0])
+    .filter((tag) => !/\btabindex="0"/.test(tag) || !/\brole="region"/.test(tag) || !/\baria-label(?:ledby)?="[^"]+"/.test(tag));
+}
+
+test('every box that scrolls sideways can be reached and named from the keyboard', () => {
+  const problems = [];
+  let seen = 0;
+  for (const f of htmlFiles(dist)) {
+    const html = readFileSync(f, 'utf8');
+    seen += (html.match(/class="table-scroll\b/g) ?? []).length;
+    for (const tag of unreachableScrollers(html)) problems.push(`${f.slice(dist.length)}: ${tag.slice(0, 80)}`);
+  }
+  assert.ok(seen > 20, `${seen} scrolling boxes`);
+  assert.deepEqual(problems, []);
+  assert.equal(unreachableScrollers('<div class="table-scroll rows">').length, 1);
+  assert.equal(unreachableScrollers('<div class="table-scroll" tabindex="0" role="region" aria-label="Options">').length, 0);
+});
+
+// No internal link may land on a missing page or a missing anchor. A
+// permalink's fragment (#v1:…) and #example are read by the tool, not the page.
+test('every internal link and anchor lands on something the build made', () => {
+  const redirects = readFileSync(join(dist, '_redirects'), 'utf8').split('\n').map((l) => l.split(/\s+/)[0]).filter(Boolean);
+  const ids = new Map();
+  const idsOf = (file) => {
+    if (!ids.has(file)) ids.set(file, new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+    return ids.get(file);
+  };
+  const target = (path) => {
+    const p = join(dist, decodeURIComponent(path));
+    try {
+      if (statSync(p).isFile()) return p;
+    } catch { /* not a file */ }
+    try {
+      if (statSync(join(p, 'index.html')).isFile()) return join(p, 'index.html');
+    } catch { /* not a page */ }
+    return redirects.includes(path) ? 'redirect' : null;
+  };
+  const tool = (fragment) => !fragment || fragment.startsWith('v1:') || fragment === 'example';
+  const broken = [];
+  let checked = 0;
+  for (const f of htmlFiles(dist)) {
+    for (const m of readFileSync(f, 'utf8').matchAll(/\s(?:href|src)="(\/[^"]*|#[^"]+)"/g)) {
+      const [path, fragment] = m[1].split('#');
+      checked++;
+      const file = path === '' ? f : target(path.split('?')[0]);
+      if (!file) broken.push(`${f.slice(dist.length)} -> ${m[1]}`);
+      else if (file.endsWith('.html') && !tool(fragment) && !idsOf(file).has(fragment)) broken.push(`${f.slice(dist.length)} -> ${m[1]} (no such anchor)`);
+    }
+  }
+  assert.ok(checked > 10_000, `${checked} links`);
+  assert.deepEqual(broken, []);
+});

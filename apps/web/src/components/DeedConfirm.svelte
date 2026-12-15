@@ -53,7 +53,7 @@
       {/if}
     {/each}
   </div>
-  <div class="table-scroll rows deed-calls">
+  <div class="table-scroll rows deed-calls" tabindex="0" role="region" aria-label={T.deed.caption}>
     <table>
       <caption>{T.deed.caption}</caption>
       <thead><tr><th scope="col">{T.deed.call}</th>{#each EDITABLE_CALL_FIELDS as field}<th scope="col">{fields[field]?.title ?? field}</th>{/each}<th scope="col">{T.deed.reviewNote}</th></tr></thead>

@@ -1,6 +1,9 @@
 // Global keyboard shortcuts (web/command-palette "Global shortcuts"). Single-key
 // shortcuts act only outside text fields and can be turned off (WCAG 2.1.4);
 // Ctrl/Cmd+K always opens the palette.
+// Every page's shell already loads sound.js (Base.astro), so it is imported
+// here directly; prefs.js stays a lazy import, kept off pages with no tool.
+import { audioMuted, audioOn, setAudioMuted } from './sound.js';
 export const SHORTCUTS = [
   ['/', 'Open the command palette'],
   ['Ctrl+K or ⌘K', 'Open the command palette, even in a text field'],
@@ -117,9 +120,8 @@ export function say(text) {
 }
 
 /** `m`: mutes or unmutes, and only once the reader has turned audio on. */
-async function toggleMute() {
-  const { audioMuted, audioOn, setAudioMuted } = await import('./sound.js');
-  if (!audioOn()) return say('Sounds are off. Turn them on in Settings.');
+function toggleMute() {
+  if (!audioOn()) return say('Sounds are off. To turn them on, press / and choose "Turn sounds on".');
   setAudioMuted(!audioMuted());
   say(audioMuted() ? 'Audio muted' : 'Audio on');
 }

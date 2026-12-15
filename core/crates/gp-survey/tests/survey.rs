@@ -2490,3 +2490,97 @@ fn angular_closure_allowable_boundary_and_invalid_row_are_explicit() {
     }));
     assert_eq!(invalid["error"]["field"], "/angles/1/angle");
 }
+
+/// Ghilani's Example 16.1 link traverse (Adjustment Computations, 4th ed.),
+/// moved by `(de, dn)` and with every standard deviation times `k`.
+fn ghilani_traverse(de: f64, dn: f64, k: f64) -> String {
+    let p = |name: &str, e: f64, n: f64| serde_json::json!({"name": name, "easting": format!("{} ft", e + de), "northing": format!("{} ft", n + dn)});
+    serde_json::json!({
+        "control": [p("Q", 1000.0, 800.0), p("R", 1000.0, 1000.0), p("S", 1223.0, 1186.5), p("T", 1400.0, 1186.5)],
+        "unknowns": [p("U", 1173.2, 1100.0)],
+        "distances": [
+            {"from": "R", "to": "U", "distance": "200.00 ft", "sd": format!("{} ft", 0.05 * k)},
+            {"from": "U", "to": "S", "distance": "100.00 ft", "sd": format!("{} ft", 0.08 * k)}
+        ],
+        "angles": [
+            {"backsight": "Q", "station": "R", "foresight": "U", "angle": "240-00-00", "sd": 30.0 * k},
+            {"backsight": "R", "station": "U", "foresight": "S", "angle": "150-00-00", "sd": 30.0 * k},
+            {"backsight": "U", "station": "S", "foresight": "T", "angle": "240-01-00", "sd": 30.0 * k}
+        ]
+    })
+    .to_string()
+}
+
+fn at(r: &Value, pointer: &str) -> f64 {
+    r.pointer(pointer)
+        .and_then(Value::as_f64)
+        .unwrap_or_else(|| panic!("{pointer} missing in {r}"))
+}
+
+#[test]
+fn least_squares_invariants() {
+    let base = call(
+        "survey.cogo.least-squares-2d",
+        &ghilani_traverse(0.0, 0.0, 1.0),
+    );
+    assert_eq!(base["ok"], true, "{base}");
+    // Moving the whole survey moves the answer and changes nothing else.
+    let moved = call(
+        "survey.cogo.least-squares-2d",
+        &ghilani_traverse(50_000.0, -20_000.0, 1.0),
+    );
+    let pt = "/result/adjusted/0";
+    assert!(
+        (at(&moved, &format!("{pt}/easting/value"))
+            - 50_000.0
+            - at(&base, &format!("{pt}/easting/value")))
+        .abs()
+            < 1e-6
+    );
+    assert!(
+        (at(&moved, &format!("{pt}/northing/value")) + 20_000.0
+            - at(&base, &format!("{pt}/northing/value")))
+        .abs()
+            < 1e-6
+    );
+    for f in ["sd_northing", "sd_easting", "semi_major", "semi_minor"] {
+        let (a, b) = (
+            at(&base, &format!("{pt}/{f}/value")),
+            at(&moved, &format!("{pt}/{f}/value")),
+        );
+        assert!((a - b).abs() < 1e-6 * a, "{f}: {a} vs {b}");
+    }
+    // Scaling every standard deviation by k keeps the weights' ratios, so the
+    // coordinates hold, the reference variance falls by k², and the a
+    // posteriori standard errors, scaled by it, do not move.
+    let scaled = call(
+        "survey.cogo.least-squares-2d",
+        &ghilani_traverse(0.0, 0.0, 2.0),
+    );
+    for f in [
+        "easting",
+        "northing",
+        "sd_northing",
+        "sd_easting",
+        "semi_major",
+    ] {
+        let (a, b) = (
+            at(&base, &format!("{pt}/{f}/value")),
+            at(&scaled, &format!("{pt}/{f}/value")),
+        );
+        assert!((a - b).abs() < 1e-7 * a.abs().max(1.0), "{f}: {a} vs {b}");
+    }
+    let (v1, v2) = (
+        at(&base, "/result/reference_variance"),
+        at(&scaled, "/result/reference_variance"),
+    );
+    assert!((v1 / v2 - 4.0).abs() < 1e-9, "{v1} vs {v2}");
+    // The semi-major axis is never shorter than either standard error.
+    let major = at(&base, &format!("{pt}/semi_major/value"));
+    let minor = at(&base, &format!("{pt}/semi_minor/value"));
+    assert!(major >= minor);
+    // Example 16.1 as Ghilani prints it: U at (1,173.09, 1,099.99), S0 1.82.
+    assert!((at(&base, &format!("{pt}/easting/value")) - 1173.09).abs() < 0.005);
+    assert!((at(&base, &format!("{pt}/northing/value")) - 1099.99).abs() < 0.005);
+    assert!((v1.sqrt() - 1.82).abs() < 0.005, "S0 {}", v1.sqrt());
+}

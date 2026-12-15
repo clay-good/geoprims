@@ -23,16 +23,18 @@ None on the plane. Near-tangent circles magnify distance errors. Two intersectio
 
 ## Worked example
 
-- sourcePublisher: GeoPrims project
-- sourceTitle: add-survey-suite distance-distance geometry
-- sourceEdition: 2026-10-13
-- sourceLocator: intersections requirement
-- independent: no
-- inputs: 60 ft from (0 ft, 0 ft) and 40 ft from (0 ft, 100 ft)
-- outputs: one tangent point at northing 0 ft, easting 60 ft
-- tolerance: 1 part in 1 billion with a 1e-9 ft absolute allowance
-- verifiedBy: golden vector v001
-- verifiedOn: 2026-10-13
+- sourcePublisher: Wiley
+- sourceTitle: Adjustment Computations: Spatial Data Analysis (Ghilani and Wolf)
+- sourceEdition: 4th edition, 2006
+- sourceLocator: Example 14.2, step 1, pages 240 and 241, read in the book: the starting coordinates of U from two measured distances, by the cosine law
+- independent: yes
+- inputs: A (x 865.40, y 4,527.15 ft) at 6,049.00 ft; B (x 2,432.55, y 2,047.25 ft) at 4,736.83 ft
+- outputs: U at x 6,861.325, y 3,727.596 ft, left of the baseline from A to B. The core gives 6,861.323, 3,727.585 ft. The book rounds the azimuth AU to 97°35'44" before computing U, and one second at 6,049 ft is 0.03 ft, so its point sits 0.011 ft from the exact intersection
+- tolerance: 0.015 ft
+- verifiedBy: golden vector v024
+- verifiedOn: 2026-12-14
+
+The primary example on the page, tangent circles on a 100 ft baseline (one point at easting 60 ft), is golden vector v001.
 
 ## Differential tests
 

@@ -295,6 +295,16 @@
       "tool": "geodesy.datum.chenyx06",
       "source": "swisstopo, Formulas and constants (December 2016), section 7",
       "reason": "swisstopo's five published EUREF points are transformed with FINELTRA, its triangulated affine transformation of CHENyx06, which it distributes as a triangle file rather than a grid; this tool applies the grid approximation of the same differences that swisstopo's own documentation offers beside FINELTRA, and the two differ by up to 8.0 mm at these five points (the worst is Monte Generoso's northing). The tolerance is that measured difference, not a margin: against PROJ on the same grid the vectors hold to 0.01 mm, and the round 2,000 km shift these replace is out by up to 1.48 m."
+    },
+    {
+      "tool": "survey.cogo.least-squares-2d",
+      "source": "Ghilani and Wolf, Adjustment Computations: Spatial Data Analysis, 4th edition",
+      "reason": "The book prints most adjusted coordinates and standard errors to 0.01 ft, the reference standard deviation to 0.01, and ellipse orientations to the whole minute, so each tolerance is half of the printed step; its chi-square of 28.6 is 13 times the rounded reference variance, so it carries 13 times that half step."
+    },
+    {
+      "tool": "survey.cogo.distance-distance",
+      "source": "Ghilani and Wolf, Adjustment Computations: Spatial Data Analysis, 4th edition",
+      "reason": "The book computes the point from an azimuth rounded to the whole second, which moves it 0.03 ft at 6,049 ft, so the printed coordinates sit 0.011 ft from the exact intersection."
     }
   ]
 }

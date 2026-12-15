@@ -39,16 +39,18 @@ The height differences are adjusted as given: no rod, curvature and refraction, 
 
 ## Worked example
 
-- sourcePublisher: geoprims
-- sourceTitle: One run between two fixed benchmarks equals the proportional adjustment
-- sourceEdition: 2026-10-20
-- sourceLocator: BM A 250.000 m to BM B 247.975 m through TP 1 and TP 2, lengths 120, 95, 150 m. The least-squares elevations equal those of `survey.reduction.level-adjust`, which spreads the misclosure in proportion to distance.
-- independent: no for this example, which is an equivalence against another tool of this repository. The textbook's leveling-network examples are not open and are not reproduced here; what stands in for them is the differential test below, an independent numpy least squares that agrees to double precision over 60 seeded networks.
-- inputs: the three runs, weighted by length
-- outputs: the same turning-point elevations as the level-adjust tool
-- tolerance: 6e-5 m (the level-adjust display precision)
-- verifiedBy: `level_network_invariants`
-- verifiedOn: 2026-10-20
+- sourcePublisher: Wiley
+- sourceTitle: Adjustment Computations: Spatial Data Analysis (Ghilani and Wolf)
+- sourceEdition: 4th edition, 2006
+- sourceLocator: Example 12.1, pages 213 to 216, read in the book
+- independent: yes
+- inputs: A fixed at 437.596 m; A to B 10.509 ± 0.006, B to C 5.360 ± 0.004, C to D −8.523 ± 0.005, D to A −7.348 ± 0.003, B to D −3.167 ± 0.004, A to C 15.881 ± 0.012 m
+- outputs: B 448.1087, C 453.4685, D 444.9436 m; residuals 3.7, −0.2, −1.9, 0.4, 1.9, −8.5 mm, every printed digit. The book's S0 of 0.6575 is computed from residuals rounded to 0.1 mm; from the exact residuals, as here and in a separate NumPy solve, it is 0.6512
+- tolerance: the printed 0.1 mm
+- verifiedBy: golden vector v021
+- verifiedOn: 2026-12-14
+
+A second check holds the tool to another one in this repository: one run between two fixed benchmarks, weighted by length, gives the same elevations as `survey.reduction.level-adjust`'s proportional adjustment (`level_network_invariants`).
 
 ## Differential tests
 

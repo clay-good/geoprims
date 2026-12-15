@@ -18,7 +18,7 @@ Density altitude before a flight. Ground sample distance for a drone survey. A t
 
 Geodesy, navigation, geometry, aviation, drones, surveying, spatial indexing, raster and terrain, time, and units — with guided workflows that chain the calculators end to end, and explainers for the concepts behind them.
 
-There are 527 tools, 457 of them past the stable bar and 70 experimental, across 10 topics, with 15 workflows and 41 explainers. The website tests check each of these numbers against the build, so a stale one fails.
+There are 530 tools, 464 of them past the stable bar and 66 experimental, across 10 topics, with 15 workflows and 41 explainers. The website tests check each of these numbers against the build, so a stale one fails.
 
 There are two ways in, and only two: the website and the local MCP server. There is no hosted API, command-line tool, or published library.
 

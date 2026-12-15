@@ -15,7 +15,7 @@ The initial targets come from `plan-launch-and-value-proof` design L5 and are re
 
 | Signal | Aggregate source | Cadence |
 |---|---|---|
-| Search discovery | Google Search Console and Bing Webmaster Tools: impressions, clicks, and top queries | Monthly in `docs/seo-log.md` |
+| Search discovery | Google Search Console and Bing Webmaster Tools: impressions, clicks, and top queries | Monthly in `docs/seo-log.md`, which starts once both consoles are verified |
 | Correctness | Problem-report counts and median time to fix | Monthly on `/quality` |
 | Developer adoption | GitHub stars, clone traffic, and release downloads; package and registry downloads if those channels exist | Monthly |
 | Practitioner trust | Named sign-offs and community links or endorsements recorded with permission | Quarterly |

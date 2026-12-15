@@ -179,6 +179,10 @@ test('any count the README states is the count the build has', () => {
   const want = { operations: catalog.counts.all.operations, 'tool pages': catalog.counts.all.endpoints, tools: catalog.counts.all.operations };
   for (const m of readme.matchAll(/(\d[\d,]*) (operations|tool pages|tools)\b/g)) assert.equal(n(m[1]), want[m[2]], m[0]);
   for (const m of readme.matchAll(/(\d[\d,]*) of them past/g)) assert.equal(n(m[1]), catalog.counts.stable.operations, m[0]);
+  const workflows = JSON.parse(readFileSync(join(web, '../../data/workflows.json'), 'utf8')).workflows.length;
+  const explainers = readdirSync(join(dist, 'learn')).filter((d) => statSync(join(dist, 'learn', d)).isDirectory()).length;
+  const more = { experimental: catalog.counts.experimental.operations, topics: new Set(catalog.tools.map((t) => t.domain)).size, workflows, explainers };
+  for (const m of readme.matchAll(/(\d[\d,]*) (experimental|topics|workflows|explainers)\b/g)) assert.equal(n(m[1]), more[m[2]], m[0]);
 });
 
 test('every hub page for an operational domain carries the safety notice too', () => {

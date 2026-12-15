@@ -2,6 +2,7 @@
 // The explainers, by who reads them. Each links to the tools that compute its concept.
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import T from '../../lib/i18n/en.js';
 import { AUDIENCES, EXPLAINERS } from '../../lib/learn.js';
 import { breadcrumbs, WORKFLOWS, workflowRoute } from '../../lib/catalog.mjs';
 
@@ -10,18 +11,18 @@ const jsonld = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Learn the concepts',
+    name: T.learn.title,
     url: 'https://geoprims.com/learn/',
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: EXPLAINERS.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.title, url: `https://geoprims.com${e.route}` })),
     },
   },
-  breadcrumbs([['geoprims', '/'], ['Learn', '/learn/']]),
+  breadcrumbs([['geoprims', '/'], [T.site.learn, '/learn/']]),
 ];
 ---
-<Base title="Learn the concepts: aviation, drone, survey, and mapping math · geoprims" description={`${EXPLAINERS.length} plain-language explainers for pilots, drone operators, surveyors, and developers, each with a live calculator and its sources.`} canonical="/learn/" jsonld={jsonld} og={{ eyebrow: 'Learn', title: 'Learn the concepts', caption: `${EXPLAINERS.length} plain-language explainers, each with a live calculator and its sources.` }}>
-  <PageHeader title="Learn the concepts" purpose="The ideas behind the calculators, in plain words: what each one means, how it is worked out, and where the rules of thumb go wrong." />
+<Base title={`${T.learn.pageTitle} · ${T.site.brand}`} description={T.learn.description(EXPLAINERS.length)} canonical="/learn/" jsonld={jsonld} og={{ eyebrow: T.site.learn, title: T.learn.title, caption: T.learn.caption(EXPLAINERS.length) }}>
+  <PageHeader title={T.learn.title} purpose={T.learn.purpose} />
   {byAudience.map(([audience, list]) => (
     <section class="group" aria-labelledby={`learn-${audience.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
       <h2 id={`learn-${audience.toLowerCase().replace(/[^a-z]+/g, "-")}`}>{audience}</h2>
@@ -33,8 +34,8 @@ const jsonld = [
     </section>
   ))}
   <section class="group" aria-labelledby="learn-journeys">
-    <h2 id="learn-journeys">Workflows</h2>
-    <p class="help">A whole job on one page: enter what the job needs, and every step is worked out from your values.</p>
+    <h2 id="learn-journeys">{T.page.workflows}</h2>
+    <p class="help">{T.learn.workflowsHelp}</p>
     <ul class="tools">
       {WORKFLOWS.map((j) => (
         <li><a href={workflowRoute(j)}>{j.title}</a><p>{j.summary}</p></li>

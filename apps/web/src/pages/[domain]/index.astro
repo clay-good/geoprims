@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ListFilter from '../../components/ListFilter.astro';
 import ToolCards from '../../components/ToolCards.astro';
+import T from '../../lib/i18n/en.js';
 import { breadcrumbs, catalog, collection, domainIntro, DOMAIN_BLURBS, DOMAIN_TITLES, groups, groupTitle, hubFor, reviewLine, route } from '../../lib/catalog.mjs';
 export function getStaticPaths() {
   return [...new Set(catalog.tools.map((t) => t.domain))].map((domain) => ({ params: { domain } }));
@@ -11,22 +12,22 @@ const { domain } = Astro.params;
 const title = DOMAIN_TITLES[domain] ?? domain;
 const byGroup = [...groups(domain)].map(([group, tools]) => [group, tools.filter((t) => t.composedOf.length === 0)] as const).filter(([, tools]) => tools.length > 0);
 const listed = byGroup.flatMap(([, tools]) => tools);
-const jsonld = [collection(`${title} calculators`, route(domain), listed), breadcrumbs([['geoprims', '/'], [title, route(domain)]])];
+const jsonld = [collection(T.hub.calculators(title), route(domain), listed), breadcrumbs([['geoprims', '/'], [title, route(domain)]])];
 ---
-<Base title={`${title} calculators · geoprims`} description={`${DOMAIN_BLURBS[domain] ?? ''} ${listed.length} free calculators, each showing its formula and sources.`} canonical={route(domain)} jsonld={jsonld}>
+<Base title={`${T.hub.calculators(title)} · ${T.site.brand}`} description={T.hub.domainDescription(DOMAIN_BLURBS[domain] ?? '', listed.length)} canonical={route(domain)} jsonld={jsonld}>
   <PageHeader title={title} purpose={DOMAIN_BLURBS[domain]}>
     <p class="review notice">{reviewLine(domain)}</p>
   </PageHeader>
   {domainIntro(domain) && <div class="prose hub-intro"><p>{domainIntro(domain)}</p></div>}
   {['aviation', 'drone', 'navigation'].includes(domain) && (
     <p class="safety" role="note">
-      <span><strong>Planning and education aid. Not for primary navigation.</strong> <a href="/disclaimer/">Full disclaimer</a></span>
+      <span><strong>{T.page.safety}</strong> <a href="/disclaimer/">{T.page.fullDisclaimer}</a></span>
     </p>
   )}
   {listed.length > 8 && <ListFilter total={listed.length} noun={title.toLowerCase()} />}
   {/* Jump chips help when there are a few groups; past 12 the filter does the job. */}
   {byGroup.length > 1 && byGroup.length <= 12 && (
-    <nav class="chips" aria-label="Jump to a group">
+    <nav class="chips" aria-label={T.hub.jumpTo}>
       {byGroup.map(([group, tools]) => <a class="chip-button" href={`#${group}`}>{groupTitle(group)} <span class="count">{tools.length}</span></a>)}
     </nav>
   )}
@@ -34,7 +35,7 @@ const jsonld = [collection(`${title} calculators`, route(domain), listed), bread
     <section class="group" id={group} data-group>
       <div class="group-head">
         <h2>{groupTitle(group)}</h2>
-        <a href={route(`${domain}.${group}`)}>See all</a>
+        <a href={route(`${domain}.${group}`)}>{T.hub.seeAll}</a>
       </div>
       {hubFor(domain, group).summary && <p class="group-summary">{hubFor(domain, group).summary}</p>}
       <ToolCards tools={tools} />

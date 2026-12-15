@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHeader from '../../../components/PageHeader.astro';
+import T from '../../../lib/i18n/en.js';
 import { catalog, errorShare, moduleDigests, route, verification } from '../../../lib/catalog.mjs';
 export function getStaticPaths() {
   return [{ params: { version: catalog.coreVersion } }];
@@ -9,26 +10,14 @@ const { version } = Astro.params;
 const r = await verification();
 const digests = moduleDigests();
 ---
-<Base title={`Verification report ${version} · geoprims`} description={`Every geoprims tool in release ${version}: golden vector counts, sources, the largest observed error against the reference, and the declared tolerance.`} canonical={`/verification/${version}/`}>
-  <PageHeader title={`Verification report ${version}`}>
-    <p class="purpose">
-    Every golden test vector in this release, run through the same modules this site and the MCP server use: {r.counts.vectors.toLocaleString('en-US')} vectors and {r.counts.checks.toLocaleString('en-US')} checks across {r.counts.tools} tools,
-    with {r.counts.failures === 0 ? 'no failures' : `${r.counts.failures} failures`}.
-  </p>
-  </PageHeader>
-  <p>
-    "Largest error" is the observed difference from the reference value at the check that used the most of its tolerance,
-    shown with that tolerance and the share used. <a href={`/verification/${version}.json`} download>Download this report as JSON</a>.
-    See the <a href="/methodology/">methodology</a> and the <a href="/changelog/">changelog</a>.
-  </p>
-  <h2>What this release is made of</h2>
-  <p>
-    The SHA-256 of every WebAssembly module this site and the MCP server run. The same source gives the same bytes:
-    <code>npm run verify:reproducible</code> builds twice from a clean tree and compares these digests.
-  </p>
-  <div class="table-scroll">
+<Base title={`${T.verification.report(version)} · ${T.site.brand}`} description={T.verification.reportDescription(version)} canonical={`/verification/${version}/`}>
+  <PageHeader title={T.verification.report(version)} purpose={T.verification.counts(r.counts.vectors.toLocaleString('en-US'), r.counts.checks.toLocaleString('en-US'), r.counts.tools, r.counts.failures)} />
+  <p set:html={T.verification.largestHtml(version)} />
+  <h2>{T.verification.madeOf}</h2>
+  <p set:html={T.verification.digestsHtml} />
+  <div class="table-scroll" tabindex="0" role="region" aria-label={T.verification.madeOf}>
     <table class="report">
-      <thead><tr><th scope="col">Module</th><th scope="col">Bytes</th><th scope="col">SHA-256</th></tr></thead>
+      <thead><tr><th scope="col">{T.verification.module}</th><th scope="col">{T.verification.bytes}</th><th scope="col">{T.verification.sha256}</th></tr></thead>
       <tbody>
         {digests.map((d) => (
           <tr><td><code>{d.module}.wasm</code></td><td>{d.bytes.toLocaleString('en-US')}</td><td class="digest"><code>{d.sha256}</code></td></tr>
@@ -37,16 +26,16 @@ const digests = moduleDigests();
     </table>
   </div>
 
-  <h2>Every tool</h2>
-  <div class="table-scroll">
+  <h2>{T.verification.everyTool}</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label={T.verification.everyTool}>
     <table class="report">
-      <thead><tr><th scope="col">Tool</th><th scope="col">Vectors</th><th scope="col">Largest error</th><th scope="col">Tolerance</th><th scope="col">Used</th><th scope="col">Sources</th></tr></thead>
+      <thead><tr><th scope="col">{T.verification.tool}</th><th scope="col">{T.verification.vectors}</th><th scope="col">{T.verification.largest}</th><th scope="col">{T.verification.tolerance}</th><th scope="col">{T.verification.used}</th><th scope="col">{T.page.sources}</th></tr></thead>
       <tbody>
         {r.tools.map((t) => {
           const e = errorShare(t.worst);
           return (
             <tr id={t.id}>
-              <th scope="row"><a href={route(t.id)}>{t.title}</a>{t.stability === 'stable' ? ' (stable)' : ''}</th>
+              <th scope="row"><a href={route(t.id)}>{t.title}</a>{t.stability === 'stable' ? T.verification.stable : ''}</th>
               <td>{t.vectors}</td>
               <td>{e.error}{e.path && <> <span class="notice">({e.path})</span></>}</td>
               <td>{e.tol}</td>

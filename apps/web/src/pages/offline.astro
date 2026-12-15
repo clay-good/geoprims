@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import T from '../lib/i18n/en.js';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -10,38 +11,38 @@ const packs = registry.assets
   .map((asset) => ({ ...asset, bytes: Object.values(asset.files).filter((file) => file.pack !== false).reduce((sum, file) => sum + file.bytes, 0) }));
 const size = (bytes) => bytes < 1_000_000 ? `${Math.round(bytes / 1_000)} KB` : `${(bytes / 1_000_000).toFixed(1)} MB`;
 ---
-<Base title="Offline data · geoprims" description="Download and manage optional geoprims map data for use without a connection." canonical="/offline/" noindex>
-  <PageHeader title="Offline data" purpose={`Every calculator and its required reference data are saved after your first visit. Optional packs add more map detail without making the initial download larger.`} />
+<Base title={`${T.offline.title} · ${T.site.brand}`} description={T.offline.description} canonical="/offline/" noindex>
+  <PageHeader title={T.offline.title} purpose={T.offline.purpose} />
 
-  <p class="safety" data-offline-now hidden><strong>You’re offline.</strong> Installed packs are available; connect before downloading another one.</p>
+  <p class="safety" data-offline-now hidden><strong>{T.offline.offlineNow}</strong> {T.offline.offlineNowRest}</p>
 
   <section class="card offline-storage" aria-labelledby="storage-title">
-    <h2 id="storage-title">Storage</h2>
-    <p data-storage>Checking this browser’s storage…</p>
-    <meter data-storage-meter min="0" max="1" value="0" hidden aria-label="Site storage used"></meter>
-    <div class="actions"><button type="button" class="quiet" data-persist>Ask this browser to keep offline data</button></div>
+    <h2 id="storage-title">{T.offline.storage}</h2>
+    <p data-storage>{T.offline.checkingStorage}</p>
+    <meter data-storage-meter min="0" max="1" value="0" hidden aria-label={T.offline.storageUsed}></meter>
+    <div class="actions"><button type="button" class="quiet" data-persist>{T.offline.persist}</button></div>
   </section>
 
-  <h2>Optional packs</h2>
+  <h2>{T.offline.packs}</h2>
   <div class="offline-packs">
     {packs.map((pack) => (
       <section class="card offline-pack" data-pack={pack.id} id={pack.id}>
         <div>
           <h3>{pack.title}</h3>
-          <p>{pack.offlinePack} {size(pack.bytes)} · version {pack.version}</p>
-          <p class="offline-pack-status" role="status" aria-live="polite" data-pack-status>Checking…</p>
+          <p>{T.offline.packLine(pack.offlinePack, size(pack.bytes), pack.version)}</p>
+          <p class="offline-pack-status" role="status" aria-live="polite" data-pack-status>{T.offline.checking}</p>
         </div>
-        <progress max={pack.bytes} value="0" hidden aria-label={`${pack.title} download progress`}></progress>
+        <progress max={pack.bytes} value="0" hidden aria-label={T.offline.progress(pack.title)}></progress>
         <div class="actions">
-          <button type="button" class="primary" data-pack-install>Download</button>
-          <button type="button" class="quiet" data-pack-remove hidden>Remove</button>
+          <button type="button" class="primary" data-pack-install>{T.offline.download}</button>
+          <button type="button" class="quiet" data-pack-remove hidden>{T.offline.remove}</button>
         </div>
       </section>
     ))}
   </div>
 
-  <p class="safety" data-safari-warning hidden><strong>Keep this pack:</strong> Safari may remove website data after 7 days without a visit. Add geoprims to your home screen to keep its offline data.</p>
-  <p class="notice">Pack downloads are checked against the published file size and SHA-256 checksum before they are marked ready. If a download stops, starting it again keeps any files already checked.</p>
+  <p class="safety" data-safari-warning hidden><strong>{T.offline.keep}</strong> {T.offline.safari}</p>
+  <p class="notice">{T.offline.checked}</p>
 
   <script>
     import { wireOfflinePacks } from '../lib/offline-packs.js';

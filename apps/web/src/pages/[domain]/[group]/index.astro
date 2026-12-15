@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import ListFilter from '../../../components/ListFilter.astro';
 import ToolCards from '../../../components/ToolCards.astro';
+import T from '../../../lib/i18n/en.js';
 import { listDescription } from '../../../lib/head.mjs';
 import { breadcrumbs, catalog, groupTitle, collection, DOMAIN_TITLES, hubFor, workflowsWith, workflowRoute, route } from '../../../lib/catalog.mjs';
 export function getStaticPaths() {
@@ -23,22 +24,22 @@ const hub = hubFor(domain, group);
 const lead = tools.find((t) => t.composedOf.length === 0) ?? tools[0];
 const description = hub.summary
   ? listDescription(hub.summary, tools.filter((t) => t.composedOf.length === 0).map((t) => t.title))
-  : lead.summary.includes(':') ? `Exact ${noun} conversions${lead.summary.slice(lead.summary.indexOf(':'))}` : `Exact ${noun} conversions. ${lead.summary}`;
+  : lead.summary.includes(':') ? T.hub.exactConversions(noun, lead.summary.slice(lead.summary.indexOf(':'))) : T.hub.exactConversionsLead(noun, lead.summary);
 const guides = workflowsWith(tools.map((t) => t.id));
 const jsonld = [collection(name, route(`${domain}.${group}`), tools.filter((t) => t.composedOf.length === 0)), breadcrumbs([['geoprims', '/'], [domainTitle, route(domain)], [name, route(`${domain}.${group}`)]])];
 ---
-<Base title={`${name} ${domain === 'units' ? 'converters' : 'calculators'} · ${domainTitle} · geoprims`} og={{ eyebrow: domainTitle, title: name }} description={description} canonical={route(`${domain}.${group}`)} jsonld={jsonld}>
-  <PageHeader title={name} crumbs={[[domainTitle, route(domain)]]} purpose={hub.summary || `${tools.length} ${domainTitle.toLowerCase()} ${tools.length === 1 ? 'tool' : 'tools'} for ${noun}.`} />
+<Base title={`${domain === 'units' ? T.hub.converters(name) : T.hub.calculators(name)} · ${domainTitle} · ${T.site.brand}`} og={{ eyebrow: domainTitle, title: name }} description={description} canonical={route(`${domain}.${group}`)} jsonld={jsonld}>
+  <PageHeader title={name} crumbs={[[domainTitle, route(domain)]]} purpose={hub.summary || T.hub.groupPurpose(tools.length, domainTitle.toLowerCase(), noun)} />
   {hub.intro && <div class="prose hub-intro"><p>{hub.intro}</p></div>}
   {['aviation', 'drone', 'navigation'].includes(domain) && (
     <p class="safety" role="note">
-      <span><strong>Planning and education aid. Not for primary navigation.</strong> <a href="/disclaimer/">Full disclaimer</a></span>
+      <span><strong>{T.page.safety}</strong> <a href="/disclaimer/">{T.page.fullDisclaimer}</a></span>
     </p>
   )}
   {tools.length > 8 && <ListFilter total={tools.length} noun={noun} />}
   {hub.tasks.map((task) => (
     <section class="group task" data-group>
-      <h2 class="task-want"><span class="want-lead">I want to</span> {task.want}</h2>
+      <h2 class="task-want"><span class="want-lead">{T.hub.iWantTo}</span> {task.want}</h2>
       <ToolCards tools={task.tools} />
     </section>
   ))}
@@ -52,7 +53,7 @@ const jsonld = [collection(name, route(`${domain}.${group}`), tools.filter((t) =
   )}
   {guides.length > 0 && (
     <section class="hub-journeys" aria-labelledby="journeys-title">
-      <h2 id="journeys-title">Workflows that use these tools</h2>
+      <h2 id="journeys-title">{T.hub.workflowsUsing}</h2>
       <ul>{guides.map((j) => <li><a href={workflowRoute(j)}>{j.title}</a>: {j.summary}</li>)}</ul>
     </section>
   )}

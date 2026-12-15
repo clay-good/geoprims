@@ -182,10 +182,13 @@ export function literals(src, file = '') {
   };
   for (const { at, body, jsx } of code) {
     for (const lit of codeStrings(body)) {
-      if (prose(lit.text) && !/console\.\w+\([^)]*$/.test(body.slice(Math.max(0, lit.at - 200), lit.at))) report(at + lit.at, lit.text);
+      const before = body.slice(Math.max(0, lit.at - 200), lit.at);
+      // A class list in markup inside an expression is code: class="card notice".
+      if (prose(lit.text) && !/console\.\w+\([^)]*$/.test(before) && !/\bclass=\{?$/.test(before)) report(at + lit.at, lit.text);
     }
     // Markup inside an Astro expression: {list.map((x) => <li>words</li>)}.
-    if (jsx) for (const m of body.matchAll(/>([^<>{}]*[A-Za-z]{2}[^<>{}]*)</g)) report(at + m.index, m[1]);
+    // A comparison (n > 1 && list.length < 9) is code, not text between tags.
+    if (jsx) for (const m of body.matchAll(/>([^<>{}]*[A-Za-z]{2}[^<>{}]*)</g)) if (!/&&|\|\||=>|[!=]==?/.test(m[1])) report(at + m.index, m[1]);
   }
   for (const m of markup.matchAll(/<[a-zA-Z][^>]*>/g)) {
     for (const a of m[0].matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) {
@@ -198,11 +201,42 @@ export function literals(src, file = '') {
   return problems;
 }
 
-test('no component shows a word that is not in the message catalog', () => {
+/**
+ * Pages whose body is a document rather than interface: the home page's
+ * copy and the trust pages (privacy, security, methodology, and the rest).
+ * Each would be translated whole, as a document, so its words stay in the
+ * page. Every other page template is scanned like a component.
+ */
+export const DOCUMENT_PAGES = new Set([
+  'index.astro',
+  'accuracy/index.astro',
+  'agents/index.astro',
+  'disclaimer/index.astro',
+  'licenses/index.astro',
+  'methodology/index.astro',
+  'privacy/index.astro',
+  'quality/index.astro',
+  'security/index.astro',
+  'sources/index.astro',
+]);
+
+/** The components, the layout, and every page template that is interface. */
+function interfaceFiles() {
+  const pages = join(src, 'pages');
+  return [
+    ...files(join(src, 'components'), ['.svelte', '.astro']),
+    ...files(join(src, 'layouts'), ['.astro']),
+    ...files(pages, ['.astro']).filter((f) => !DOCUMENT_PAGES.has(f.slice(pages.length + 1))),
+  ];
+}
+
+test('no component or interface page shows a word that is not in the message catalog', () => {
   // web/visual-theme, "String externalization": the i18n lint scans the
-  // components (and the layout every page is built on).
-  const scanned = [...files(join(src, 'components'), ['.svelte', '.astro']), ...files(join(src, 'layouts'), ['.astro'])];
-  assert.ok(scanned.length >= 12, `${scanned.length} components scanned`);
+  // components, the layout every page is built on, and the page templates
+  // that are interface rather than a document.
+  const scanned = interfaceFiles();
+  assert.ok(scanned.length >= 26, `${scanned.length} files scanned`);
+  for (const page of DOCUMENT_PAGES) assert.ok(statSync(join(src, 'pages', page)).isFile(), `${page} is listed but missing`);
   const problems = scanned.flatMap((file) => literals(readFileSync(file, 'utf8'), file).map((p) => `${file.slice(src.length)}:${p.line} "${p.text}"`));
   assert.deepEqual(problems, []);
 });
@@ -219,6 +253,7 @@ test('the string lint catches words wherever a component can show them', () => {
   assert.deepEqual(found("<option>{n}{example ? ' (Example)' : ''}</option>"), ['(Example)']);
   assert.deepEqual(found('<ul>{xs.map((x) => <li>Each tool</li>)}</ul>', 'x.astro'), ['Each tool']);
   assert.deepEqual(found("---\nconst title = 'Offline data';\n---\n<h1>{title}</h1>", 'x.astro'), ['Offline data']);
+  assert.deepEqual(found('{ok && <p class="card notice">Not yet checked</p>}', 'x.astro'), ['Not yet checked']);
 });
 
 test('the string lint leaves code alone', () => {
@@ -228,12 +263,15 @@ test('the string lint leaves code alone', () => {
   assert.deepEqual(found("<script>headers: { 'Content-Type': 'application/json' }; console.warn('GPU renderer failed; using Canvas2D.');</script>"), []);
   assert.deepEqual(found("<script>reject(new Error('bot check failed')); // i18n-ignore: not shown</script>"), []);
   assert.deepEqual(found('<div class="card answer" style={`--bar: ${n}`} id="x">{T.tool.copy} → ±</div>'), []);
+  // A class list inside an Astro expression, and a comparison between tags.
+  assert.deepEqual(literals('{xs.map((n) => <p class="card notice more">{n}</p>)}', 'x.astro'), []);
+  assert.deepEqual(literals('{groups.length > 1 && groups.length <= 12 && <nav />}', 'x.astro'), []);
 });
 
 // ------------------------------------------------------------ the catalog
 
 test('every message in the catalog is used, and every one used exists', () => {
-  const sources = [...files(join(src, 'components'), ['.svelte', '.astro']), ...files(join(src, 'layouts'), ['.astro'])].map((f) => readFileSync(f, 'utf8')).join('\n');
+  const sources = interfaceFiles().map((f) => readFileSync(f, 'utf8')).join('\n');
   const used = new Set([...sources.matchAll(/(?<![\w$.])T\.(\w+)\.(\w+)/g)].map((m) => `${m[1]}.${m[2]}`));
   const defined = Object.entries(catalog).flatMap(([ns, entries]) => Object.keys(entries).map((k) => `${ns}.${k}`));
   assert.ok(defined.length > 300, `${defined.length} messages`);

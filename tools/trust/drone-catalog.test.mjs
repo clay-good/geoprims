@@ -53,6 +53,7 @@ test('each mission and operations step named in the inventory is an addressable 
     ['drone.mission.geofence-check', ['geofence check', 'waypoints outside geofence']],
     ['drone.mission.pattern-stats', ['flight path length calculator', 'waypoint mission distance']],
     ['drone.ops.structure-altitude', ['structure exception altitude', 'tower inspection altitude limit']],
+    ['drone.mission.terrain-following', ['terrain following calculator', 'AGL to MSL waypoints']],
   ]);
   for (const [id, aliases] of expected) {
     const tool = byId.get(id);
@@ -64,13 +65,13 @@ test('each mission and operations step named in the inventory is an addressable 
 });
 
 // The 42-operation design inventory of add-drone-suite. Two operations were
-// built under a shorter ID than the inventory's name, and terrain-following
-// waits on the GLO-30 terrain tiles; both are listed so the count is honest.
+// built under a shorter ID than the inventory's name; they are listed so the
+// count is honest. Terrain following takes ground elevations the user reads
+// from a DEM, so it no longer waits on hosted GLO-30 tiles.
 const BUILT_AS = new Map([
   ['mission.facade-scan', 'mission.facade'],
   ['mission.pattern-export', 'mission.export'],
 ]);
-const WAITING = new Set(['mission.terrain-following']);
 const INVENTORY = {
   photogrammetry: 'gsd altitude-for-gsd footprint trigger-distance trigger-interval line-spacing motion-blur max-shutter oblique-gsd terrain-overlap image-count asprs-accuracy checkpoint-requirements crop-factor',
   mission: 'survey-grid crosshatch corridor orbit facade-scan geofence geofence-check terrain-following pattern-stats pattern-export',
@@ -78,13 +79,13 @@ const INVENTORY = {
   ops: 'part107-altitude structure-altitude speed-check kinetic-energy easa-subcategory remote-id-reference part108-proposed-reference',
 };
 
-test('every operation in the 42-item design inventory is built, except the one that waits on terrain', () => {
+test('every operation in the 42-item design inventory is built', () => {
   const planned = Object.entries(INVENTORY).flatMap(([group, names]) => names.split(' ').map((name) => `${group}.${name}`));
   assert.equal(planned.length, 42);
   const missing = planned.filter((name) => !byId.has(`drone.${BUILT_AS.get(name) ?? name}`));
-  assert.deepEqual(missing, [...WAITING]);
+  assert.deepEqual(missing, []);
 });
 
 test('the drone catalog does not lose registered operations', () => {
-  assert.ok(drone.length >= 52, `drone operation count regressed to ${drone.length}`);
+  assert.ok(drone.length >= 57, `drone operation count regressed to ${drone.length}`);
 });

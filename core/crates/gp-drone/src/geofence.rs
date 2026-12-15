@@ -282,6 +282,7 @@ fn read_points(ctx: &mut Ctx, list: &str) -> Result<Vec<(f64, f64)>, ToolError> 
 
 pub static GEOFENCE_CHECK: ToolDef = ToolDef {
     id: "drone.mission.geofence-check",
+    stability: gp_base::tool::Stability::Stable,
     title: "Check waypoints against a geofence",
     summary: "Which waypoints of a mission fall outside a geofence drawn a set distance around an area, and by how far, with any that cross an inner warning fence.",
     aliases: &[

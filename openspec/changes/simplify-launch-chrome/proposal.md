@@ -14,4 +14,4 @@ Depends on: `redesign-minimal-shell`, which this narrows further.
 
 ## Impact
 
-Number format, coordinate format, default map view, the motion override, sounds, and Field mode lose their only on-screen control. Their stored values still apply if already set, and the OS reduced-motion preference still applies. The version and changelog links remain on tool pages ("How we got this").
+Number format, coordinate format, default map view, the motion override, sounds, and Field mode lose their only on-screen control. Their stored values still apply if already set, and the OS reduced-motion preference still applies. `add-palette-preferences` later gives Field mode, number format, and coordinate format palette actions and removes the motion override and default map view. The version and changelog links remain on tool pages ("How we got this").

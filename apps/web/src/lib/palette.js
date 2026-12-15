@@ -11,7 +11,7 @@ import { ask } from './ask.js';
 import { personalize } from './boost.js';
 import { audioOn, setAudioOn, sound } from './sound.js';
 import { openSheet, setSingleKeys, singleKeysOn } from './keys.js';
-import { isPinned, pins, PROFILES, recents, setProfile, togglePin } from './prefs.js';
+import { COORD_FORMATS, fieldMode, isPinned, NUMBER_FORMATS, pins, PROFILES, recents, setCoordFormat, setFieldMode, setNumberFormat, setProfile, togglePin } from './prefs.js';
 
 const LIMIT = 8;
 
@@ -32,6 +32,7 @@ const page = (title, href, words) => ({ title, summary: href, words, run: () => 
 /** The palette's actions, rebuilt each time so their labels reflect current settings. */
 function actions() {
   const on = singleKeysOn();
+  const field = fieldMode();
   return [
     ...MODES.map(([mode, label]) => ({ title: `Display: ${label}`, summary: 'Change the display mode', words: `theme mode display color colour dark light ${mode}`, run: () => setDisplay(mode) })),
     audioOn()
@@ -40,6 +41,9 @@ function actions() {
     { title: 'Show keyboard shortcuts', summary: 'Or press ?', words: 'help keys keyboard shortcuts', run: openSheet },
     { title: on ? 'Turn single-key shortcuts off' : 'Turn single-key shortcuts on', summary: '/, ?, and g h; Ctrl+K always works', words: 'keys keyboard shortcuts single', run: () => setSingleKeys(!on) },
     ...PROFILES.map(([id, label]) => ({ title: `Units: ${label}`, summary: 'Unit profile for every tool', words: `units unit profile ${id}`, run: () => setProfile(id) })),
+    { title: field ? 'Turn Field mode off' : 'Turn Field mode on', summary: 'Larger targets and results, with step buttons on each field', words: 'field mode gloves large big touch step buttons', run: () => setFieldMode(!field) },
+    ...NUMBER_FORMATS.map(([id, label]) => ({ title: `Numbers: ${label}`, summary: id === 'decimal-comma' ? 'Decimal comma, for every tool' : 'Decimal point, for every tool', words: `number numbers format decimal ${id}`, run: () => setNumberFormat(id) })),
+    ...COORD_FORMATS.map(([id, label]) => ({ title: `Coordinates: ${label}`, summary: 'How maps write coordinates', words: `coordinates coordinate format position ${id}`, run: () => setCoordFormat(id) })),
     page('Go to methodology', '/methodology/', 'how checked verification'),
     page('Go to changelog', '/changelog/', 'changes history results'),
     page('Go to sources', '/sources/', 'references standards citations'),

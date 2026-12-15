@@ -392,7 +392,6 @@ footer.site nav .footer-report:hover { color: var(--accent); text-decoration: un
   header.site .brand .what { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-:root[data-motion='reduce'] * { transition: none !important; animation: none !important; }
 
 /* Problem-report button and dialog */
 .report-line { font-size: 0.95rem; }

@@ -9,7 +9,7 @@
   import { colors, draw } from '../lib/map/render.js';
   import { magneticNorth, readoutText } from '../lib/map/readout.js';
   import { clickTarget, dragDegrees, handleAt, handlesOf } from '../lib/map/handles.js';
-  import { canvasDefault, coordFormat, reducedMotion } from '../lib/prefs.js';
+  import { coordFormat, reducedMotion } from '../lib/prefs.js';
   import { say } from '../lib/keys.js';
   import { sound } from '../lib/sound.js';
   import T from '../lib/i18n/en.js';
@@ -17,9 +17,7 @@
   let { tool, args, result, compute, onmove } = $props();
 
   const kinds = new Set((tool.visualization ?? []).map((v) => v.kind));
-  // The reader's default view if they chose one, else the tool's own.
-  const preferred = canvasDefault();
-  let mode = $state(preferred !== 'auto' ? preferred : kinds.has('line-geodesic') ? 'globe' : 'map');
+  let mode = $state(kinds.has('line-geodesic') ? 'globe' : 'map');
   // The 2D projection the Map button shows: Web Mercator, equirectangular, or polar.
   let projection = $state('map');
   let canvas;

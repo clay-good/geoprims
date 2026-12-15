@@ -115,6 +115,7 @@ const OUT_RES: &[Field] = &[
 
 pub static LEVEL_NETWORK: ToolDef = ToolDef {
     id: "survey.reduction.level-network",
+    stability: gp_base::tool::Stability::Stable,
     title: "Leveling network adjustment",
     summary: "Adjusted elevations for a network of leveling runs between benchmarks, by weighted least squares from one or more fixed benchmarks, with standard errors, residuals, and the reference variance.",
     aliases: &[
@@ -216,10 +217,9 @@ pub static LEVEL_NETWORK: ToolDef = ToolDef {
         "ADJUSTMENT_TEST_FAILED",
         "NO_REDUNDANCY",
         "UNIT_ASSUMED",
-        "EXPERIMENTAL_TOOL",
     ],
     model: "Observation equations H_to − H_from = Δh + v with weight 1/σ², 1/length, or 1/setups; normal equations (AᵀPA) x = AᵀPl solved by Cholesky; σ0² = vᵀPv / r; standard errors √(σ0² Q_xx); standardized residuals v / (σ0 √Q_vv); two-tailed 95% chi-square test of vᵀPv when standard deviations are given (Ghilani, Adjustment Computations)",
-    accuracy: "Exact weighted least squares for the stated weights",
+    accuracy: "Exact weighted least squares for the stated weights. It reproduces the adjusted elevations and residuals of Example 12.1 in Ghilani’s Adjustment Computations, 4th edition, to the 0.1 mm printed, and agrees with an independent NumPy solution over 60 seeded networks",
     when_to_use: "Use this when leveling runs tie several benchmarks into a network with loops or more runs than needed, and you want one consistent set of elevations. Enter the fixed benchmarks and each run's height difference with its length, number of setups, or standard deviation; it returns adjusted elevations with standard errors and shows which runs fit worst.",
     limitations: "Weights by length or setups give relative weights only, so the chi-square test runs only when every run has a standard deviation. Fixed benchmarks are held exactly. Every benchmark must connect to a fixed one through the runs. It adjusts height differences as given, without rod, curvature, or orthometric corrections.",
     references: &[GHILANI_ADJ],

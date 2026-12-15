@@ -317,8 +317,8 @@ intersection_method!(
     r#"{"northing1":"0 ft","easting1":"0 ft","distance1":"60 ft","northing2":"0 ft","easting2":"100 ft","distance2":"40 ft"}"#,
     "add-survey-suite distance-distance geometry",
     "The 2 distances give {count} {plural count \"point\" \"points\"}.",
-    gp_base::tool::Stability::Experimental,
-    &["LEGACY_UNIT", "UNIT_ASSUMED", "EXPERIMENTAL_TOOL"],
+    gp_base::tool::Stability::Stable,
+    &["LEGACY_UNIT", "UNIT_ASSUMED"],
     &[
         Related {
             id: "survey.cogo.intersection",

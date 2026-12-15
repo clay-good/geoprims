@@ -2,6 +2,25 @@
   "note": "User-facing changes, newest first. kind is result-change (a published result moved: every superseded golden vector must be listed here), added, fixed, or changed. A result change beyond tolerance also bumps the tool version. Rendered at /changelog/ and checked by tools/trust/changelog.test.mjs.",
   "entries": [
     {
+      "date": "2026-12-14",
+      "kind": "fixed",
+      "tools": [
+        "survey.earthwork.prismoidal"
+      ],
+      "vectors": [],
+      "summary": "A negative middle area is now refused, as negative end areas already were, instead of giving a negative volume. Results for valid areas do not change."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "survey.reduction.level-network",
+        "survey.cogo.distance-distance"
+      ],
+      "vectors": [],
+      "summary": "The leveling network adjustment and the distance-distance intersection are now stable. The leveling tool reproduces Example 12.1 of Ghilani and Wolf's Adjustment Computations (4th edition) to the 0.1 mm printed; the intersection reproduces the starting point of that book's Example 14.2 within the 0.03 ft its whole-second azimuth allows. Their answers do not change."
+    },
+    {
       "date": "2026-12-13",
       "kind": "added",
       "tools": [

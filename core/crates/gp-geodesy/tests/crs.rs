@@ -44,6 +44,85 @@ fn every_system_is_found_by_its_code_and_its_name() {
     }
 }
 
+/// add-international-grids task 3: every national CRS the design names is in
+/// the index, as a national grid, pointing at a tool that exists.
+#[test]
+fn the_index_holds_every_national_grid_the_design_names() {
+    let mut expected: Vec<(u32, &str)> = vec![
+        (27700, "OSGB36 / British National Grid"),
+        (29903, "TM75 / Irish Grid"),
+        (2157, "Irish Transverse Mercator"),
+        (2193, "New Zealand Transverse Mercator 2000"),
+        (3035, "LAEA Europe"),
+        (3034, "LCC Europe"),
+        (2056, "CH1903+ / LV95"),
+        (21781, "CH1903 / LV03"),
+        (28992, "RD"),
+        (25832, "ETRS89 / UTM zone 32N"),
+        (25833, "ETRS89 / UTM zone 33N"),
+        (2154, "Lambert-93"),
+    ];
+    let mga: Vec<(u32, String)> = (46..=59)
+        .map(|z| (7800 + z, format!("GDA2020 / MGA zone {z}")))
+        .chain((48..=58).map(|z| (28300 + z, format!("GDA94 / MGA zone {z}"))))
+        .chain((2..=5).map(|z| (31464 + z, format!("DHDN / 3-degree Gauss-Kruger zone {z}"))))
+        .chain((42..=50).map(|z| (3900 + z, format!("CC{z}"))))
+        .chain((0..10).map(|i| (2046 + i, format!("Hartebeesthoek94 / Lo{}", 15 + 2 * i))))
+        .collect();
+    expected.extend(mga.iter().map(|(c, n)| (*c, n.as_str())));
+    const ROMAN: [&str; 19] = [
+        "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV",
+        "XV", "XVI", "XVII", "XVIII", "XIX",
+    ];
+    let japan: Vec<(u32, String)> = ROMAN
+        .iter()
+        .enumerate()
+        .map(|(i, r)| (6669 + i as u32, format!("Japan Plane Rectangular CS {r}")))
+        .collect();
+    expected.extend(japan.iter().map(|(c, n)| (*c, n.as_str())));
+    assert_eq!(expected.len(), 79);
+    let known: Vec<&str> = gp_geodesy::TOOLS
+        .iter()
+        .chain(gp_grids::TOOLS.iter())
+        .map(|t| t.id)
+        .collect();
+    for (code, name) in &expected {
+        let c = gp_geo::crs::by_code(*code).unwrap_or_else(|| panic!("EPSG:{code} missing"));
+        assert!(c.name.ends_with(name), "EPSG:{code} is {}", c.name);
+        let CrsKind::National { tool } = c.kind else {
+            panic!("EPSG:{code} is not a national grid")
+        };
+        assert!(known.contains(&tool), "EPSG:{code} names {tool}");
+        let r = search(json!({"query": code.to_string()}));
+        assert_eq!(r["result"]["matches"][0]["kind"], "National grid");
+        assert_eq!(r["result"]["matches"][0]["convert_with"], tool);
+        let legacy = name.starts_with("GDA94") || name.starts_with("DHDN") || *code == 21781;
+        assert_eq!(
+            r["result"]["matches"][0]["status"],
+            if legacy { "legacy" } else { "current" }
+        );
+        let t: Value = serde_json::from_str(
+            &TOOLS.invoke(
+                "geodesy.crs.transform",
+                &json!({"from": code.to_string(), "to": "4326", "easting": 1, "northing": 1})
+                    .to_string(),
+            ),
+        )
+        .unwrap();
+        assert_eq!(t["error"]["code"], "OUT_OF_DOMAIN", "{t}");
+        assert!(t["error"]["hint"].as_str().unwrap().contains(tool), "{t}");
+    }
+    let national = REGISTRY
+        .iter()
+        .filter(|c| matches!(c.kind, CrsKind::National { .. }))
+        .count();
+    assert_eq!(
+        national,
+        expected.len(),
+        "a national grid the design does not name"
+    );
+}
+
 #[test]
 fn a_code_lookup_does_not_read_the_zone_file() {
     let r = search(json!({"query": "2232"}));
@@ -127,7 +206,7 @@ fn nothing_is_left_unsaid() {
     let r: Value = serde_json::from_str(&TOOLS.invoke("geodesy.crs.search", "{}")).unwrap();
     assert_eq!(r["ok"], false);
     assert_eq!(r["error"]["field"], "/query");
-    let none = search(json!({"query": "27700"}));
+    let none = search(json!({"query": "3006"}));
     assert_eq!(none["result"]["count"], 0.0);
     assert!(
         none["result"]["note"]

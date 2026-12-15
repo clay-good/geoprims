@@ -3,7 +3,7 @@
 
 ## Method
 
-There is no arithmetic here, only lookup, so the method is the index and the matching rules. The index is generated from the EPSG dataset, v13.102 through PROJ 9.9.0, by `tools/codegen/crs_registry.py`: the four geographic systems (WGS 84, NAD83, NAD83(2011), NAD27), Web Mercator, every UTM zone on WGS 84, NAD83, and NAD83(2011), and every SPCS83 zone on NAD83 and NAD83(2011) in meters and in each foot EPSG defines for it, 624 systems in all, each with EPSG's own name, unit, and area-of-use box and tied to its UTM zone or NGS zone code. The SPCS2022 beta zones come from the NGS asset the SPCS2022 tools use, and are read only when a name or a point could match one. A code matches exactly, with or without an EPSG: prefix; a name matches when every word given is a word of the system's name or of its kind's common names (state plane, UTM, geographic); a point matches every system whose box contains it. Given both, a system must match both. Rows come most local first: State Plane 1983, State Plane 2022, UTM, Web Mercator, then geographic, by code within each, with a system whose whole name was typed placed first.
+There is no arithmetic here, only lookup, so the method is the index and the matching rules. The index is generated from the EPSG dataset, v13.102 through PROJ 9.9.0, by `tools/codegen/crs_registry.py`: the four geographic systems (WGS 84, NAD83, NAD83(2011), NAD27), Web Mercator, every UTM zone on WGS 84, NAD83, and NAD83(2011), and every SPCS83 zone on NAD83 and NAD83(2011) in meters and in each foot EPSG defines for it, and 79 national grids (British National Grid, the Irish Grid and ITM, LAEA and LCC Europe, Lambert-93 and the nine CC zones, ETRS89 UTM 32N and 33N and the four DHDN Gauss-Krüger zones, LV95 and LV03, RD, the ten Lo belts, MGA on GDA2020 and GDA94, NZTM2000, and the 19 Japanese plane rectangular systems), 703 systems in all, each with EPSG's own name, unit, and area-of-use box and tied to its UTM zone, NGS zone code, or, for a national grid, the tool that converts into it. The SPCS2022 beta zones come from the NGS asset the SPCS2022 tools use, and are read only when a name or a point could match one. A code matches exactly, with or without an EPSG: prefix; a name matches when every word given is a word of the system's name or of its kind's common names (state plane, UTM, geographic); a point matches every system whose box contains it. Given both, a system must match both. Rows come most local first: State Plane 1983, State Plane 2022, national grids, UTM, Web Mercator, then geographic, by code within each, with a system whose whole name was typed placed first.
 
 ## Equations
 
@@ -40,11 +40,12 @@ The expected list is PROJ's answer to its own spatial query, filtered to the ind
 
 ## Differential tests
 
-- `tools/vectors/gen_crs_search.py`: 24 vectors from PROJ 9.9.0's area-of-use query at eleven points (Denver, Honolulu, the Aleutians across 180°, the open Atlantic, a point on a UTM zone line, and others), EPSG codes named by projinfo, word searches, and SPCS2022 codes from the NGS bounds
+- `tools/vectors/gen_crs_search.py`: 37 vectors (3 of them superseded when the national grids joined) from PROJ 9.9.0's area-of-use query at nineteen points (Denver, Honolulu, the Aleutians across 180°, the open Atlantic, a point on a UTM zone line, London, Dublin, Paris, Amsterdam, Berlin, Bern, Johannesburg, Tokyo, Sydney, Wellington, and others), EPSG codes named by projinfo, word searches, and SPCS2022 codes from the NGS bounds
 
 ## Invariants
 
-- `core/crates/gp-geodesy/tests/crs.rs` `every_system_is_found_by_its_code_and_its_name`: each of the 624 systems is the one answer to its code and among the answers to its name
+- `core/crates/gp-geodesy/tests/crs.rs` `the_index_holds_every_national_grid_the_design_names`: all 79 national grids of add-international-grids are present, each a national grid naming a tool that exists, which the transform tool names when it refuses one
+- `core/crates/gp-geodesy/tests/crs.rs` `every_system_is_found_by_its_code_and_its_name`: each of the 703 systems is the one answer to its code and among the answers to its name
 - `core/crates/gp-geodesy/tests/crs.rs` `a_code_lookup_does_not_read_the_zone_file`: a code lookup leaves the SPCS2022 asset alone; a name search reads it
 - `core/crates/gp-geodesy/tests/crs.rs` `every_system_covers_the_middle_of_its_area`: a point at the middle of each box finds that system, across 180° too
 - `core/crates/gp-geodesy/tests/crs.rs` `the_state_plane_answers_agree_with_the_zone_lookup`: on a grid over the US, the SPCS83 zones listed are exactly the zone lookup's

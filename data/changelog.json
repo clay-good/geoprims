@@ -2,6 +2,20 @@
   "note": "User-facing changes, newest first. kind is result-change (a published result moved: every superseded golden vector must be listed here), added, fixed, or changed. A result change beyond tolerance also bumps the tool version. Rendered at /changelog/ and checked by tools/trust/changelog.test.mjs.",
   "entries": [
     {
+      "date": "2026-12-14",
+      "kind": "result-change",
+      "tools": [
+        "geodesy.crs.search",
+        "geodesy.crs.transform"
+      ],
+      "vectors": [
+        "geodesy.crs.search v006",
+        "geodesy.crs.search v007",
+        "geodesy.crs.search v019"
+      ],
+      "summary": "The coordinate system finder now lists 79 national grids, from British National Grid and MGA to the 19 Japanese plane rectangular systems, each with the tool that converts into it, ahead of UTM. A search at Paris or Sydney now also returns those countries' grids, and EPSG:27700 is found where it used to return nothing. The coordinate-system transform refuses a national grid by naming its tool."
+    },
+    {
       "date": "2026-12-13",
       "kind": "added",
       "tools": [

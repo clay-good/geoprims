@@ -21,3 +21,5 @@ geographiclib-rs = "0.2.7"
 serde_json.workspace = true
 
 [dev-dependencies]
+# Only to check that the national grids in the CRS index name tools that exist.
+gp-grids = { path = "../gp-grids" }

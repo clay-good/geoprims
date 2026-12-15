@@ -871,7 +871,10 @@ fn area_invariants() {
 #[test]
 fn volume_invariants() {
     const V: &str = "units.volume.convert";
-    linear_converter(V, &["m3", "L", "mL", "galUS", "galImp", "ft3", "yd3"]);
+    linear_converter(
+        V,
+        &["m3", "L", "mL", "galUS", "galImp", "ft3", "yd3", "ftUS3"],
+    );
     assert_eq!(conv(V, 1.0, "galUS", "L"), 3.785_411_784);
     assert_eq!(conv(V, 1.0, "galImp", "L"), 4.546_09);
     assert!(

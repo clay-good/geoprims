@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Golden vectors for survey.* by direct evaluation of the textbook formulas
-(Ghilani & Wolf, Elementary Surveying, 15th ed.; Stem 1990, NOAA Manual NOS
+(Ghilani & Wolf, Elementary Surveying, 16th ed., 2021, the edition the tools
+cite; Stem 1990, NOAA Manual NOS
 NGS 5), plus the add-survey-suite spec scenarios."""
 import json
 import math
@@ -8,8 +9,11 @@ import random
 import sys
 from pathlib import Path
 
-SRC = "Surveying formulas (Ghilani & Wolf 2018) evaluated in Python (tools/vectors/gen_survey.py)"
-VER = "15th edition (2018)"
+# Vectors published before 2026-12-14 carry "Ghilani & Wolf 2018" and "15th
+# edition (2018)"; they are frozen as published. The tools and the sources
+# ledger cite the 16th edition (2021), whose chapters keep the 15th's numbers.
+SRC = "Surveying formulas (Ghilani & Wolf 2021) evaluated in Python (tools/vectors/gen_survey.py)"
+VER = "16th edition (2021)"
 SPEC = "add-survey-suite scenarios"
 USGS_TRIG = "USGS Techniques and Methods 11-D3, section 5 example reduction table"
 USGS_TRIG_VER = "2020"
@@ -932,8 +936,8 @@ def four_point_average():
                 else:
                     cut += area * pos * pos / (4 * (pos + neg))
                     fill += area * neg * neg / (4 * (pos + neg))
-        # Feet of either kind report in international cubic feet; meters in cubic meters.
-        scale = to_m[unit_name] ** 3 / (FT ** 3 if unit_name.startswith("ft") else 1.0)
+        # Each unit reports in its own cube: ft3, ftUS3 (since 2026-12-14; before, ft3), or m3.
+        scale = 1.0
         return {"result.cut_volume.value": cut * scale, "result.fill_volume.value": fill * scale,
                 "result.net_volume.value": (cut - fill) * scale,
                 "result.net_cubic_yards.value": (cut - fill) * to_m[unit_name] ** 3 / (3 * FT) ** 3}
@@ -2296,7 +2300,11 @@ def spiral():
         whole = tot // 10000
         return f"{whole}+{(tot - whole * 10000) / 100:05.2f}"
 
-    for i, (Ls, R, dd, pi) in enumerate([(200.0, 1000.0, 40.0, 5000.0), (150.0, 800.0, 30.0, 2345.67), (300.0, 1500.0, 55.0, 10000.0), (100.0, 2000.0, 12.0, 750.0)], 1):
+    # Ids 1-4 span spiral angles of 1.4° to 5.7°; ids 7-11 (2026-12-14) carry
+    # the series out to 10°, 15°, 20°, 25°, and just under the 30° limit.
+    for i, (Ls, R, dd, pi) in [(1, (200.0, 1000.0, 40.0, 5000.0)), (2, (150.0, 800.0, 30.0, 2345.67)), (3, (300.0, 1500.0, 55.0, 10000.0)), (4, (100.0, 2000.0, 12.0, 750.0)),
+                               (7, (300.0, 859.4, 35.0, 12000.0)), (8, (500.0, 954.9, 50.0, 25000.0)), (9, (600.0, 859.4, 60.0, 8000.0)),
+                               (10, (800.0, 916.7, 70.0, 31415.93)), (11, (1000.0, 955.0, 75.0, 50000.0))]:
         th = Ls / (2 * R)
         X, Y = fresnel(Ls, R, Ls)
         p, k = Y - R * (1 - math.cos(th)), X - R * math.sin(th)
@@ -2308,12 +2316,19 @@ def spiral():
                "result.arc_length.value": arc, "result.ts_station": fmt(ts), "result.st_station": fmt(ts + 2 * Ls + arc)}
         src, ver = (SPEC, "2026") if i == 1 else (SRC, VER)
         v = vec(i, {"spiral_length": f"{Ls} ft", "radius": f"{R} ft", "delta": f"{dd} deg", "pi_station": fmt(pi)}, exp, src, ver)
-        # The spec asks for 0.001 of the unit; the series is held to a millionth.
+        # The spec asks for 0.001 of the unit; the series is held to a millionth
+        # up to 20°. Its truncation grows as θ⁸: measured against Simpson's rule,
+        # 1.5e-6 ft at 25° on 800 ft and 8.2e-6 ft at 30° on 1,000 ft.
+        tight = math.degrees(th) <= 20.5
         for key in ("result.x.value", "result.y.value", "result.p.value", "result.k.value", "result.total_tangent.value"):
-            v["tolerance"][key] = {"rel": 0.0, "abs": 1e-6}
+            v["tolerance"][key] = {"rel": 0.0, "abs": 1e-6 if tight else 2e-5}
         out.append(v)
     out.append(vec(5, {"spiral_length": "200 ft", "radius": "100 ft", "delta": "40 deg", "pi_station": "50+00"}, {"ok": False, "error.code": "INVALID_INPUT"}))
     out.append(vec(6, {"spiral_length": "200 ft", "radius": "1000 ft", "delta": "10 deg", "pi_station": "50+00"}, {"ok": False, "error.code": "INVALID_INPUT"}))
+    # The 30° limit itself: 30.01° and 31.8° are refused even with room for the arc.
+    out.append(vec(12, {"spiral_length": "1000 ft", "radius": "954.6 ft", "delta": "75 deg", "pi_station": "500+00"}, {"ok": False, "error.code": "INVALID_INPUT", "error.field": "/spiral_length"}))
+    out.append(vec(13, {"spiral_length": "1000 m", "radius": "900 m", "delta": "100 deg", "pi_station": "5+000"}, {"ok": False, "error.code": "INVALID_INPUT", "error.field": "/spiral_length"}))
+    out.sort(key=lambda v: v["id"])
     return out
 
 
@@ -2809,7 +2824,7 @@ def deed_plot():
         twice = sum(pts[k][1] * pts[(k + 1) % len(pts)][0] - pts[(k + 1) % len(pts)][1] * pts[k][0] for k in range(len(pts)))
         rows = [{"direction": b, "distance": f"{d} ftUS"} for b, d in legs]
         out.append(lvec(i, {"calls": rows}, {"result.misclosure.value": math.hypot(n, e), "result.area.value": abs(twice) / 2,
-                                             "result.total_length.value": float(total)}, ver="Ghilani and Wolf, 15th ed. (2018)"))
+                                             "result.total_length.value": float(total)}, ver="Ghilani and Wolf, 16th ed. (2021)"))
     # University of Memphis CIVL 1112 (traverse and area by DMD): the five courses in international feet, compass-balanced,
     # close 0.182 ft (1:5,175, shown to two figures) and enclose 36,320 ft2 = 0.834 acre.
     memphis = [("S 6-15 W", 189.53), ("S 29-38 E", 175.18), ("N 81-18 W", 197.78), ("N 12-24 W", 142.39), ("N 42-59 E", 234.58)]

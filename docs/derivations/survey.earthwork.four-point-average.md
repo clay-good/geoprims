@@ -15,7 +15,7 @@ For a cell of area A with corner depths h₁ to h₄, P the sum of its positive 
 
 ## Symbols and units
 
-Elevations and the cell size share one length unit. A grid in feet of either kind reports cubic feet, and a grid in meters cubic meters; the net is also given in cubic yards. Balance points are distances east and south of the grid's first point.
+Elevations and the cell size share one length unit. A grid in international feet reports cubic feet, one in US survey feet cubic US survey feet, and a grid in meters cubic meters; the net is also given in cubic yards. Balance points are distances east and south of the grid's first point.
 
 ## Domain
 

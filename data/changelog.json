@@ -5,6 +5,55 @@
       "date": "2026-12-14",
       "kind": "fixed",
       "tools": [
+        "drone.mission.survey-grid",
+        "drone.mission.crosshatch",
+        "drone.photogrammetry.image-count"
+      ],
+      "vectors": [],
+      "summary": "Grid missions refuse a photo spacing over 10 km. At a spacing like 1e12 m the extra photos past each line end lay so far out that the core could not place them on the path, and the tool crashed instead of answering. A photo spacing under 0.1 m is now reported against the photo spacing, not the line spacing."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "fixed",
+      "tools": [
+        "drone.mission.terrain-following"
+      ],
+      "vectors": [],
+      "summary": "Terrain-following heights above takeoff now refuse a takeoff elevation outside -500 to 9,000 m above sea level, the range the waypoints' ground elevations are already held to. Any finite number had been accepted, so a typo like 16,000 m for 1,600 m gave heights far below the ground without a word."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "result-change",
+      "tools": [
+        "survey.earthwork.solid-volume",
+        "survey.earthwork.stockpile",
+        "survey.earthwork.borrow-pit",
+        "survey.earthwork.four-point-average"
+      ],
+      "vectors": [
+        "survey.earthwork.four-point-average v002",
+        "survey.earthwork.four-point-average v005",
+        "survey.earthwork.four-point-average v008",
+        "survey.earthwork.four-point-average v011",
+        "survey.earthwork.four-point-average v014",
+        "survey.earthwork.four-point-average v017",
+        "survey.earthwork.four-point-average v020"
+      ],
+      "summary": "Volumes worked in US survey feet are now reported in cubic US survey feet, and the stockpile's base area in square US survey feet. They had been converted to international cubic feet, so a survey-foot job showed its volume in a different foot from its lengths, about 6 parts per million apart. Cubic yards are unchanged. A prism whose area and height are in different kinds of foot is now refused, as mixed lengths already were."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "added",
+      "tools": [
+        "units.volume.convert"
+      ],
+      "vectors": [],
+      "summary": "The volume converter offers cubic US survey feet (ftUS3), exactly (1200/3937)³ m³, for legacy survey-foot volumes."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "fixed",
+      "tools": [
         "navigation.tide.predict"
       ],
       "vectors": [],

@@ -23,7 +23,7 @@ W is the area's width across the lines and L is a line's length over the area, b
 
 ## Domain
 
-An area of at least 3 corners between 85° S and 85° N, within 50 km of its center. Line spacing of at least 0.5 m and photo spacing of at least 0.1 m. No more than 5,000 lines. Overshoot of up to 10 km. Holes (ring 1, 2, and so on) cut the lines, and each piece of a line takes its own photos, but only the survey grid routes the turns around them.
+An area of at least 3 corners between 85° S and 85° N, within 50 km of its center. Line spacing of at least 0.5 m and photo spacing from 0.1 m to 10 km. No more than 5,000 lines. Overshoot of up to 10 km. Holes (ring 1, 2, and so on) cut the lines, and each piece of a line takes its own photos, but only the survey grid routes the turns around them.
 
 ## Approximations
 

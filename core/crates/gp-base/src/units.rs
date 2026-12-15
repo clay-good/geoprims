@@ -393,6 +393,13 @@ pub static UNITS: &[Unit] = &[
         ex(9144 * 9144 * 9144, 1_000_000_000_000),
         &["yd³", "cu-yd", "CY"],
     ),
+    // Cubic US survey feet, for volumes worked in US survey feet (legacy records).
+    u(
+        "ftUS3",
+        Q::Volume,
+        ex(1_728_000_000, 61_023_377_953),
+        &["usft3", "cu-ftUS"],
+    ),
     // Mass (base kg)
     u("kg", Q::Mass, ex(1, 1), &["kilogram", "kilograms"]),
     u("g", Q::Mass, ex(1, 1000), &["gram", "grams"]),

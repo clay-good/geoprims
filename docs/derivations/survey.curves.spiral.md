@@ -26,7 +26,7 @@ The spiral length and radius must be positive. Δ must exceed 2θs and stay unde
 
 ## Approximations
 
-X and Y come from a four-term series, not the exact Fresnel integrals. The tool states the series is good to far better than 0.001 of the unit up to 30°; the vectors below check it against numerical integration only for spiral angles up to 5.7°. Both spirals are the same length. Deflections are listed for the entry spiral only.
+X and Y come from a four-term series, not the exact Fresnel integrals. The series' truncation grows with the eighth power of the spiral angle. Against numerical integration it is under 1e-6 of the unit up to 20° (2e-7 ft at 20° on a 600 ft spiral), 1.5e-6 ft at 25° on 800 ft, and 8.2e-6 ft at 30° on 1,000 ft, far inside the 0.001 of the unit the tool states. Both spirals are the same length. Deflections are listed for the entry spiral only.
 
 ## Worked example
 
@@ -43,10 +43,11 @@ X and Y come from a four-term series, not the exact Fresnel integrals. The tool 
 
 ## Differential tests
 
-- `tools/vectors/gen_survey.py` with its spiral function: integrates the clothoid's Fresnel integrals by Simpson's rule over 20,000 intervals, instead of the core's series, for four curves with spiral angles from 1.4° to 5.7°. X, Y, p, k, and Ts must agree within 1e-6 of the unit.
-- `core/vectors/survey.curves.spiral.jsonl`: 6 vectors. v001 is the scenario and v002 to v004 the other three curves. v005 (Ls 200 ft on R 100 ft) and v006 (Δ 10° with θs 5.7°) are both refused because Δ does not exceed 2θs. No vector reaches the 30° refusal.
+- `tools/vectors/gen_survey.py` with its spiral function: integrates the clothoid's Fresnel integrals by Simpson's rule over 20,000 intervals, instead of the core's series, for nine curves with spiral angles from 1.4° to 29.998°. X, Y, p, k, and Ts must agree within 1e-6 of the unit up to 20°, and within 2e-5 of the unit at 25° and 30°, where the series' own truncation is measured above.
+- `core/vectors/survey.curves.spiral.jsonl`: 13 vectors. v001 is the scenario and v002 to v004 the other three curves. v005 (Ls 200 ft on R 100 ft) and v006 (Δ 10° with θs 5.7°) are both refused because Δ does not exceed 2θs. v007 to v011 (added 2026-12-14) carry the spiral angle to 10°, 15°, 20°, 25°, and 29.998°. v012 (θs 30.01°) and v013 (θs 31.8°) leave room for the arc and are refused at the spiral length for the 30° limit.
 
 ## Invariants
 
 - `core/crates/gp-survey/tests/spiral_plan.rs` `the_layout_closes_and_meets_both_tangents`: for four curves up to Δ 120°, the plan runs TS, SC, CS, ST in order; each spiral step is Ls/24 long within 0.1% and the arc steps are equal; the ST lies the total tangent from the PI on the ahead tangent at Δ; the SC point equals the reported X and Y.
+- `core/crates/gp-survey/tests/hardening.rs` `spirals_refuse_angles_over_thirty_degrees`: both spiral tools accept θs 29.998° and refuse 30.01° at the spiral length, naming the 30° limit.
 - `core/crates/gp-survey/tests/survey.rs` `named_curve_operations_match_their_general_tools`: `survey.curves.spiral-curve-spiral` gives the same stations, total tangent, arc, and spiral angle as this tool, and the arc is R·(Δ − 2θs).

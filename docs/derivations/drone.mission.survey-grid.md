@@ -19,7 +19,7 @@ S line spacing and B photo spacing (air base), in meters or feet; F_across and F
 
 ## Domain
 
-A simple polygon of at least three corners, positive spacings of at least 0.5 m, and holes inside the area. More than 2,000 photo points are counted in full, but only the first 2,000 are drawn, with OUTPUT_TRUNCATED.
+A simple polygon of at least three corners, a line spacing of at least 0.5 m, a photo spacing from 0.1 m to 10 km, and holes inside the area. More than 2,000 photo points are counted in full, but only the first 2,000 are drawn, with OUTPUT_TRUNCATED.
 
 ## Approximations
 

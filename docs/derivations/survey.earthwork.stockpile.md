@@ -16,7 +16,7 @@ A shot stockpile has a toe outline and points on its surface. The tool fits a fl
 
 ## Symbols and units
 
-x easting, y northing, z elevation. All coordinates share one length unit. The volume and base area are reported in cubic and square feet when that unit is a foot and in cubic and square meters otherwise; the volume is also given in cubic yards.
+x easting, y northing, z elevation. All coordinates share one length unit. The volume and base area are reported in cubic and square feet when that unit is the international foot, in cubic and square US survey feet when it is the US survey foot, and in cubic and square meters otherwise; the volume is also given in cubic yards.
 
 ## Domain
 

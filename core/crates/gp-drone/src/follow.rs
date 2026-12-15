@@ -81,6 +81,7 @@ const OUT_ROW: &[Field] = &[
 
 pub static TERRAIN_FOLLOWING: ToolDef = ToolDef {
     id: "drone.mission.terrain-following",
+    version: "1.0.1",
     title: "Terrain-following waypoint heights",
     summary: "Waypoint heights that hold a set height over the ground: the ground elevation from your DEM at each waypoint, plus the height and a clearance margin, written above sea level, above takeoff, or above the ellipsoid.",
     aliases: &[
@@ -157,7 +158,7 @@ pub static TERRAIN_FOLLOWING: ToolDef = ToolDef {
         len(
             "takeoff_elevation",
             "Takeoff elevation",
-            "Above sea level, like 1,600 m; needed to write heights above takeoff",
+            "Above sea level, from -500 to 9,000 m, like 1,600 m; needed to write heights above takeoff",
         ),
     ],
     outputs: &[
@@ -335,6 +336,12 @@ fn run_terrain_following(ctx: &mut Ctx) -> Result<Json, ToolError> {
                 ));
             };
             let t = t.to(m);
+            if !(-500.0..=9_000.0).contains(&t) {
+                return Err(ToolError::invalid(
+                    "/takeoff_elevation",
+                    "A takeoff elevation must be from -500 to 9,000 m above sea level, like 1,600 m.",
+                ));
+            }
             (
                 vec![-t; pts.len()],
                 format!("above the takeoff point at {} m", num(t, 1)),

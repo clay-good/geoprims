@@ -19,3 +19,18 @@ export const substantive = (html) =>
     .replace(/((?:&quot;|")buildHash(?:&quot;|")\s*:\s*(?:\[0,\s*)?(?:&quot;|"))[0-9a-f]{8,64}/g, '$1');
 
 export const contentHash = (html) => createHash('sha256').update(substantive(html)).digest('hex').slice(0, 16);
+
+/**
+ * The next ledger: a page keeps its entry while its hash holds, and a page
+ * that is new or whose words changed is dated `today`. `pages` is
+ * [{ path, html }]; pages no longer built drop out.
+ */
+export function nextLedger(pages, ledger, today) {
+  const next = {};
+  for (const p of pages) {
+    const hash = contentHash(p.html);
+    const prev = ledger[p.path];
+    next[p.path] = prev && prev.hash === hash ? prev : { hash, lastmod: today };
+  }
+  return Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));
+}

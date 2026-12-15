@@ -7,7 +7,7 @@
 // hash of each page's <main> content, so it changes only when the content does.
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { contentHash } from './lastmod.mjs';
+import { nextLedger } from './lastmod.mjs';
 import { buildDate } from '../src/lib/build-date.mjs';
 
 const web = new URL('..', import.meta.url).pathname;
@@ -139,13 +139,7 @@ const pages = htmlFiles(dist)
   });
 
 const ledger = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, 'utf8')) : {};
-const nextLedger = {};
-for (const p of pages) {
-  const hash = contentHash(p.html);
-  const prev = ledger[p.path];
-  nextLedger[p.path] = prev && prev.hash === hash ? prev : { hash, lastmod: today };
-}
-const sorted = Object.fromEntries(Object.entries(nextLedger).sort(([a], [b]) => a.localeCompare(b)));
+const sorted = nextLedger(pages, ledger, today);
 mkdirSync(join(root, 'data/seo'), { recursive: true });
 writeFileSync(LEDGER, JSON.stringify(sorted, null, 2) + '\n');
 

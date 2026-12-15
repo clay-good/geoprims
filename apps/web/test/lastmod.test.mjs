@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { contentHash, substantive } from '../scripts/lastmod.mjs';
+import { contentHash, nextLedger, substantive } from '../scripts/lastmod.mjs';
 
 const web = new URL('..', import.meta.url).pathname;
 const dist = join(web, 'dist');
@@ -55,4 +55,28 @@ test('every page in the ledger is an indexable page of this build', () => {
     assert.match(entry.lastmod, /^\d{4}-\d{2}-\d{2}$/, path);
     assert.equal(entry.hash, contentHash(page(path)), `${path} is stale: rebuild and commit data/seo/lastmod.json`);
   }
+});
+
+test('a deploy that changes only the site footer moves no tool page\'s lastmod', () => {
+  // search-pages, "Unchanged page keeps lastmod": every tool page of this
+  // build, with its footer rewritten, run through the ledger update the build
+  // uses, on a later day.
+  const ledger = JSON.parse(readFileSync(join(web, '../../data/seo/lastmod.json'), 'utf8'));
+  const catalog = JSON.parse(readFileSync(join(web, '../../dist/catalog/v1.json'), 'utf8'));
+  const routes = catalog.tools.map((t) => `/${t.id.split('.').join('/')}/`).filter((r) => r in ledger);
+  assert.ok(routes.length >= catalog.tools.length * 0.9, `${routes.length} of ${catalog.tools.length} tool pages are in the ledger`);
+  const footerOnly = routes.map((path) => {
+    const html = page(path);
+    const changed = html.replace(/(<footer class="site"[^>]*>)[\s\S]*?(<\/footer>)/, '$1<p>A new footer line, <a href="/new/">and a new link</a>.</p>$2');
+    assert.notEqual(changed, html, `${path}: the footer was really rewritten`);
+    return { path, html: changed };
+  });
+  const next = nextLedger(footerOnly, ledger, '2099-01-01');
+  const moved = routes.filter((path) => next[path].lastmod !== ledger[path].lastmod);
+  assert.deepEqual(moved, []);
+
+  // And the rule is not vacuous: the same update dates a page whose answer changed.
+  const [first] = footerOnly;
+  const edited = nextLedger([{ path: first.path, html: first.html.replace('</main>', '<p>New words.</p></main>') }], ledger, '2099-01-01');
+  assert.equal(edited[first.path].lastmod, '2099-01-01');
 });

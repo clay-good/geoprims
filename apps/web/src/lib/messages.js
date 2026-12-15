@@ -24,14 +24,20 @@ export function assetMessage(error, registry, online = true) {
   const size = packBytes == null ? null : packBytes < 1_000_000
     ? `${Math.round(packBytes / 1_000)} KB`
     : `${(packBytes / 1_000_000).toFixed(1)} MB`;
-  if (entry?.id === 'tz-boundaries') {
+  // An optional pack is not saved by the first visit: the reader downloads
+  // it from the offline page, so say which pack holds the data and link it.
+  if (entry?.offlinePack && entry.loadPolicy === 'on-demand') {
+    const manual = entry.id === 'tz-boundaries';
+    // The pack by the short name its title leads with: "OSTN15 and OSGM15",
+    // not the whole subtitle, and never a grid's file name in parentheses.
+    const pack = name.split(': ')[0].replace(/\s*\([^)]*\)/g, '');
     return {
       message: online
         ? `This needs the ${name}, which is still downloading or was cleared from this device.`
-        : `This needs the ${name}, which is not available offline on this device.`,
-      hint: `${online ? 'Download' : 'Reconnect to download'} the ${size} optional pack, or enter an IANA zone or UTC offset manually.`,
-      packHref: '/offline/#tz-boundaries',
-      manualHref: '/time/scale/utc-offset/',
+        : `This needs the ${pack} offline pack, which is not on this device.`,
+      hint: `${online ? 'Download' : 'Reconnect to download'} the ${size} optional pack${manual ? ', or enter an IANA zone or UTC offset manually' : ' to keep it on this device'}.`,
+      packHref: `/offline/#${entry.id}`,
+      ...(manual ? { manualHref: '/time/scale/utc-offset/' } : {}),
     };
   }
   return {

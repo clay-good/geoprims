@@ -58,3 +58,28 @@ test('a missing data file is named, and the reader is told what to do', async ()
   assert.equal(boundary.packHref, '/offline/#tz-boundaries');
   assert.equal(boundary.manualHref, '/time/scale/utc-offset/');
 });
+
+test('offline, data from an optional pack names that pack and links it', async () => {
+  // web/offline-pwa "Missing asset offline", as far as it reaches without
+  // EGM2008: a grid that lives in an optional pack is not saved by the first
+  // visit, so "connect once" would be wrong. Every optional pack the registry
+  // ships is checked, and the /offline/ page must carry the anchor linked.
+  const { assetMessage } = await import('../src/lib/messages.js');
+  const registry = JSON.parse(readFileSync(join(web, 'dist/assets/registry.json'), 'utf8'));
+  const offlinePage = readFileSync(join(web, 'dist/offline/index.html'), 'utf8');
+  const packs = registry.assets.filter((a) => a.loadPolicy === 'on-demand' && a.offlinePack);
+  assert.ok(packs.length >= 10, `${packs.length} optional packs`);
+  for (const pack of packs) {
+    const error = { code: 'ASSET_UNAVAILABLE', asset: { id: pack.id, version: pack.version } };
+    const offline = assetMessage(error, registry, false);
+    const short = pack.title.split(': ')[0].replace(/\s*\([^)]*\)/g, '');
+    assert.equal(offline.message, `This needs the ${short} offline pack, which is not on this device.`, pack.id);
+    assert.ok(pack.title.startsWith(short.slice(0, 8)), `${pack.id}: the short name is how its /offline/ heading begins`);
+    assert.doesNotMatch(offline.message, /\(|: /, `${pack.id}: no subtitle or file name`);
+    assert.match(offline.hint, /^Reconnect to download the \d+(\.\d)? (KB|MB) optional pack/, pack.id);
+    assert.doesNotMatch(offline.hint, /first visit/, `${pack.id}: the first visit does not save an optional pack`);
+    assert.equal(offline.packHref, `/offline/#${pack.id}`);
+    assert.ok(offlinePage.includes(`id="${pack.id}"`), `${pack.id}: /offline/ has the section the hint links`);
+    assert.match(assetMessage(error, registry, true).hint, /^Download the /, `${pack.id} online`);
+  }
+});

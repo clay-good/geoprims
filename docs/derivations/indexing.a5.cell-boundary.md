@@ -3,7 +3,7 @@
 
 ## Method
 
-A5 0.10.1 decodes the 64-bit index, reconstructs its pentagon on the dodecahedron face, splits each face edge before projection, and maps the vertices back through the inverse equal-area and authalic projections. The ring is counterclockwise and closed.
+A5 1.0.0 decodes the 64-bit index, reconstructs its pentagon on the dodecahedron face, splits each face edge before projection, and maps the vertices back through the inverse equal-area and authalic projections. The ring is counterclockwise and closed.
 
 ## Equations
 
@@ -25,20 +25,20 @@ The returned polyline samples curved spherical edges. Low-resolution cells recei
 
 - sourcePublisher: A5 project
 - sourceTitle: A5 index encoding example
-- sourceEdition: a5-js 0.10.1
-- sourceLocator: cellToBoundary(0x63611a8000000000)
-- independent: no (canonical a5-js cross-language reference; the tool remains experimental)
-- inputs: cell 63611a8000000000
-- outputs: 6-point closed boundary centered near 51.511842922° N, 0.159718399° W
+- sourceEdition: a5-js 1.0.0
+- sourceLocator: cellToBoundary(0x6397248000000000), in a5-js, the A5 project's TypeScript implementation and the reference the format is defined by, a separate code base from the a5-rs port the core runs
+- independent: yes
+- inputs: cell 6397248000000000
+- outputs: 6-point closed boundary centered near 51.51184292° N, 0.15971840° W
 - tolerance: 1e-9° per vertex
-- verifiedBy: automated differential test
-- verifiedOn: 2026-10-12
+- verifiedBy: golden vectors and the a5-js differential fixture, run by the core on every build
+- verifiedOn: 2026-12-14
 
 ## Differential tests
 
-- `core/crates/gp-indexing/tests/a5_parity.rs`: every vertex of 120 boundaries matches a5-js 0.10.1 within 1e-9°, including low-resolution densification, poles, and the antimeridian.
+- `tools/vectors/gen_a5_vectors.mjs`: golden vectors for the three A5 tools from a5-js 1.0.0, never from the core; the five published under 0.10.1 are kept and superseded where 1.0 moved them.
+- `core/crates/gp-indexing/tests/a5_parity.rs`: every vertex of 120 boundaries matches a5-js 1.0.0 within 1e-9°, including low-resolution densification, poles, and the antimeridian.
 
 ## Invariants
 
-- The first and last boundary points are equal.
-- The center decodes from the same cell and the area is positive.
+- `core/crates/gp-indexing/tests/a5_invariants.rs` `a5_invariants`: every ring is closed and has at least six points, the center and area match the indexing tool's, and the area is positive and the same for every cell at a resolution.

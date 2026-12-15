@@ -186,7 +186,13 @@ pub static LAT_LNG_TO_CELL: ToolDef = ToolDef {
     stability: gp_base::tool::Stability::Stable,
     title: "H3 cell for a point",
     summary: "The H3 cell containing a latitude and longitude at resolution 0 to 15 (latLngToCell), with the cell's center and area.",
-    aliases: &["latLngToCell", "H3 index calculator", "lat long to H3"],
+    aliases: &[
+        "latLngToCell",
+        "H3 index calculator",
+        "lat long to H3",
+        "Uber H3",
+        "hexbin",
+    ],
     keywords: &[
         "H3",
         "hexagon",

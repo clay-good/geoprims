@@ -322,6 +322,10 @@
       "severity": "accuracy",
       "message": "Planar math was applied to geographic coordinates."
     },
+    "PROFILE_NO_DATA": {
+      "severity": "accuracy",
+      "message": "Part of the path crosses cells with no data; those samples have no elevation and the totals leave them out."
+    },
     "POLAR_MOON": {
       "severity": "info",
       "message": "The moon does not rise or set on this date at this place: it stays up, stays down, or its daily retardation skips the event."

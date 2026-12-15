@@ -10,10 +10,11 @@ const root = new URL('../..', import.meta.url).pathname;
 const catalog = JSON.parse(readFileSync(join(root, 'dist/catalog/v1.json'), 'utf8'));
 const byId = new Map(catalog.tools.map((tool) => [tool.id, tool]));
 
-// Built so far. Still to come: elevation, elevation-hae, profile, and
-// sampling (hosted DEM); viewshed (worker); and dem-info, which describes a
-// raster file's metadata.
-const TERRAIN_BUILT = 'slope aspect hillshade contours line-of-sight fresnel-terrain dem-stats roughness-tri tpi curvature dem-difference-volume highest-point';
+// Built so far. Still to come: elevation, elevation-hae, and sampling
+// (hosted DEM); viewshed (worker); and dem-info, which describes a raster
+// file's metadata. The profile reads a grid the reader enters until the
+// hosted tiles exist.
+const TERRAIN_BUILT = 'slope aspect hillshade contours line-of-sight fresnel-terrain dem-stats roughness-tri tpi curvature dem-difference-volume highest-point profile';
 
 test('the built operations of the terrain row are addressable by their inventory names', () => {
   const missing = TERRAIN_BUILT.split(' ').filter((name) => !byId.has(`raster.terrain.${name}`));

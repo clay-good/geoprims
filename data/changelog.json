@@ -109,6 +109,52 @@
       "summary": "The leveling network adjustment and the distance-distance intersection are now stable. The leveling tool reproduces Example 12.1 of Ghilani and Wolf's Adjustment Computations (4th edition) to the 0.1 mm printed; the intersection reproduces the starting point of that book's Example 14.2 within the 0.03 ft its whole-second azimuth allows. Their answers do not change."
     },
     {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "raster.hydrology.fill",
+        "raster.hydrology.flow-direction",
+        "raster.hydrology.flow-accumulation",
+        "raster.hydrology.streams"
+      ],
+      "vectors": [],
+      "summary": "Four hydrology tools are now stable: filling pits, D8 and D-infinity flow direction, flow accumulation, and stream networks. Each now has a worked example from WhiteboxTools 2.4.0, an independent program: filling agrees with it and with RichDEM cell for cell, D8 directions agree except at exact ties, D8 accumulation agrees exactly, and the stream network on a Copernicus GLO-30 crop has the same channel cells and links. Their answers do not change. The watershed and longest-flow-path tools stay experimental until they are checked against WhiteboxTools as well."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "added",
+      "tools": [
+        "raster.terrain.profile"
+      ],
+      "vectors": [],
+      "summary": "New experimental tool: the ground along a path across a grid of elevations you enter, read at least once per cell, with the lowest and highest points, the total climb and drop, and the steepest grade, and the Earth's bulge on request for drawing sight lines. On a geographic grid the path follows geodesics. A 10 km path on a 30 m grid is read at 335 points, and 24 test profiles agree with GeographicLib and GDAL's gdallocationinfo."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "result-change",
+      "tools": [
+        "indexing.a5.lon-lat-to-cell",
+        "indexing.a5.cell-boundary",
+        "indexing.a5.hierarchy"
+      ],
+      "vectors": [
+        "indexing.a5.lon-lat-to-cell v001",
+        "indexing.a5.lon-lat-to-cell v003",
+        "indexing.a5.lon-lat-to-cell v005",
+        "indexing.a5.cell-boundary v001",
+        "indexing.a5.cell-boundary v002",
+        "indexing.a5.cell-boundary v003",
+        "indexing.a5.cell-boundary v004",
+        "indexing.a5.cell-boundary v005",
+        "indexing.a5.hierarchy v001",
+        "indexing.a5.hierarchy v002",
+        "indexing.a5.hierarchy v003",
+        "indexing.a5.hierarchy v004",
+        "indexing.a5.hierarchy v005"
+      ],
+      "summary": "The A5 tools now follow A5 1.0.0, the first release whose index encoding is declared stable, and are no longer experimental. 1.0 changed the encoding, so the same point has a new index: London at resolution 10 was 63611a8000000000 and is now 6397248000000000, and an index made before 1.0 now names a different cell. Make stored A5 indexes again from their points. Centers, areas, boundaries, parents, and children match a5-js 1.0.0 on 120 cases at every resolution, and each tool has 20 or more golden vectors from it."
+    },
+    {
       "date": "2026-12-13",
       "kind": "added",
       "tools": [

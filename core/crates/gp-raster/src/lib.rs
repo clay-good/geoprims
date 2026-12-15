@@ -7,6 +7,7 @@ pub mod geotiff;
 pub mod hydrology;
 pub mod indices;
 pub mod processing;
+pub mod profile;
 pub mod scaling;
 pub mod sightline;
 pub mod terrain;
@@ -52,6 +53,7 @@ pub static TOOLS: &[&gp_base::tool::ToolDef] = &[
     &demgrid::DEM_DIFFERENCE_VOLUME,
     &sightline::LINE_OF_SIGHT,
     &sightline::FRESNEL_TERRAIN,
+    &profile::PROFILE,
 ];
 
 gp_base::export_module!("raster", REGISTRY);

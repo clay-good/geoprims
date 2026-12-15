@@ -31,15 +31,15 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:cargo/a5@0.10.1",
+      "bom-ref": "pkg:cargo/a5@1.0.0",
       "name": "a5",
-      "version": "0.10.1",
+      "version": "1.0.0",
       "licenses": [
         {
           "expression": "Apache-2.0"
         }
       ],
-      "purl": "pkg:cargo/a5@0.10.1",
+      "purl": "pkg:cargo/a5@1.0.0",
       "scope": "required",
       "properties": [
         {

@@ -33,18 +33,18 @@ D8's count is exact for its own rule but the rule itself is a staircase: a hills
 
 ## Worked example
 
-- sourcePublisher: geoprims
-- sourceTitle: A 10 by 10 ramp falling to the east
-- sourceEdition: add-raster-hydrology, raster/hydrology, the East ramp accumulation scenario
-- sourceLocator: The spec's own scenario: each row reads 1, 2, 3 … 10 from west to east, counting the cell itself, which is the reference behaviour the change names
-- independent: no for this example, which is the specification's scenario rather than a published one. What stands in for it is the differential test below: a second implementation, which walks each cell's water downhill one step at a time instead of sweeping in topological order, agrees with the core on every one of the 19 vectors, including the whole accumulation grid on eight of them.
-- inputs: the ramp, cell size 30 m, method d8
-- outputs: at most 10 cells drain through one cell, which is 9,000 m², at row 1 column 10
+- sourcePublisher: John Lindsay (WhiteboxTools)
+- sourceTitle: WhiteboxTools D8FlowAccumulation
+- sourceEdition: WhiteboxTools 2.4.0, built from the source `verify/Dockerfile` pins
+- sourceLocator: the first of the 150 tie-free windows in core/crates/gp-raster/tests/data/hydrology_d8_whitebox.json, 5 by 19 cells of 10 m, counted in cells (--out_type=cells)
+- independent: yes
+- inputs: the 5 by 19 window, cell size 10 m, method d8
+- outputs: at most 95 cells drain through one cell, 9,500 m², at row 1 column 19, as D8FlowAccumulation counts; golden vector v020
 - tolerance: exact on the counts, 1e-9 on the area
-- verifiedBy: golden vectors v001 and v002 and `core/crates/gp-raster/tests/hydrology.rs` `flow_accumulation_scenarios`
-- verifiedOn: 2026-11-06
+- verifiedBy: golden vector v020 and `core/crates/gp-raster/tests/hydrology_oracles.rs`, which compares every cell of all 150 windows on every build
+- verifiedOn: 2026-12-14
 
-D8 accumulation also agrees exactly with WhiteboxTools 2.4.0 `D8FlowAccumulation` on 150 seeded windows (see Differential tests). The windows are seeded here rather than published, so this example still counts as the specification's own.
+The specification's own East ramp scenario (each row 1 to 10) is golden vectors v001 and v002 and `core/crates/gp-raster/tests/hydrology.rs` `flow_accumulation_scenarios`.
 
 ## Differential tests
 

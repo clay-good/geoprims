@@ -31,18 +31,18 @@ D8 commits a whole cell's water to one of eight directions, so on a hillslope th
 
 ## Worked example
 
-- sourcePublisher: geoprims
-- sourceTitle: A 10 by 10 ramp falling to the east
-- sourceEdition: add-raster-hydrology, raster/hydrology, the Ramp and Encoding-option scenarios
-- sourceLocator: The spec's own scenarios: every cell of an east-falling ramp points east, which is 1 in the ESRI table and 2 in the WhiteboxTools table, and the D-infinity angle is 0 radians
-- independent: no for this example, which is the specification's scenario rather than a published one. What stands in for it is the differential test below: a second implementation of both published rules, written in Python from the papers, agrees with the core on every one of the 22 vectors, including the whole pointer grid on nine of them.
-- inputs: the ramp, cell size 30 m, method d8, encoding esri
-- outputs: 90 cells with a direction, every one 1 (east); the 10 cells of the east column drain out of the window; steepest descent 0.0333…
-- tolerance: exact on the codes and counts, 1e-9 on the slope
-- verifiedBy: golden vectors v001 to v004 and `core/crates/gp-raster/tests/hydrology.rs` `flow_direction_scenarios`
-- verifiedOn: 2026-11-06
+- sourcePublisher: John Lindsay (WhiteboxTools)
+- sourceTitle: WhiteboxTools D8Pointer
+- sourceEdition: WhiteboxTools 2.4.0, built from the source `verify/Dockerfile` pins
+- sourceLocator: the first of the 1,000 windows in core/crates/gp-raster/tests/data/hydrology_d8_whitebox.json, a 4 by 7 grid of 10 m cells rounded to 0.1 m, read from a Float64 GeoTIFF
+- independent: yes
+- inputs: the 4 by 7 window, cell size 10 m, method d8, encoding whitebox
+- outputs: the rows 2 2 2 2 2 2 0 / 128 128 1 1 1 1 128 / 128 1 1 128 1 1 128 / 1 1 1 1 1 128 128 in WhiteboxTools' own codes, identical to D8Pointer's
+- tolerance: exact on every code
+- verifiedBy: `core/crates/gp-raster/tests/hydrology_oracles.rs`, which runs all 1,000 windows on every build and proves every cell that differs an exact tie
+- verifiedOn: 2026-12-14
 
-D8 also agrees with WhiteboxTools 2.4.0 `D8Pointer` on 1,000 seeded windows, except at exact ties (see Differential tests). The windows are seeded here rather than published, so this example still counts as the specification's own.
+The specification's own Ramp and Encoding-option scenarios are golden vectors v001 to v004 and `core/crates/gp-raster/tests/hydrology.rs` `flow_direction_scenarios`.
 
 ## Differential tests
 

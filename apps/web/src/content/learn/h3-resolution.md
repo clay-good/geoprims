@@ -45,6 +45,8 @@ H3 starts from an icosahedron, a 20-sided solid, set around the Earth. It lays a
 
 The [H3 resolution chooser](/indexing/h3/resolution-chooser/) compares your target with the average cell at each resolution and returns the closest one, with the next coarser resolution for comparison. You can give either a target area or a target edge length.
 
+To run the whole job in one place, the [index to area workflow](/workflows/index-to-area/) chains the chooser to indexing a point, inspecting its cell and its neighbors, and filling a polygon at the resolution it picked.
+
 ## The resolution table
 
 Average cell sizes from the resolution chooser, rounded:

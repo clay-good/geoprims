@@ -510,6 +510,10 @@
       "expect": "raster.terrain.dem-stats"
     },
     {
+      "query": "elevation profile along a path",
+      "expect": "raster.terrain.profile"
+    },
+    {
       "query": "highest point in a DEM",
       "expect": "raster.terrain.highest-point"
     },
@@ -656,6 +660,30 @@
     {
       "query": "h3 index",
       "expect": "indexing.h3.lat-lng-to-cell"
+    },
+    {
+      "query": "hexbin",
+      "expect": "indexing.h3.lat-lng-to-cell"
+    },
+    {
+      "query": "uber h3",
+      "expect": "indexing.h3.lat-lng-to-cell"
+    },
+    {
+      "query": "s2 cell",
+      "expect": "indexing.s2.lat-lng-to-cell"
+    },
+    {
+      "query": "slippy tile",
+      "expect": "indexing.tile.from-point"
+    },
+    {
+      "query": "open location code",
+      "expect": "indexing.plus-code.encode"
+    },
+    {
+      "query": "vegetation index",
+      "expect": "raster.index.ndvi"
     },
     {
       "query": "cellToBoundary",

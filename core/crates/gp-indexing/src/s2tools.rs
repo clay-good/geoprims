@@ -285,6 +285,7 @@ pub static POINT_TO_CELL: ToolDef = ToolDef {
     summary: "The S2 cell containing a latitude and longitude at a level from 0 to 30, with its token, its 64-bit id, the face it sits on, and its area.",
     aliases: &[
         "S2 cell id",
+        "S2 cell",
         "point to S2",
         "S2 token",
         "lat lng to S2 cell",

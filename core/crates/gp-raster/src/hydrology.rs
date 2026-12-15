@@ -241,6 +241,7 @@ fn breach(
 
 pub static FILL: ToolDef = ToolDef {
     id: "raster.hydrology.fill",
+    stability: gp_base::tool::Stability::Stable,
     title: "Fill or breach the pits in a DEM",
     summary: "Removes the depressions that trap water in an elevation grid, by Priority-Flood with a small slope or by cutting a channel out of each pit, and reports every cell it changed and how much earth that is.",
     aliases: &[
@@ -401,7 +402,7 @@ pub static FILL: ToolDef = ToolDef {
         ),
     ],
     errors: &[ErrorCode::InvalidInput, ErrorCode::LimitExceeded],
-    warnings: &["BREACH_INCOMPLETE", "EXPERIMENTAL_TOOL"],
+    warnings: &["BREACH_INCOMPLETE"],
     model: "Priority-Flood + ε (Barnes, Lehman, and Mulla 2014, Algorithm 3): every edge cell and every cell touching no data seeds a priority queue ordered by elevation; a cell reached from a lower one is raised to that cell's elevation plus ε, so every filled cell keeps a descending path out. Breaching (Lindsay 2016) first cuts each pit a least-cost channel to a lower cell, the cost being the earth dug at the pit's level less ε a step, within the depth and length allowed, then fills what is left. No-data cells are never changed and never crossed",
     accuracy: "The conditioned grid is exact in the arithmetic of the method: the fill volume is the sum of each cell's rise times the cell area, and after conditioning no cell is left without a path out of the window",
     when_to_use: "Use this before any flow work on a DEM clip: flow directions, accumulation, streams, and watersheds all assume water can leave every cell, and a raw DEM has pits from noise, bridges, and culverts that trap it. Enter the grid and its cell size, pick filling or breaching, and it returns the conditioned grid with every cell it moved and the earth that represents, so you can judge whether the conditioning changed the terrain more than you want.",
@@ -816,6 +817,7 @@ fn dinf(z: &[f64], w: usize, h: usize, i: usize, cell: f64) -> Option<(f64, f64)
 
 pub static FLOW_DIRECTION: ToolDef = ToolDef {
     id: "raster.hydrology.flow-direction",
+    stability: gp_base::tool::Stability::Stable,
     title: "Flow direction over a DEM",
     summary: "Which way water leaves every cell of an elevation grid, by steepest descent to one of eight neighbors or by the continuous D-infinity angle, in the pointer encoding your software reads.",
     aliases: &[
@@ -940,7 +942,7 @@ pub static FLOW_DIRECTION: ToolDef = ToolDef {
         ),
     ],
     errors: &[ErrorCode::InvalidInput, ErrorCode::LimitExceeded],
-    warnings: &["PITS_PRESENT", "EXPERIMENTAL_TOOL"],
+    warnings: &["PITS_PRESENT"],
     model: "D8 (O'Callaghan and Mark 1984): the neighbour of steepest descent, slope (z0 − zn) / d with d the cell size, or √2 times it diagonally; ties go to the first neighbour in ESRI's order, east and clockwise. D-infinity (Tarboton 1997, equations 1 to 6 and Table 1): the steepest of the eight triangular facets of the 3 by 3 window, as an angle counterclockwise from east. Codes: ESRI (E 1, SE 2, S 4, SW 8, W 16, NW 32, N 64, NE 128), WhiteboxTools (clockwise base two from NE 1, so E 2 and NW 64), or TauDEM (1 east through 8 south-east, counterclockwise); 0 where a cell has no lower neighbour",
     accuracy: "Exact in the arithmetic of each published rule: the direction is the steepest of the eight, and the D-infinity angle is the facet angle of Tarboton's equation (6)",
     when_to_use: "Use this after conditioning a DEM to see where water goes from each cell, or to produce the pointer grid another tool or GIS expects. Pick the encoding your software reads: ESRI's powers of two, WhiteboxTools's clockwise table, or TauDEM's 1 to 8. D-infinity gives the continuous angle instead, which spreads flow more faithfully on a hillslope but cannot be followed cell to cell.",
@@ -1228,6 +1230,7 @@ fn accumulate_dinf(z: &[f64], w: usize, h: usize, cell: f64) -> Vec<f64> {
 
 pub static FLOW_ACCUMULATION: ToolDef = ToolDef {
     id: "raster.hydrology.flow-accumulation",
+    stability: gp_base::tool::Stability::Stable,
     title: "Flow accumulation over a DEM",
     summary: "How much ground drains through every cell of an elevation grid, as a count of upslope cells and an area, by D8 or by D-infinity's split flow.",
     aliases: &[
@@ -1347,7 +1350,7 @@ pub static FLOW_ACCUMULATION: ToolDef = ToolDef {
         ),
     ],
     errors: &[ErrorCode::InvalidInput, ErrorCode::LimitExceeded],
-    warnings: &["PITS_PRESENT", "EXPERIMENTAL_TOOL"],
+    warnings: &["PITS_PRESENT"],
     model: "D8: each cell sends its whole count to the neighbour of steepest descent, summed in topological order, so a cell's count is 1 plus the counts of every cell pointing to it. D-infinity (Tarboton 1997): a cell's flow is split between the two neighbours its angle lies between, in proportion to the angle, and cells are summed from the highest down. Area = count × cell size²",
     accuracy: "Exact in the arithmetic of each rule: the D8 count is an integer and satisfies the conservation identity at every cell, and the D-infinity split is the angle's own proportion",
     when_to_use: "Use this after conditioning a DEM to find where water collects: the count is how many cells drain through each one, and the area is that count times a cell. Channels show up as the cells with high accumulation, which is what a stream threshold picks out. D8 keeps whole cells and is what a watershed needs; D-infinity splits the flow, which is smoother on a hillslope.",
@@ -1643,6 +1646,7 @@ const ORDER_ROW: &[Field] = &[
 
 pub static STREAMS: ToolDef = ToolDef {
     id: "raster.hydrology.streams",
+    stability: gp_base::tool::Stability::Stable,
     title: "Stream network and Strahler order",
     summary: "The channels in an elevation grid: the cells where enough ground drains through, split into links, each with its Strahler order, its length, and the area draining through its outlet.",
     aliases: &[
@@ -1815,7 +1819,7 @@ pub static STREAMS: ToolDef = ToolDef {
         ),
     ],
     errors: &[ErrorCode::InvalidInput, ErrorCode::LimitExceeded],
-    warnings: &["PITS_PRESENT", "EMPTY_NETWORK", "EXPERIMENTAL_TOOL"],
+    warnings: &["PITS_PRESENT", "EMPTY_NETWORK"],
     model: "Channel cells are those whose D8 accumulation reaches the threshold. Strahler (1957): a channel cell with no channel cell draining into it is order 1; where channels meet, two of the same order make the next order and a lower one leaves the order alone. A link runs from a source or a junction down to the next junction or the network's outlet; its length adds the cell size along sides and √2 times it along diagonals, and its outlet area is the accumulation at its last cell times the cell area",
     accuracy: "Exact in the arithmetic of the rules: the order follows Strahler's definition cell by cell, and the length is the walked path of cell centers",
     when_to_use: "Use this to pull the channels out of a conditioned DEM and see how the network branches: which stretches are headwaters, which are the main stem, how long each is, and how much ground drains through its outlet. Set the threshold by how much upslope area makes a channel in your landscape, as cells or as an area; raise it for fewer, longer streams.",

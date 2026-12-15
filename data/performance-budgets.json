@@ -105,6 +105,7 @@
     "raster.terrain.highest-point": { "kind": "data-proportional", "p95Ms": 10, "scalesWith": "elevations" },
     "raster.terrain.hillshade": { "kind": "data-proportional", "p95Ms": 10, "scalesWith": "elevations" },
     "raster.terrain.line-of-sight": { "kind": "data-proportional", "p95Ms": 10, "scalesWith": "points" },
+    "raster.terrain.profile": { "kind": "data-proportional", "p95Ms": 10, "scalesWith": "elevations and path" },
     "raster.terrain.roughness-tri": { "kind": "data-proportional", "p95Ms": 10, "scalesWith": "elevations" },
     "raster.terrain.ruggedness": { "kind": "data-proportional", "p95Ms": 10, "scalesWith": "elevations" },
     "raster.terrain.slope": { "kind": "data-proportional", "p95Ms": 10, "scalesWith": "elevations" },

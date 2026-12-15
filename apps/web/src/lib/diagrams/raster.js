@@ -151,9 +151,44 @@ function basinMap(args, result) {
   return { markup: svg(body, title), desc: title };
 }
 
+/**
+ * The ground along the reader's path: elevation against distance, the lowest
+ * and highest points marked, and, when the Earth's bulge was added, the
+ * bulged ground beside it, on which a straight line is a sight line.
+ */
+function elevationProfile(args, result) {
+  const rows = (result.result?.profile ?? []).filter((w) => Number.isFinite(w.elevation?.value) && Number.isFinite(w.distance?.value));
+  if (rows.length < 2) return null;
+  const ground = rows.map((w) => [w.distance.value, w.elevation.value]);
+  const bulged = rows.every((w) => Number.isFinite(w.with_bulge?.value)) ? rows.map((w) => [w.distance.value, w.with_bulge.value]) : null;
+  const all = [...ground, ...(bulged ?? [])];
+  const span = (i, lo, hi) => {
+    const [a, b] = [Math.min(...all.map((p) => p[i])), Math.max(...all.map((p) => p[i]))];
+    const pad = (b - a) * 0.06 || 1;
+    return (v) => lo + ((v - a + pad) / (b - a + 2 * pad)) * (hi - lo);
+  };
+  const [sx, sy] = [span(0, 30, 300), span(1, 190, 50)];
+  const P = ([x, y]) => [sx(x), sy(y)];
+  const path = (pts, cls) => `<path class="${cls}" fill="none" d="${pts.map((p, i) => `${i ? 'L' : 'M'}${P(p)[0].toFixed(1)} ${P(p)[1].toFixed(1)}`).join('')}"/>`;
+  const at = (k) => ground.find((p) => p[0] === val(result, `${k}_at`)) ?? null;
+  const [low, high] = [at('lowest'), at('highest')];
+  const body = [
+    bulged ? path(bulged, 'dg-muted dg-dash') : '',
+    path(ground, 'dg-accent'),
+    low ? dot(...P(low)) : '',
+    high ? dot(...P(high), 'dg-dot-now') : '',
+    text('dg-label', 160, 26, `Climbs ${disp(result, 'ascent')}, drops ${disp(result, 'descent')}`, 'middle'),
+    text('dg-muted-text', 30, 222, `${disp(result, 'length')} · ${disp(result, 'samples')} samples`),
+    bulged ? text('dg-muted-text', 30, 236, 'Dashed: with the Earth\'s bulge') : '',
+  ].join('');
+  const title = `Elevation along the ${disp(result, 'length')} path, read at ${disp(result, 'samples')} points: from ${disp(result, 'lowest')} (the plain dot) to ${disp(result, 'highest')} (the filled dot), climbing ${disp(result, 'ascent')} and dropping ${disp(result, 'descent')}${bulged ? ', with the ground raised by the Earth\'s bulge dashed' : ''}. Height and distance are drawn at different scales.`;
+  return { markup: svg(body, title), desc: title };
+}
+
 export const DIAGRAMS = {
   'raster.terrain.line-of-sight': terrainSightLine,
   'raster.terrain.fresnel-terrain': terrainSightLine,
+  'raster.terrain.profile': elevationProfile,
   'raster.hydrology.streams': streamNetwork,
   'raster.hydrology.watershed': basinMap,
 };

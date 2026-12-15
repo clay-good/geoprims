@@ -5,14 +5,14 @@
       "id": "a5",
       "name": "A5 pentagonal index",
       "issuer": "A5 project",
-      "currentEdition": "0.10.1",
-      "currentReleaseDate": "2026-09-15",
+      "currentEdition": "1.0.0",
+      "currentReleaseDate": "2026-10-15",
       "cycleMonths": null,
       "nextExpected": null,
       "validFrom": null,
       "validTo": null,
-      "lastVerified": "2026-10-12",
-      "verificationNote": "Pinned a5-js 0.10.1 at npm gitHead d93fdea3587595dff5923151411f399c88f56d41 and a5-rs 0.10.1 at tag v0.10.1; both are cited by the experimental A5 tools.",
+      "lastVerified": "2026-12-14",
+      "verificationNote": "Checked the registries on 2026-12-14: 1.0.0 is the latest release of a5-js on npm (gitHead b912f5ead92b8aa2ae36a1d8d43537924a37404e, published 2026-10-15) and of the a5 crate on crates.io (2026-10-15, checksum 73444b59...). The core pins a5-rs 1.0.0, and the 120-case fixture and golden vectors come from a5-js 1.0.0. 1.0.0 changed the index encoding from 0.10.1, so the same point has a new index.",
       "freeAccessUrl": "https://a5geo.org/docs",
       "matchTerms": [
         "A5 pentagonal",
@@ -1309,6 +1309,26 @@
       "freeAccessUrl": "https://gdal.org/en/stable/programs/gdalinfo.html",
       "matchTerms": [
         "gdalinfo"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "gdallocationinfo",
+      "name": "gdallocationinfo documentation",
+      "issuer": "Open Source Geospatial Foundation",
+      "currentEdition": "GDAL 3.13.3",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-14",
+      "verificationNote": "Checked the official stable GDAL documentation on 2026-12-14: the synopsis lists -r nearest|bilinear|cubic|cubicspline for reading a value at a location, and -geoloc for giving that location in the raster's georeferenced coordinates. Running GDAL 3.13.3 on 24 grids confirmed bilinear reads blend the four pixel centers around the point.",
+      "freeAccessUrl": "https://gdal.org/en/stable/programs/gdallocationinfo.html",
+      "matchTerms": [
+        "gdallocationinfo"
       ],
       "editionStatus": "current",
       "legalStatus": null,

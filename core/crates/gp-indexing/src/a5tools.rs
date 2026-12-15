@@ -1,5 +1,5 @@
-//! A5 equal-area pentagonal grid tools, pinned to A5 0.10.1.
-//! A5 remains experimental while its reference implementation is pre-1.0.
+//! A5 equal-area pentagonal grid tools, pinned to A5 1.0.0, the first release
+//! whose index encoding is declared stable.
 
 use a5::{
     CellToBoundaryOptions, LonLat, cell_area, cell_to_boundary, cell_to_children, cell_to_lonlat,
@@ -16,7 +16,7 @@ const A5_DOCS: Reference = Reference {
     title: "A5 API reference",
     issuer: "A5 project",
     year: 2026,
-    edition: "a5-js 0.10.1",
+    edition: "a5-js 1.0.0",
     locator: "Indexing, hierarchy, and cell-info APIs",
     url: "https://a5geo.org/docs/api-reference",
 };
@@ -24,9 +24,9 @@ const A5_RS: Reference = Reference {
     title: "a5-rs: Rust implementation of A5",
     issuer: "A5 contributors",
     year: 2026,
-    edition: "0.10.1",
+    edition: "1.0.0",
     locator: "lonlat_to_cell, cell_to_boundary, hierarchy, and cell_area",
-    url: "https://docs.rs/a5/0.10.1/a5/",
+    url: "https://docs.rs/a5/1.0.0/a5/",
 };
 
 const RESOLUTION: Field = Field::new(
@@ -159,6 +159,8 @@ fn library_error(field: &str, error: String) -> ToolError {
 
 pub static LON_LAT_TO_CELL: ToolDef = ToolDef {
     id: "indexing.a5.lon-lat-to-cell",
+    version: "2.0.0",
+    stability: gp_base::tool::Stability::Stable,
     title: "A5 cell from latitude and longitude",
     summary: "The equal-area A5 pentagonal cell containing a point at resolution 0 to 30, with its center and area.",
     aliases: &["A5 index", "lonLatToCell", "point to A5 cell"],
@@ -184,17 +186,17 @@ pub static LON_LAT_TO_CELL: ToolDef = ToolDef {
         .precision(Precision::Significant(7)),
     ],
     errors: &[],
-    warnings: &["UNIT_ASSUMED", "EXPERIMENTAL_TOOL"],
-    model: "A5 0.10.1, pinned to a5-js and a5-rs 0.10.1",
-    accuracy: "A 120-case fixture spans every resolution, the poles, the antimeridian, and fixed landmarks. Cell indexes match a5-js 0.10.1 exactly; centers agree within 1e-9°. Cell areas agree to the fixture's 1e-14 relative tolerance in testing.",
+    warnings: &["UNIT_ASSUMED"],
+    model: "A5 1.0.0, pinned to a5-js and a5-rs 1.0.0",
+    accuracy: "A 120-case fixture spans every resolution, the poles, the antimeridian, and fixed landmarks. Cell indexes match a5-js 1.0.0, the separate TypeScript implementation, exactly; centers agree within 1e-9°. Cell areas agree to the fixture's 1e-14 relative tolerance in testing.",
     when_to_use: "Use this to group points into equal-area cells without latitude bias. Choose a coarse resolution for global summaries and a fine one for local bins; the index can then be stored, sorted, or passed to the boundary and hierarchy tools.",
-    limitations: "A5 0.10.1 is pre-1.0, so its index encoding and API can still change. Resolution 30 cannot encode every quintant and can fall back to resolution 29; always read the returned index rather than assuming the requested resolution. A5 uses an authalic Earth model, not an ellipsoidal parcel boundary.",
+    limitations: "Indexes follow A5 1.0's encoding; an index made by a release before 1.0 names a different cell and must be made again from its point. Resolution 30 cannot encode every quintant and can fall back to resolution 29; always read the returned index rather than assuming the requested resolution. A5 uses an authalic Earth model, not an ellipsoidal parcel boundary.",
     references: &[A5_DOCS, A5_RS],
     examples: &[Example {
         id: "primary",
         title: "London at resolution 10",
         input: r#"{"lat":51.5074,"lon":-0.1276,"resolution":10}"#,
-        source: "a5-js 0.10.1 index-encoding example",
+        source: "a5-js 1.0.0, a separate TypeScript implementation: lonLatToCell gives 6397248000000000 for this point",
     }],
     primary_example: "primary",
     visualization: &[Layer {
@@ -238,6 +240,8 @@ fn run_lon_lat_to_cell(ctx: &mut Ctx) -> Result<Json, ToolError> {
 
 pub static CELL_BOUNDARY: ToolDef = ToolDef {
     id: "indexing.a5.cell-boundary",
+    version: "2.0.0",
+    stability: gp_base::tool::Stability::Stable,
     title: "A5 cell boundary",
     summary: "The center, equal area, resolution, and closed curved-edge boundary of an A5 cell for inspection or mapping.",
     aliases: &["A5 cellToBoundary", "decode A5", "A5 cell info"],
@@ -270,17 +274,17 @@ pub static CELL_BOUNDARY: ToolDef = ToolDef {
         ),
     ],
     errors: &[],
-    warnings: &["EXPERIMENTAL_TOOL"],
-    model: "A5 0.10.1 boundary on the authalic sphere",
-    accuracy: "Every vertex in the 120-case fixture agrees with a5-js 0.10.1 within 1e-9°. The fixture covers all resolutions, both poles, and antimeridian cells across the tested globe.",
+    warnings: &[],
+    model: "A5 1.0.0 boundary on the authalic sphere",
+    accuracy: "Every vertex in the 120-case fixture agrees with a5-js 1.0.0 within 1e-9°. The fixture covers all resolutions, both poles, and antimeridian cells across the tested globe.",
     when_to_use: "Use this to inspect or draw an A5 index. It returns the cell center, its exact equal-area value, and a boundary with enough edge segments for the resolution. Use the returned closed ring directly for a map, selection preview, or spatial-data export.",
-    limitations: "The returned points approximate A5's curved spherical edges with line segments; low-resolution cells therefore have many points and larger payloads. The area comes from A5's equal-area model and is more authoritative than recomputing area from the segmented boundary. The polygon is for display and exchange, not a surveyed boundary. This is the pinned pre-1.0 encoding.",
+    limitations: "The returned points approximate A5's curved spherical edges with line segments; low-resolution cells therefore have many points and larger payloads. The area comes from A5's equal-area model and is more authoritative than recomputing area from the segmented boundary. The polygon is for display and exchange, not a surveyed boundary. Indexes follow A5 1.0's encoding; one made by a release before 1.0 names a different cell.",
     references: &[A5_DOCS, A5_RS],
     examples: &[Example {
         id: "primary",
         title: "London resolution 10 cell",
-        input: r#"{"cell":"63611a8000000000"}"#,
-        source: "A5 0.10.1 index-encoding example",
+        input: r#"{"cell":"6397248000000000"}"#,
+        source: "a5-js 1.0.0, a separate TypeScript implementation: cellToLonLat and cellToBoundary for London's resolution 10 cell",
     }],
     primary_example: "primary",
     visualization: &[Layer {
@@ -295,6 +299,10 @@ pub static CELL_BOUNDARY: ToolDef = ToolDef {
         Related {
             id: "indexing.a5.hierarchy",
             reason: "next",
+        },
+        Related {
+            id: "indexing.h3.cell-info",
+            reason: "alternative",
         },
     ],
     sentence: "A5 cell {cell} is at resolution {resolution}, centered at {lat}, {lon}.",
@@ -335,6 +343,8 @@ fn run_cell_boundary(ctx: &mut Ctx) -> Result<Json, ToolError> {
 
 pub static HIERARCHY: ToolDef = ToolDef {
     id: "indexing.a5.hierarchy",
+    version: "2.0.0",
+    stability: gp_base::tool::Stability::Stable,
     title: "A5 parent and children",
     summary: "The immediate parent and children of an A5 cell in its logical resolution hierarchy.",
     aliases: &["A5 cellToParent", "A5 cellToChildren", "A5 hierarchy"],
@@ -355,17 +365,17 @@ pub static HIERARCHY: ToolDef = ToolDef {
         ),
     ],
     errors: &[],
-    warnings: &["EXPERIMENTAL_TOOL"],
-    model: "A5 0.10.1 logical hierarchy",
-    accuracy: "Parent and child indexes match a5-js 0.10.1 exactly, with exact ordering, in a 120-case fixture that spans every resolution, the poles, the antimeridian, and fixed landmarks.",
+    warnings: &[],
+    model: "A5 1.0.0 logical hierarchy",
+    accuracy: "Parent and child indexes match a5-js 1.0.0 exactly, with exact ordering, in a 120-case fixture that spans every resolution, the poles, the antimeridian, and fixed landmarks.",
     when_to_use: "Use this to move one level through the A5 hierarchy: the parent is the coarser bucket and the children are the finer buckets used to refine a selection. It is useful for rollups, drill-down views, storage partitions, and map level-of-detail changes.",
     limitations: "A5's hierarchy is logical: a parent and its children are near one another but the child polygons do not exactly partition the parent polygon, so do not use the children as a geometric subdivision. Resolution 0 has the world cell as its parent and five resolution 1 children; ordinary higher-resolution cells have four children. Resolution 30 has no finer children.",
     references: &[A5_DOCS, A5_RS],
     examples: &[Example {
         id: "primary",
         title: "London resolution 10 hierarchy",
-        input: r#"{"cell":"63611a8000000000"}"#,
-        source: "A5 0.10.1 hierarchy API",
+        input: r#"{"cell":"6397248000000000"}"#,
+        source: "a5-js 1.0.0, a separate TypeScript implementation: cellToParent gives 6397260000000000 and cellToChildren four cells",
     }],
     primary_example: "primary",
     visualization: &[Layer {
@@ -380,6 +390,10 @@ pub static HIERARCHY: ToolDef = ToolDef {
         Related {
             id: "indexing.a5.lon-lat-to-cell",
             reason: "next",
+        },
+        Related {
+            id: "indexing.h3.parent",
+            reason: "alternative",
         },
     ],
     sentence: "The parent is {parent}; this cell has {children:count} immediate children.",

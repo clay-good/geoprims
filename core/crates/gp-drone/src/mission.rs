@@ -857,7 +857,7 @@ const PHOTO_ROW: &[Field] = &[
 
 pub static SURVEY_GRID: ToolDef = ToolDef {
     id: "drone.mission.survey-grid",
-    version: "1.3.0",
+    version: "1.3.1",
     stability: gp_base::tool::Stability::Stable,
     title: "Survey grid (lawnmower pattern)",
     summary: "A serpentine mapping pattern over an area, with no-fly holes routed around, the fewest lines by default, overshoot, and an optional crosshatch: waypoints, line count, path length, turns, photo count, and flight time.",
@@ -1185,6 +1185,7 @@ pub static SURVEY_GRID: ToolDef = ToolDef {
 
 pub static CROSSHATCH: ToolDef = ToolDef {
     id: "drone.mission.crosshatch",
+    version: "1.0.1",
     title: "Crosshatch survey grid (double grid)",
     summary: "A mapping pattern flown twice over an area, the second pass at right angles to the first, with the lines, photos, path length, and waypoints of both passes.",
     aliases: &[
@@ -1264,7 +1265,18 @@ fn grid_paths(
             ErrorCode::OutOfDomain,
             "Line spacing must be at least 0.5 m and photo spacing at least 0.1 m.",
         )
-        .at("/line_spacing"));
+        .at(if s < 0.5 {
+            "/line_spacing"
+        } else {
+            "/photo_spacing"
+        }));
+    }
+    if p > 10_000.0 {
+        return Err(ToolError::new(
+            ErrorCode::OutOfDomain,
+            "Photo spacing must be at most 10 km.",
+        )
+        .at("/photo_spacing"));
     }
     let over = ctx
         .quantity("overshoot")?
@@ -1581,7 +1593,7 @@ const FOOTPRINT_ROW: &[Field] = &[
 
 pub static IMAGE_COUNT: ToolDef = ToolDef {
     id: "drone.photogrammetry.image-count",
-    version: "1.1.0",
+    version: "1.1.1",
     stability: gp_base::tool::Stability::Stable,
     title: "Image count and survey size",
     summary: "How many photos, flight lines, and kilometers a mapping survey of an area takes at your line and photo spacing, counted the way published flight planning counts them and from the same sweep the survey-grid tool flies.",

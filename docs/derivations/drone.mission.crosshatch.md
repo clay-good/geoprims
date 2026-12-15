@@ -20,7 +20,7 @@ Line and photo spacing in meters or feet; the direction as an azimuth in degrees
 
 ## Domain
 
-As the survey grid: at least three corners, a line spacing of 0.5 m or more, a photo spacing of 0.1 m or more, and no more than 5,000 lines per pass.
+As the survey grid: at least three corners, a line spacing of 0.5 m or more, a photo spacing from 0.1 m to 10 km, and no more than 5,000 lines per pass.
 
 ## Approximations
 

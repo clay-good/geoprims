@@ -134,6 +134,10 @@ def follow_vectors():
         fail(follow_input([(91.0, 0.0, 10.0)], "80 m"), "/waypoints/0/lat"),
         fail(follow_input([(10.0, 0.0, 12000.0)], "80 m"), "/waypoints/0/ground"),
         fail({**follow_input(RIDGE, "80 m"), "dem_name": "   "}, "/dem_name"),
+        # 2026-12-14: the takeoff elevation is held to the ground's -500 to 9,000 m.
+        follow([(31.5, 35.4, -390.0), (31.51, 35.41, -350.0)], 70, ref="takeoff", takeoff=-420.0),  # Dead Sea shore
+        fail({**follow_input(RIDGE, "80 m"), "output_reference": "takeoff", "takeoff_elevation": "9001 m"}, "/takeoff_elevation"),
+        fail({**follow_input(RIDGE, "80 m"), "output_reference": "takeoff", "takeoff_elevation": "-501 m"}, "/takeoff_elevation"),
     ]
     # A missing acknowledgment is a missing required input.
     v[16]["input"].pop("surface_model_acknowledged")

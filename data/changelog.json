@@ -3,6 +3,26 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "kind": "fixed",
+      "tools": [
+        "drone.mission.survey-grid",
+        "drone.mission.crosshatch",
+        "drone.photogrammetry.image-count"
+      ],
+      "vectors": [],
+      "summary": "Grid missions refuse a photo spacing over 10 km. At a spacing like 1e12 m the extra photos past each line end lay so far out that the core could not place them on the path, and the tool crashed instead of answering. A photo spacing under 0.1 m is now reported against the photo spacing, not the line spacing."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "fixed",
+      "tools": [
+        "drone.mission.terrain-following"
+      ],
+      "vectors": [],
+      "summary": "Terrain-following heights above takeoff now refuse a takeoff elevation outside -500 to 9,000 m above sea level, the range the waypoints' ground elevations are already held to. Any finite number had been accepted, so a typo like 16,000 m for 1,600 m gave heights far below the ground without a word."
+    },
+    {
+      "date": "2026-12-14",
       "kind": "result-change",
       "tools": [
         "survey.earthwork.solid-volume",
@@ -57,6 +77,52 @@
       ],
       "vectors": [],
       "summary": "The S2 covering refuses a rectangle whose south or north edge is outside -90° to 90° at once. Bounds fuzzing found one at -1,000,000,000° that ran for about 10 seconds before it was refused."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.geofence-check"
+      ],
+      "vectors": [],
+      "summary": "Checking waypoints against a geofence is now stable: it is held to the same GEOS and PROJ measurements as the geofence tool on ten irregular fields from 55° S to 69° N, within 2 mm, and to that tool's counts and flagged lists."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "added",
+      "tools": [
+        "drone.mission.terrain-following"
+      ],
+      "vectors": [],
+      "summary": "New experimental tool: terrain-following waypoint heights. Enter the ground elevation your DEM gives at each waypoint and the height to hold over it; each waypoint comes back above sea level, above takeoff, or above the ellipsoid (by EGM96), with a 15 m clearance margin unless you set one, and the DEM and its stated accuracy named. It runs only after you acknowledge that a DEM counts trees and buildings unevenly. It does not read a DEM for you."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.terrain-overlap"
+      ],
+      "vectors": [],
+      "summary": "Overlap over high terrain takes a ground profile read from a DEM, instead of the highest point, with an optional takeoff elevation on the profile's datum. It reports the highest point it found and how far along the profile it is. Results for the highest point entered by hand are unchanged."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "drone.ops.part107-altitude",
+        "drone.ops.structure-altitude"
+      ],
+      "vectors": [],
+      "summary": "The Part 107 altitude tools take the site's latitude and longitude and use the EGM96 geoid height there for the ceiling above the ellipsoid, the same grid the geoid tool uses; a geoid height you enter still takes its place. A new line says which geoid height was used. Results without a site are unchanged."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "drone.ops.structure-altitude"
+      ],
+      "vectors": [],
+      "summary": "Part 107 altitude near a structure is now stable: it matches the general Part 107 tool at every case its invariants test, and its ellipsoid ceiling is checked against GeographicLib's GeoidEval."
     },
     {
       "date": "2026-12-14",
@@ -728,6 +794,27 @@
       "summary": "Eight marine and celestial tools are now stable: sextant altitude corrections, sight reduction, set and drift, plane sailing, tide datum conversion, tide prediction, the moon's position, and moonrise and moonset. Nothing they compute changed. Each was already checked against a published source rather than against itself: Bowditch's own worked examples for the sights, the sailings, and the current triangle, NOAA's published tide predictions and station datums for the tides, and the US Naval Observatory's computed data for the moon. What the stable mark adds is that the build now holds them to the whole bar on each commit. Their pages no longer carry the experimental warning. The navigation MCP toolset grows to 37 tools, still under its cap."
     },
     {
+      "date": "2026-11-06",
+      "kind": "changed",
+      "tools": [
+        "aviation.altimetry.cabin-altitude",
+        "aviation.ifr.approach-category",
+        "aviation.ifr.circling-radius",
+        "aviation.ifr.rvr-visibility",
+        "aviation.loading.fuel-density-temperature",
+        "aviation.performance.climb-requirement",
+        "aviation.performance.hydroplaning-speed",
+        "aviation.physiology.oxygen-requirement",
+        "aviation.physiology.time-of-useful-consciousness",
+        "drone.photogrammetry.parallax-height",
+        "drone.photogrammetry.photo-scale",
+        "drone.photogrammetry.relief-displacement",
+        "time.scale.sidereal"
+      ],
+      "vectors": [],
+      "summary": "Thirteen tools are now marked stable rather than experimental: cabin altitude, approach category, circling radius, RVR to visibility, fuel density with temperature, climb requirement, hydroplaning speed, supplemental oxygen, time of useful consciousness, parallax height, photo scale, relief displacement, and sidereal time. Nothing they compute changed. Stable means each one now carries what the verification bar asks for: a derivation note with its equations and domain, a worked example taken from a published source rather than from our own arithmetic, an invariants test, at least twenty golden vectors, and a page that says when to reach for the tool and where its answer stops. The pages drop the experimental warning, and the tools join their MCP toolsets, so an agent can call them by name."
+    },
+    {
       "date": "2026-10-28",
       "kind": "changed",
       "tools": [
@@ -850,6 +937,15 @@
     },
     {
       "date": "2026-10-14",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.checkpoint-requirements"
+      ],
+      "vectors": [],
+      "summary": "ASPRS checkpoint requirements is now stable, held to the ASPRS Edition 2 Annex C example and a new invariant test across Table C.1's areas and vegetated shares. Results are unchanged."
+    },
+    {
+      "date": "2026-10-14",
       "kind": "fixed",
       "tools": [
         "survey.cogo.azimuth-bearing",
@@ -911,6 +1007,18 @@
       ],
       "vectors": [],
       "summary": "The fourteen focused H3 operations, from cell-to-latlng through edge-length, are now stable. Each is held to H3 C 4.5.0 through h3-py on 20 or more cases, and a new invariants test checks them together on hexagons and pentagons at five resolutions: centers, edges, vertexes, children, classes, distances, and areas. Results are unchanged."
+    },
+    {
+      "date": "2026-10-14",
+      "kind": "changed",
+      "tools": [
+        "survey.reduction.elevation-factor",
+        "survey.reduction.grid-to-ground",
+        "survey.reduction.ground-to-grid",
+        "drone.mission.pattern-stats"
+      ],
+      "vectors": [],
+      "summary": "The elevation factor, grid-to-ground, and ground-to-grid conversions, each reproducing NGS Manual 5's Section 4.4 example, and mission pattern statistics, held to GeographicLib's GeodSolve, are now stable. Each has 23 vectors and named invariant tests. Results are unchanged."
     },
     {
       "date": "2026-10-14",
@@ -1011,6 +1119,60 @@
     },
     {
       "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.ops.vlos-check"
+      ],
+      "vectors": [],
+      "summary": "Mission VLOS checking (version 1.1.0) is now stable. Its 25 GeographicLib-backed vectors plus two invariant tests cover entered and EASA-derived ranges, list consistency, exact range boundaries, metric and US units, polar and antimeridian routes, visibility limits, and invalid inputs. Calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "fixed",
+      "tools": [
+        "drone.power.rth-budget"
+      ],
+      "vectors": [],
+      "summary": "Return-to-home energy (version 1.1.0) is now stable. It reproduces the FAA's published 134.4 mph minus 30 mph headwind example, and 25 vectors plus five invariant tests cover groundspeed, time, energy, margin, round-trip reach, units, wind boundaries, invalid inputs, and insufficient energy. Valid calculation results are unchanged; negative reserve energy is now refused instead of increasing the available flight energy."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "fixed",
+      "tools": [
+        "drone.power.max-payload"
+      ],
+      "vectors": [],
+      "summary": "Maximum payload (version 1.1.0) is now stable. It inverts Van Mulders et al.'s measured payload-hover fit to recover a 50 g load, and 25 vectors plus five invariant tests cover the inverse power model, units, energy and time scaling, atmosphere and loss inputs, boundaries, invalid inputs, and infeasible targets. Valid calculation results are unchanged; negative avionics power is now refused instead of inflating the payload budget."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.power.payload-impact"
+      ],
+      "vectors": [],
+      "summary": "Payload impact (version 1.1.0) is now stable. It reproduces the mass-to-power fit from Van Mulders et al.'s measured payload-hover tests, and 25 vectors plus four invariant tests cover payload mass and electrical draw, energy and unit scaling, atmosphere and loss inputs, domain boundaries, and invalid loads. Calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.power.calibrate-hover"
+      ],
+      "vectors": [],
+      "summary": "Test-flight hover calibration (version 1.1.0) is now stable. It reverses Embry-Riddle's published 45,000 lb tiltrotor example, and 25 vectors plus four invariant tests cover energy and time units, aircraft sizes, atmosphere inputs, avionics draw, efficiency, domain boundaries, and invalid measurements. Calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.sensors.thermal-footprint"
+      ],
+      "vectors": [],
+      "summary": "Thermal pixel footprint (version 1.1.0) is now stable. It reproduces FLIR's published E8 example at 10 ft, and 26 vectors plus four invariant tests cover direct IFOV, pixel pitch and focal length, unit conversions, pixel rules, inverse target distance, domain boundaries, and invalid camera inputs. Calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-13",
       "kind": "result-change",
       "tools": [
         "survey.gnss.localization"
@@ -1057,6 +1219,24 @@
       ],
       "vectors": [],
       "summary": "Side slope and grade (version 1.0.0) is now stable. It reproduces FHWA's published 20 m over 400 m roadway example, and 23 vectors plus representation and 3-4-5 triangle invariants cover every notation, both ratio conventions, descending grades, length reconstruction, and refusal cases. Nonpositive distances are now refused; valid-input calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.power.hover-power"
+      ],
+      "vectors": [],
+      "summary": "Multirotor hover power (version 1.1.0) is now stable. Its ideal and figure-of-merit-adjusted power reproduce the 2026 Embry-Riddle aerospace textbook's 45,000 lb tiltrotor example within 0.03%; 20 vectors and new scaling invariants cover density, losses, avionics draw, rotor scale, and coaxial inputs. Calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.sorties"
+      ],
+      "vectors": [],
+      "summary": "Mission sorties and battery swaps (version 1.1.0) is now stable. Sixteen new vectors extend coverage to 22 cases across reserves, energy and flight-time inputs, wind, separate transit speeds, unit conversions, route sizes, and an unreachable waypoint. Calculation results are unchanged."
     },
     {
       "date": "2026-10-13",
@@ -1239,6 +1419,42 @@
       "summary": "Fuel burn rate (version 1.1.0) is now stable. The primary example reverses the FAA Pilot's Handbook's 4-hour, 20-gallon, 5-gallon-per-hour calculation, and three more vectors reproduce exact rows from the FAA Middle Aviation Curriculum Guide. The tool now has 20 vectors plus scaling and unit invariants; calculation results are unchanged."
     },
     {
+      "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.oblique-gsd"
+      ],
+      "vectors": [],
+      "summary": "Oblique GSD and footprint (version 1.2.0) is now stable. Its near, center, and far GSD values are checked against Andrew Lassiter's independent oblique-photo simulation at a pinned source revision, with 20 vectors and new scaling, ordering, and nadir invariants. The independent Canon example is now the default; calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.ops.wind-limit"
+      ],
+      "vectors": [],
+      "summary": "Wind limit at flying height (version 1.1.0) is now stable. Its NREL power-law model and NYSERDA worked example are covered by 22 golden vectors across every terrain class, both rating paths, height and unit boundaries, and both warning branches. Calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-13",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.motion-blur"
+      ],
+      "vectors": [],
+      "summary": "Motion blur (version 1.1.0) is now stable. Its formula and primary example are checked against Han and Han (2024), and its default 0.5 px limit is sourced to Grenzdörffer, Niemeyer, and Schmidt (2012). Calculation results are unchanged."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "added",
+      "tools": [
+        "drone.mission.orbit"
+      ],
+      "vectors": [],
+      "summary": "Orbit planning (version 1.1.0) now accepts a maximum angular step instead of a photo count. It rounds up to enough waypoints to close the circle with equal gaps no larger than requested, and reports the photo count and actual angular step. Existing calls and waypoint positions are unchanged."
+    },
+    {
       "date": "2026-10-12",
       "kind": "changed",
       "tools": [],
@@ -1269,6 +1485,15 @@
       "tools": [],
       "vectors": [],
       "summary": "The local MCP server's --allow-asset-download option now works. When a tool needs a registered file that is not installed, the opt-in server downloads it only from the geoprims asset origin, verifies its size and digest or signed tile index, and caches it for offline reuse. The default remains fully offline and names the missing file, its size, and the opt-in flag."
+    },
+    {
+      "date": "2026-10-12",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.survey-grid"
+      ],
+      "vectors": [],
+      "summary": "The survey-grid tool now plays the mission at the entered groundspeed. The core returns the playhead, flown path, aircraft position, and the photo triggers and footprints captured so far; the map keeps the remaining plan visible and fills coverage as the aircraft advances. Scrubbed permalinks reopen paused. Planning answers are unchanged."
     },
     {
       "date": "2026-10-12",
@@ -1414,6 +1639,24 @@
       "date": "2026-10-10",
       "kind": "changed",
       "tools": [
+        "drone.mission.facade"
+      ],
+      "vectors": [],
+      "summary": "The facade scan tool is now stable. Every photo station of 12 scans, on walls from 12 to 400 m long between 55° S and 78° N, agrees with GeographicLib for Python to a tenth of a millimeter. Its answers are unchanged."
+    },
+    {
+      "date": "2026-10-10",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.corridor"
+      ],
+      "vectors": [],
+      "summary": "The corridor mapping tool is now stable. Every waypoint of its offset lines agrees with GEOS and PROJ within about 2 mm for 18 corridors from 55° S to 69° N, with bends up to 120° and up to six lines. Its answers are unchanged."
+    },
+    {
+      "date": "2026-10-10",
+      "kind": "changed",
+      "tools": [
         "aviation.airspace.tfr-area"
       ],
       "vectors": [],
@@ -1433,12 +1676,32 @@
     },
     {
       "date": "2026-10-10",
+      "kind": "result-change",
+      "tools": [
+        "drone.mission.geofence"
+      ],
+      "vectors": [
+        "drone.mission.geofence v008"
+      ],
+      "summary": "The geofence tool is now stable. Its answers are unchanged. Which waypoints fall outside a fence, and by how far, were checked against GEOS and PROJ for ten irregular fields from 55° S to 69° N, to within 2 mm. Promotion removed the experimental warning, which moved the outside-the-fence warning from second to first in the list; the one test vector that pinned its old place is superseded."
+    },
+    {
+      "date": "2026-10-10",
       "kind": "changed",
       "tools": [
         "geodesy.magnetic.isogonic"
       ],
       "vectors": [],
       "summary": "The isogonic lines tool is now stable, the last geodesy tool to be. Every point on its lines was checked against a separate implementation of the World Magnetic Model: within 0.12° over a region, and on a whole-globe map within 0.21° for 95% of points and 0.8° at worst, beside the magnetic poles. Its accuracy note now gives those figures."
+    },
+    {
+      "date": "2026-10-10",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.orbit"
+      ],
+      "vectors": [],
+      "summary": "The orbit pattern is now stable. Its waypoints and headings agree with GeographicLib for Python, the original implementation of the geodesic method, at 15 orbits from near both poles to the equator and across the antimeridian."
     },
     {
       "date": "2026-10-10",
@@ -1474,6 +1737,65 @@
       "summary": "Dragging or zooming a map with a long route or a large area on it is smoother: while the view moves, the light outline under result lines waits, as the coastline and state lines already do, and comes back when the view stops. A turning globe with two 100,000-point shapes draws each frame about 20% faster."
     },
     {
+      "date": "2026-10-10",
+      "kind": "result-change",
+      "tools": [
+        "drone.links.link-budget"
+      ],
+      "vectors": [
+        "drone.links.link-budget v001",
+        "drone.links.link-budget v002",
+        "drone.links.link-budget v003",
+        "drone.links.link-budget v004"
+      ],
+      "summary": "The radio link budget (version 1.1.0) now works free-space loss from the exact form, 20 log(4πdf/c), where it used a rounded constant of 32.44: every loss is 0.008 dB higher, and received power and fade margin 0.008 dB lower. Its citation moves to the current edition of the ITU recommendation, P.525-5 of November 2024. The tool is now stable, with its 2.4 GHz power limits checked against 47 CFR 15.247 and ETSI EN 300 328."
+    },
+    {
+      "date": "2026-10-10",
+      "kind": "changed",
+      "tools": [
+        "drone.ops.easa-subcategory"
+      ],
+      "vectors": [],
+      "summary": "The EASA open subcategory tool is now stable, held to every row of EASA's class label table. Its description is also corrected: the regulation's own list for A3 does not name C0 or C1 drones, and that they may also fly there is EASA's published reading, which the tool now cites as such."
+    },
+    {
+      "date": "2026-10-10",
+      "kind": "changed",
+      "tools": [
+        "drone.ops.kinetic-energy"
+      ],
+      "vectors": [],
+      "summary": "The drone kinetic energy tool is now stable. Its two thresholds are held to the rules' own words: under 80 J or under 900 g for EASA class C1 (Regulation (EU) 2019/945), and 11 foot-pounds for FAA category 2 operations over people (14 CFR 107.120). It remains a screen, not a compliance finding."
+    },
+    {
+      "date": "2026-10-10",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.export"
+      ],
+      "vectors": [],
+      "summary": "The mission export is now stable. Its KML and GeoJSON files are read back by GDAL, a separate implementation of both formats, which must find every waypoint in order, in the right place, at the height the chosen height reference gives."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "changed",
+      "tools": [
+        "drone.sensors.lidar-plan"
+      ],
+      "vectors": [],
+      "summary": "The lidar flight plan is now stable. The quality level it names is held to the minimum pulse densities in table 1 of the USGS Lidar Base Specification 2025 rev. A, with plans placed just above and just below each one."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "changed",
+      "tools": [
+        "drone.sensors.dataset-size"
+      ],
+      "vectors": [],
+      "summary": "The dataset size tool is now stable. Its LAS point cloud size is held to the header and record sizes the LAS 1.4 specification gives for each of the 11 point formats. Its compression figures remain assumptions you can change."
+    },
+    {
       "date": "2026-10-09",
       "kind": "changed",
       "tools": [
@@ -1504,6 +1826,15 @@
       "date": "2026-10-09",
       "kind": "changed",
       "tools": [
+        "drone.ops.speed-check"
+      ],
+      "vectors": [],
+      "summary": "The Part 107 groundspeed check is now stable, held to the limit as 14 CFR 107.51(a) states it, 87 knots (100 miles per hour), in mph, knots, m/s, and km/h, on both sides of the limit and exactly on it."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "changed",
+      "tools": [
         "aviation.altimetry.flight-level"
       ],
       "vectors": [],
@@ -1529,6 +1860,16 @@
       ],
       "vectors": [],
       "summary": "Coordinate system search and coordinate system transform are now stable: each has a derivation note, an independent worked example from PROJ 9.9 with the EPSG dataset, at least 20 golden vectors, and invariant tests."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "fixed",
+      "tools": [
+        "geometry.overlay.boolean",
+        "drone.photogrammetry.motion-blur"
+      ],
+      "vectors": [],
+      "summary": "The polygon overlap tool, with planar edges, stopped with an internal error when a longitude was absurdly large; it now refuses longitudes past 540° with a clear message. The motion-blur tool now lists the no-solution answer it gives at zero groundspeed among its errors. Both found by the fuzzer."
     },
     {
       "date": "2026-10-09",
@@ -1618,6 +1959,15 @@
       ],
       "vectors": [],
       "summary": "The spiral-curve-spiral tool draws the curve in plan: both tangents into the PI, the entry and exit spirals and the circular arc between, each point named with its station. The result also lists the alignment's points along the back tangent and toward the inside of the curve."
+    },
+    {
+      "date": "2026-10-09",
+      "kind": "added",
+      "tools": [
+        "drone.mission.survey-grid"
+      ],
+      "vectors": [],
+      "summary": "Survey grids take the camera's ground footprint across and along the line, as the ground sample distance tool gives it. The map then draws every photo's footprint, darker where photos overlap, and the result gives the forward and side overlap the spacings make, with a warning when the photos leave gaps. Without a footprint nothing changes."
     },
     {
       "date": "2026-10-09",
@@ -1762,6 +2112,24 @@
     },
     {
       "date": "2026-10-07",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.oblique-gsd"
+      ],
+      "vectors": [],
+      "summary": "The oblique GSD tool takes an optional location and camera heading, and then gives each footprint corner a latitude and longitude, so the page draws the trapezoid the image covers on the map. Results without a location are unchanged."
+    },
+    {
+      "date": "2026-10-07",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.survey-grid"
+      ],
+      "vectors": [],
+      "summary": "Survey grid waypoints now carry the flight height when one is given, so they can go straight into a mission export; the drone mapping workflow ends with a mission KML to download, and the VFR cross-country workflow offers its nav log as CSV. Existing results are unchanged."
+    },
+    {
+      "date": "2026-10-07",
       "kind": "added",
       "tools": [
         "navigation.geodesic.waypoints",
@@ -1769,6 +2137,65 @@
       ],
       "vectors": [],
       "summary": "The waypoints tool can lay its points along the great circle on a sphere of the IUGG mean radius, for comparison with the geodesic. Map pages for two-point routes have a Compare methods button that adds that great circle beside the geodesic and the rhumb line, with each line's length in the legend. Geodesic and rhumb results are unchanged."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "changed",
+      "tools": [
+        "drone.sensors.dataset-size",
+        "drone.sensors.lidar-plan"
+      ],
+      "vectors": [],
+      "summary": "The dataset estimator now shows the LAS 1.4 header, point-record sizes, and default format behind its point-cloud estimates. The lidar planner now shows the USGS QL1, QL2, and QL3 pulse-density thresholds behind its quality label. Calculated results are unchanged."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.facade",
+        "drone.sensors.thermal-footprint"
+      ],
+      "vectors": [],
+      "summary": "The facade scan now shows the Pix4D guidance behind its 75% and 60% overlap defaults, and the thermal footprint tool shows the FLIR 3 × 3 pixel rule behind its default target size. Calculated results are unchanged."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.gsd",
+        "drone.photogrammetry.altitude-for-gsd",
+        "drone.photogrammetry.trigger"
+      ],
+      "vectors": [],
+      "summary": "The GSD, height-for-GSD, and trigger tools now show the sourced camera and mission defaults used when the caller omits them: the 36 × 24 mm full-frame basis, the 400 ft altitude ceiling, and Pix4D's general and forest overlap presets. Calculated results are unchanged."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.gsd"
+      ],
+      "vectors": [],
+      "summary": "The GSD answer now says whether its resolution is finer than, within, or coarser than the approximately 1–5 cm/px range published as typical for a real UAV mapping flight. The answer cites Ruiz et al. (2013), Table 2, and does not present the range as a safety limit. Calculated results are unchanged."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "fixed",
+      "tools": [
+        "drone.ops.speed-check",
+        "drone.power.battery-energy"
+      ],
+      "vectors": [],
+      "summary": "The Part 107 speed check now draws groundspeed against the 87 kt limit, and the battery calculator draws usable energy against the full pack and landing reserve. Unsupported gauge declarations were removed, and a build gate now requires every declared gauge and profile chart to render its worked example. Results are unchanged."
+    },
+    {
+      "date": "2026-09-28",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.gcp-plan"
+      ],
+      "vectors": [],
+      "summary": "The GCP and checkpoint planner is now stable. Its 20 golden vectors cover every ASPRS Table C.1 area band, open and vegetated land, horizontal and vertical accuracy classes, the standard's published 1,500 km² example, and the table's upper limit. No calculated results changed."
     },
     {
       "date": "2026-09-28",
@@ -2013,6 +2440,17 @@
       "summary": "Overlap, union, or difference of two polygons (version 1.1.0) no longer loses or invents pieces where the polygons touch. A corner lying on the other polygon's edge, or on its own polygon's outline, sits a fraction of a micron off it once projected, and the side test could step across that gap: some unions came back empty and some differences a third too small. Corners within a millionth of the shapes' size (at most 1 mm) of another ring are now put on it first. Pieces that touch at a single point are now separate parts rather than one ring touching itself, which is not a valid polygon. Checked against GEOS on 400 pairs of touching and overlapping shapes through all four operations; results for polygons that do not touch are unchanged, and every earlier vector still passes."
     },
     {
+      "date": "2026-09-24",
+      "kind": "result-change",
+      "tools": [
+        "drone.photogrammetry.asprs-accuracy"
+      ],
+      "vectors": [
+        "drone.photogrammetry.asprs-accuracy v006"
+      ],
+      "summary": "ASPRS accuracy (version 1.1.0) is stable and now takes a list of checkpoint errors: it computes the RMSEs, tests NVA and horizontal accuracy against their classes, reports VVA as found, lists blunders over three times the target RMSE, and flags a mean error of 25% of the target or more and checkpoints not twice as accurate as the product. Answers for the old inputs are unchanged. Promotion removed EXPERIMENTAL_TOOL from its warnings, which moved INSUFFICIENT_CHECKPOINTS from index 1 to index 0; the superseded vector pinned the old index."
+    },
+    {
       "date": "2026-09-23",
       "kind": "fixed",
       "tools": [
@@ -2122,6 +2560,43 @@
     },
     {
       "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "drone.photogrammetry.trigger"
+      ],
+      "vectors": [
+        "drone.photogrammetry.trigger v010"
+      ],
+      "summary": "The forest overlap preset (version 1.1.0) is now 85% front and 85% side. It used 85% front and 70% side, but Pix4D's page recommends at least 85% frontal and side overlap for forest and dense vegetation; 85/70 is its advice for snow and sand. With the preset, flight lines are now closer together: 22.5 m instead of 45 m for a 1-inch camera at 100 m. The superseded vector pinned the old line spacing."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
+        "drone.sensors.vlos"
+      ],
+      "vectors": [],
+      "summary": "Visual line of sight (version 1.2.0) now warns when the ground visibility is below 5 km, the least EASA's guidelines recommend. It gave no warning at 1 km or 0.3 km. Above 5 km it still counts only 5 km, but it now credits that cap to the LBA guidance EASA points to, and cites it; it wrongly called 5 km the most the EASA procedure assumes. No distance changes."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
+        "drone.power.battery-energy",
+        "drone.links.link-budget",
+        "drone.sensors.dataset-size",
+        "drone.sensors.lidar-plan",
+        "aviation.atmosphere.humidity",
+        "aviation.performance.specific-range",
+        "aviation.weather.taf-decode",
+        "geodesy.magnetic.declination",
+        "time.sun.events"
+      ],
+      "vectors": [],
+      "summary": "Plain-number results in a fixed unit now show that unit: the battery current reads 9.7 A where it read 9.7, and decibels, gigabytes, pulses per square meter, grams per kilogram, nautical miles per gallon, hours, nanoteslas, and minutes now carry their units too. The numbers themselves do not change. Each tool's patch version went up."
+    },
+    {
+      "date": "2026-09-23",
       "kind": "fixed",
       "tools": [
         "survey.curves.unequal-vertical-curve"
@@ -2161,10 +2636,68 @@
       "date": "2026-09-23",
       "kind": "fixed",
       "tools": [
+        "drone.photogrammetry.image-count",
+        "drone.mission.survey-grid"
+      ],
+      "vectors": [],
+      "summary": "The worked example was titled a 600 m by 150 m field, but its corners are 602 m apart along the lines, which is why it gives 22 photos a line and 104 in all. The title now says 602 m by 150 m. No results change."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "drone.photogrammetry.image-count",
+        "drone.mission.survey-grid"
+      ],
+      "vectors": [
+        "drone.photogrammetry.image-count v001",
+        "drone.photogrammetry.image-count v002",
+        "drone.photogrammetry.image-count v003",
+        "drone.photogrammetry.image-count v004",
+        "drone.photogrammetry.image-count v005",
+        "drone.mission.survey-grid v001",
+        "drone.mission.survey-grid v002",
+        "drone.mission.survey-grid v003",
+        "drone.mission.survey-grid v004",
+        "drone.mission.survey-grid v005"
+      ],
+      "summary": "Image count and the survey grid (version 1.1.0) now count the way published flight planning does (Penn State GEOG 892): ⌈width / spacing⌉ + 1 lines with the outer lines on the edges, and ⌈length / photo spacing⌉ + 1 photos per line plus extra photos past each end, 2 by default (a new input; 0 leaves them out). Most areas gain a line. The Penn State block now gives its published 10 lines and 430 photos, where 1.0.0 gave 9 and 342. The superseded vectors pinned the old line counts."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
         "aviation.ifr.hold-entry"
       ],
       "vectors": [],
       "summary": "A left-turn hold flown exactly on the reciprocal of the inbound course got the parallel entry, while the mirror-image right-turn hold got the teardrop. Both entries are acceptable on that line, and the tool still says so, but it now names the teardrop for either turn direction, so a left hold mirrors a right one exactly. Every other heading is unchanged. The worked-out steps now show an arrival along the inbound course as 0 degrees rather than 360. The page diagram also drew each sector label on the wrong side of the fix, as a heading instead of where you arrive from, and drew the pattern to the east of the fix whatever the inbound course; both now match the AIM figure. The tool is now version 1.1.0 and stable."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "changed",
+      "tools": [
+        "drone.power.endurance"
+      ],
+      "vectors": [],
+      "summary": "Drone flight time is stable. It reproduces the endurance step of Bauersfeld and Scaramuzza's DJI Mavic 3 example (IEEE Robotics and Automation Letters, 2022): 4.89 Ah at 4 × 3.7 V and 89.5 W is 2,909 s, and 4.88 Ah at 107.0 W is 2,429 s, both within the rounding of the printed capacity. The derating field's help now asks for a percent, like 15, where it used to suggest 0.85, which the tool would have read as 0.85%. The reserve's help now says it is a share of the usable energy, which is what the tool has always computed. Results are unchanged."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "drone.photogrammetry.terrain-overlap"
+      ],
+      "vectors": [
+        "drone.photogrammetry.terrain-overlap v001",
+        "drone.photogrammetry.terrain-overlap v003",
+        "drone.photogrammetry.terrain-overlap v004",
+        "drone.photogrammetry.terrain-overlap v005",
+        "drone.photogrammetry.terrain-overlap v007",
+        "drone.photogrammetry.terrain-overlap v010",
+        "drone.photogrammetry.terrain-overlap v011",
+        "drone.photogrammetry.terrain-overlap v012"
+      ],
+      "summary": "Promoting this tool to stable removed EXPERIMENTAL_TOOL from its warnings, which moved OVERLAP_BELOW_TARGET from index 1 to index 0 and broke eight vectors that pinned the index. Nothing computed changed. v001, v003, v004, v005, v007, v010, v011, and v012 are superseded by v015 to v022, which name the warning with the meta.warnings.*.code form."
     },
     {
       "date": "2026-09-23",
@@ -2471,6 +3004,15 @@
       "date": "2026-09-19",
       "kind": "fixed",
       "tools": [
+        "drone.sensors.vlos"
+      ],
+      "vectors": [],
+      "summary": "VLOS guidance now takes ground visibility as at most 5 km, as EASA's procedure and the German LBA guidance assume, so VLOS never exceeds 1,500 m. Without a visibility it used only the aircraft's size, so a 10 m multirotor showed 3,290 m. It is now stable, matching the LBA's worked table, and cites EASA's guidelines at Issue 03 (17 July 2025). Tool version 1.1.0."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
         "survey.land.deed-plot"
       ],
       "vectors": [],
@@ -2484,6 +3026,15 @@
       ],
       "vectors": [],
       "summary": "The coordinate reader had three defects, found by 1,500 independently written strings in ten notations and now fixed: spaced DMS with a one- or two-digit longitude (like 30 34 14.3 N 1 25 23.9 E) was misread as packed aviation notation, so 1°25′ became 125°; signed DMS with degree signs and no hemisphere letters crashed; and one-digit decimal degrees with a hemisphere letter could fail. Tool version 1.1.0. It is now stable."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "drone.power.battery-energy"
+      ],
+      "vectors": [],
+      "summary": "Battery energy (mAh to Wh) is now stable. It matches the FAA PackSafe worked example (12 V and 8 Ah is 96 Wh) and 19 vectors from a separate implementation. Results are unchanged."
     },
     {
       "date": "2026-09-19",
@@ -2644,6 +3195,16 @@
         "survey.reduction.combined-factor v006"
       ],
       "summary": "Traverse closure and the combined grid-to-ground factor are now stable, so their results no longer carry the EXPERIMENTAL_TOOL warning; the perfect-closure and elevation-as-ellipsoid-height warnings moved to the first position. Both match published worked examples (University of Memphis traverse notes and NOAA Manual NOS NGS 5) to every printed digit. No numbers changed."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.gsd",
+        "drone.photogrammetry.altitude-for-gsd"
+      ],
+      "vectors": [],
+      "summary": "Ground sampling distance and height for a target GSD are now stable. Both match a published worked example (a 1-inch camera at 120 m gives 3.13 cm per pixel) and 20 vectors each from a separate implementation. Results are unchanged."
     },
     {
       "date": "2026-09-19",

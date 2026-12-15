@@ -20,7 +20,7 @@ g_i ground elevation at waypoint i from the DEM (m above sea level, any length u
 
 ## Domain
 
-1 to 10,000 waypoints, latitudes from −90° to 90°, longitudes normalized to [−180°, 180°) with a notice, ground elevations from −500 m to 9,000 m, a height over the ground from 0 to 1,000 m, a margin from 0 to 500 m, and a DEM accuracy from 0 to 1,000 m. Heights above takeoff need the takeoff elevation. A missing acknowledgment, DEM name, or accuracy is an input error.
+1 to 10,000 waypoints, latitudes from −90° to 90°, longitudes normalized to [−180°, 180°) with a notice, ground elevations from −500 m to 9,000 m, a height over the ground from 0 to 1,000 m, a margin from 0 to 500 m, and a DEM accuracy from 0 to 1,000 m. Heights above takeoff need the takeoff elevation, held to the same −500 m to 9,000 m as the ground. A missing acknowledgment, DEM name, or accuracy is an input error.
 
 ## Approximations
 
@@ -43,7 +43,7 @@ The ground elevations are inputs, so the independent part of the example is the 
 
 ## Differential tests
 
-- `tools/vectors/gen_drone_heights.py`: a separate Python statement of the sums, with N from GeographicLib GeoidEval, at 16 missions (the spec ridge with the default, zero, and 25 m margins, feet in and out, the Alps, Cape Town, Reykjavik, the antimeridian, the Dead Sea below sea level, Everest above takeoff, a 30-waypoint climb) and 7 refusals
+- `tools/vectors/gen_drone_heights.py`: a separate Python statement of the sums, with N from GeographicLib GeoidEval, at 17 missions (the spec ridge with the default, zero, and 25 m margins, feet in and out, the Alps, Cape Town, Reykjavik, the antimeridian, the Dead Sea below sea level, Everest above takeoff, a 30-waypoint climb) and 9 refusals (two, added 2026-12-14, a takeoff elevation outside −500 m to 9,000 m), plus the Dead Sea above a takeoff below sea level
 - `core/vectors/drone.mission.terrain-following.jsonl`: those 23 vectors, run through the core on every build
 
 ## Invariants

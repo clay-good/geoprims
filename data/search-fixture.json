@@ -350,6 +350,10 @@
       "expect": "drone.ops.structure-altitude"
     },
     {
+      "query": "terrain following waypoint heights",
+      "expect": "drone.mission.terrain-following"
+    },
+    {
       "query": "DMS to decimal degrees converter",
       "expect": "geodesy.parse.parse-dms"
     },

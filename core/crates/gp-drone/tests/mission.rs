@@ -1099,3 +1099,151 @@ fn facade_invariants() {
         }
     }
 }
+
+/// Terrain following (mission-patterns, "Altitude references on every
+/// waypoint"): at 80 m over a ridge, each waypoint's MSL height is its DEM
+/// ground plus 80 m plus the margin, and the DEM and its accuracy are listed.
+/// Above takeoff and above the ellipsoid are the same heights moved by the
+/// takeoff elevation and by EGM96 N, the N the Part 107 tool uses at a site.
+#[test]
+fn terrain_following_scenario_and_invariants() {
+    gp_base::assets::put(
+        "egm96-15@2009-08-29/egm96-15.pgm",
+        include_bytes!("../../../../assets/data/egm96-15/2009-08-29/egm96-15.pgm"),
+    );
+    let ground = [1810.0, 1862.0, 1905.0, 1871.0, 1799.5];
+    let wps: Vec<Value> = ground
+        .iter()
+        .enumerate()
+        .map(|(i, g)| json!({"lat": 39.74, "lon": -105.25 + 0.005 * i as f64, "ground": format!("{g} m")}))
+        .collect();
+    let base = json!({"waypoints": wps, "height_agl": "80 m", "dem_name": "Copernicus GLO-30", "dem_accuracy": "4 m", "surface_model_acknowledged": "yes"});
+    let with = |k: &str, v: Value| {
+        let mut b = base.clone();
+        b[k] = v;
+        b
+    };
+    let id = "drone.mission.terrain-following";
+    // Blocked until the notice is acknowledged.
+    let mut blocked = base.clone();
+    blocked
+        .as_object_mut()
+        .unwrap()
+        .remove("surface_model_acknowledged");
+    assert_eq!(call(id, &blocked)["ok"], false);
+    for margin in [0.0, 15.0, 40.0] {
+        let msl = call(id, &with("clearance_margin", json!(format!("{margin} m"))));
+        assert_eq!(msl["ok"], true, "{msl}");
+        let dem = msl["result"]["dem"].as_str().unwrap();
+        assert!(
+            dem.contains("Copernicus GLO-30") && dem.contains("4 m"),
+            "{dem}"
+        );
+        let takeoff = call(id, &{
+            let mut b = with("clearance_margin", json!(format!("{margin} m")));
+            b["output_reference"] = json!("takeoff");
+            b["takeoff_elevation"] = json!("1810 m");
+            b
+        });
+        let hae = call(id, &{
+            let mut b = with("clearance_margin", json!(format!("{margin} m")));
+            b["output_reference"] = json!("hae");
+            b
+        });
+        for (i, g) in ground.iter().enumerate() {
+            let h = |r: &Value| {
+                r["result"]["waypoints"][i]["height"]["value"]
+                    .as_f64()
+                    .unwrap()
+            };
+            assert!((h(&msl) - (g + 80.0 + margin)).abs() < 1e-9);
+            assert!((h(&takeoff) - (h(&msl) - 1810.0)).abs() < 1e-9);
+            // The same N as the Part 107 tool's HAE limit at this point.
+            let p107 = call(
+                "drone.ops.part107-altitude",
+                &json!({"ground_elevation": "0 ft", "lat": 39.74, "lon": -105.25 + 0.005 * i as f64}),
+            );
+            let n =
+                (num(&p107, "result.max_hae.value") - num(&p107, "result.max_msl.value")) * 0.3048;
+            assert!((h(&hae) - h(&msl) - n).abs() < 1e-6, "{n}");
+            assert!((-107.0..86.0).contains(&n));
+            assert_eq!(hae["result"]["waypoints"][i]["reference"], "hae");
+        }
+        let hi = ground.iter().cloned().fold(f64::MIN, f64::max) + 80.0 + margin;
+        assert!((num(&msl, "result.highest.value") - hi).abs() < 1e-9);
+        assert!((num(&msl, "result.clearance_margin.value") - margin).abs() < 1e-12);
+    }
+    // The default margin is 15 m.
+    let r = call(id, &base);
+    assert!(
+        (r["result"]["waypoints"][0]["height"]["value"]
+            .as_f64()
+            .unwrap()
+            - (1810.0 + 95.0))
+            .abs()
+            < 1e-9
+    );
+}
+
+/// The check is the geofence tool without the outline: on every input in its
+/// vector file the counts and flagged list match, an inside waypoint is never
+/// flagged, a wider fence never adds or worsens an outside waypoint, and the
+/// counts never exceed the waypoints checked.
+#[test]
+fn geofence_check_invariants() {
+    let text = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../vectors/drone.mission.geofence-check.jsonl"),
+    )
+    .unwrap();
+    let mut checked = 0;
+    for line in text.lines() {
+        let v: Value = serde_json::from_str(line).unwrap();
+        let input = &v["input"];
+        let r = call("drone.mission.geofence-check", input);
+        if r["ok"] != true {
+            continue;
+        }
+        let g = call("drone.mission.geofence", input);
+        for k in ["outside_count", "warning_count", "flagged"] {
+            assert_eq!(r["result"][k], g["result"][k], "{k}: {input}");
+        }
+        let n = num(&r, "result.waypoints_checked");
+        let out = num(&r, "result.outside_count");
+        let warn = r["result"]["warning_count"].as_f64().unwrap_or(0.0);
+        assert!(out + warn <= n);
+        let d = input["distance"]
+            .as_str()
+            .unwrap()
+            .trim_end_matches(" m")
+            .parse::<f64>()
+            .unwrap();
+        let mut wider = input.clone();
+        wider["distance"] = json!(format!("{} m", d * 1.5));
+        if let Some(w) = wider.as_object_mut() {
+            w.remove("warning_distance");
+        }
+        let w = call("drone.mission.geofence-check", &wider);
+        assert!(num(&w, "result.outside_count") <= out, "{w}");
+        for f in w["result"]["flagged"].as_array().unwrap() {
+            let i = f["waypoint"].as_f64().unwrap();
+            let before = r["result"]["flagged"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|x| x["waypoint"].as_f64() == Some(i))
+                .expect("a waypoint outside the wider fence was outside the narrower one");
+            assert!(f["beyond"]["value"].as_f64() < before["beyond"]["value"].as_f64());
+        }
+        // A waypoint at an area corner is inside and never flagged.
+        if input["area"].is_array() && input.get("shape").is_none() {
+            let mut at = input.clone();
+            at["waypoints"] = json!([input["area"][0].clone()]);
+            at.as_object_mut().unwrap().remove("warning_distance");
+            let c = call("drone.mission.geofence-check", &at);
+            assert_eq!(num(&c, "result.outside_count"), 0.0, "{c}");
+        }
+        checked += 1;
+    }
+    assert!(checked >= 25, "{checked}");
+}

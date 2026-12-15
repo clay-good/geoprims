@@ -383,6 +383,14 @@ fn run_covering(ctx: &mut Ctx) -> Result<Json, ToolError> {
             (Some(s), Some(n), Some(w), Some(e), None) => {
                 let dg = units::by_symbol(QT::Angle, "deg").expect("deg");
                 let (south, north, west, east) = (s.to(dg), n.to(dg), w.to(dg), e.to(dg));
+                for (v, at) in [(south, "/south"), (north, "/north")] {
+                    if !(-90.0..=90.0).contains(&v) {
+                        return Err(ToolError::invalid(
+                            at,
+                            "A latitude edge must be between -90° and 90°.",
+                        ));
+                    }
+                }
                 if south >= north {
                     return Err(ToolError::invalid(
                         "/south",
@@ -689,7 +697,7 @@ const COVER_ROW: &[Field] = &[
 
 pub static COVERING: ToolDef = ToolDef {
     id: "indexing.s2.covering",
-    version: "2.0.0",
+    version: "2.0.1",
     title: "S2 cells covering a region",
     summary: "The S2 cells that cover a latitude and longitude rectangle, a circle around a point, or a polygon with holes, within a level range and a cell budget.",
     aliases: &[

@@ -344,6 +344,8 @@
       "definition": "A grid of elevations. A surface model includes buildings and canopy; a terrain model is the ground beneath them.",
       "source": "copernicus-dem",
       "relatedTools": [
+        "drone.mission.terrain-following",
+        "drone.photogrammetry.terrain-overlap",
         "raster.hydrology.fill",
         "raster.hydrology.flow-accumulation",
         "raster.hydrology.flow-direction",
@@ -512,6 +514,7 @@
       "definition": "A global gravity model whose geoid converts GPS ellipsoid heights to heights above mean sea level, to within about a meter.",
       "source": "egm96",
       "relatedTools": [
+        "drone.mission.terrain-following",
         "geodesy.geoid.geoid-height",
         "geodesy.height.orthometric-to-ellipsoidal"
       ]
@@ -2572,6 +2575,7 @@
       "definition": "The US Department of Defense global reference frame and ellipsoid that GPS uses; the current version is WGS 84.",
       "source": "nga-wgs84",
       "relatedTools": [
+        "drone.mission.terrain-following",
         "geodesy.datum.etrf",
         "geodesy.datum.itrf",
         "geodesy.datum.legacy",

@@ -547,7 +547,7 @@
     },
     "drone.mission": {
       "summary": "Flight patterns for mapping and inspection.",
-      "intro": "Flight patterns for mapping and inspection: a serpentine survey grid over an area, corridor lines along a road or pipeline, an orbit around a tower, facade passes up a wall, a geofence, and waypoint export as KML, GeoJSON, or CSV. It is for mapping and inspection pilots. Start with the survey grid for an area map, using the line and photo spacing from the overlap and trigger tool. Check the height reference before you fly: a constant height above takeoff is not a constant height above the ground, and overlap drops over hills.",
+      "intro": "Flight patterns for mapping and inspection: a serpentine survey grid over an area, corridor lines along a road or pipeline, an orbit around a tower, facade passes up a wall, a geofence, heights that follow the ground from a DEM, and waypoint export as KML, GeoJSON, or CSV. It is for mapping and inspection pilots. Start with the survey grid for an area map, using the line and photo spacing from the overlap and trigger tool. Check the height reference before you fly: a constant height above takeoff is not a constant height above the ground, and overlap drops over hills.",
       "tasks": [
         {
           "want": "lay out a mapping grid over an area",
@@ -586,6 +586,12 @@
           "tools": [
             "geofence",
             "geofence-check"
+          ]
+        },
+        {
+          "want": "hold one height over hilly ground",
+          "tools": [
+            "terrain-following"
           ]
         },
         {

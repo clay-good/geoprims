@@ -6,8 +6,10 @@ pub mod asprs;
 pub mod classic;
 pub mod export;
 pub mod facade;
+pub mod follow;
 pub mod gcp;
 pub mod geofence;
+mod heights;
 pub mod links;
 pub mod mission;
 pub mod oblique;
@@ -1900,6 +1902,7 @@ pub static TOOLS: &[&ToolDef] = &[
     &mission::IMAGE_COUNT,
     &mission::CORRIDOR,
     &mission::ORBIT,
+    &follow::TERRAIN_FOLLOWING,
     &sorties::SORTIES,
 ];
 

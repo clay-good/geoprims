@@ -11,6 +11,9 @@ use gp_base::tool::{
     Assumption, Ctx, Example, Field, Kind, Layer, Precision, Q, Reference, Related, ToolDef,
 };
 use gp_base::units::{self, Quantity as QT};
+use gp_geo::point;
+
+use crate::heights;
 
 pub use gp_base::regulation::{Rule, rule};
 
@@ -288,8 +291,23 @@ fn run_part108_reference(_: &mut Ctx) -> Result<Json, ToolError> {
 
 // ---------------------------------------------------------------- Part 107 altitude
 
+/// The site, for the EGM96 geoid height behind the HAE limit.
+const SITE_LAT: Field = Field {
+    required: false,
+    core: false,
+    help: "Of the site, for the geoid: decimal degrees, like 39.7392",
+    ..point::lat_field("lat", "Latitude")
+};
+const SITE_LON: Field = Field {
+    required: false,
+    core: false,
+    help: "Of the site, for the geoid: decimal degrees, like -104.9903",
+    ..point::lon_field("lon", "Longitude")
+};
+
 pub static PART107_ALTITUDE: ToolDef = ToolDef {
     id: "drone.ops.part107-altitude",
+    version: "1.1.0",
     stability: gp_base::tool::Stability::Stable,
     title: "Part 107 maximum altitude",
     summary: "Your maximum altitude under 14 CFR 107.51: 400 ft above ground, or up to 400 ft above a structure when you stay within 400 ft of it, shown above ground, above sea level, and above the ellipsoid.",
@@ -340,6 +358,8 @@ pub static PART107_ALTITUDE: ToolDef = ToolDef {
             QT::Length,
             "m",
         ),
+        SITE_LAT,
+        SITE_LON,
     ],
     outputs: &[
         out(
@@ -368,22 +388,38 @@ pub static PART107_ALTITUDE: ToolDef = ToolDef {
             0,
         )
         .optional(),
+        text(
+            "geoid_used",
+            "Geoid used",
+            "The geoid height N behind the HAE limit, and where it came from",
+            200,
+        )
+        .optional(),
         text("basis", "Why", "Which part of §107.51(b) applies", 300),
         NOTICE,
     ],
-    warnings: &["UNIT_ASSUMED"],
+    warnings: &["UNIT_ASSUMED", "INPUT_NORMALIZED"],
     model: "14 CFR 107.51(b): 400 ft AGL, unless within a 400 ft radius of a structure and no higher than 400 ft above its immediate uppermost limit",
-    accuracy: "Arithmetic on the rule and your inputs. MSL and HAE limits are only as good as the ground elevation and geoid height you enter.",
-    when_to_use: "Use this when you fly under Part 107 and want the highest altitude you may reach: 400 ft above the ground in open country, or up to 400 ft above the top of a tower, building, or other structure while you stay within 400 ft of it sideways. Add the ground elevation to get the ceiling above sea level, and the geoid height for the ellipsoid height a GPS autopilot may use.",
-    limitations: "This is the altitude limit of 14 CFR 107.51(b) only. It does not grant airspace access: in Class B, C, D, or surface Class E airspace you still need an FAA authorization, and a waiver, TFR, or local restriction can set a lower or higher limit. Structure height is measured from the ground at its base, so on sloping ground the height above the ground under the drone can differ. The sea-level and ellipsoid figures add your ground elevation and geoid height as entered; a geoid height without a ground elevation is not used. It does not cover recreational flying under 49 U.S.C. 44809. Not legal advice.",
-    references: &[PART_107],
-    examples: &[Example {
-        id: "primary",
-        title: "200 ft from a 300 ft tower",
-        input: r#"{"structure_height":"300 ft","structure_distance":"200 ft"}"#,
-        source: "add-drone-suite altitude scenario: 700 ft AGL (300 + 400)",
-    }],
+    accuracy: "Arithmetic on the rule and your inputs. The MSL limit is only as good as the ground elevation you enter. The HAE limit adds the geoid height you enter, or EGM96 at the site you give, interpolated within 0.17 m of the full model; EGM96 itself is good to about 0.5-1 m.",
+    when_to_use: "Use this when you fly under Part 107 and want the highest altitude you may reach: 400 ft above the ground in open country, or up to 400 ft above the top of a tower, building, or other structure while you stay within 400 ft of it sideways. Add the ground elevation to get the ceiling above sea level, and the site's latitude and longitude (or a geoid height) for the ellipsoid height a GPS autopilot may use.",
+    limitations: "This is the altitude limit of 14 CFR 107.51(b) only. It does not grant airspace access: in Class B, C, D, or surface Class E airspace you still need an FAA authorization, and a waiver, TFR, or local restriction can set a lower or higher limit. Structure height is measured from the ground at its base, so on sloping ground the height above the ground under the drone can differ. The sea-level and ellipsoid figures add your ground elevation and geoid height as entered; a geoid height or a site without a ground elevation is not used. From a site, the geoid is the global EGM96 model, not a national one such as GEOID18, and a geoid height you enter takes its place. It does not look up the ground elevation. It does not cover recreational flying under 49 U.S.C. 44809. Not legal advice.",
+    references: &[PART_107, heights::EGM96_REF],
+    examples: &[
+        Example {
+            id: "primary",
+            title: "200 ft from a 300 ft tower",
+            input: r#"{"structure_height":"300 ft","structure_distance":"200 ft"}"#,
+            source: "add-drone-suite altitude scenario: 700 ft AGL (300 + 400)",
+        },
+        Example {
+            id: "denver-hae",
+            title: "Open ground at 5,280 ft in Denver, as MSL and HAE",
+            input: r#"{"ground_elevation":"5280 ft","lat":39.7392,"lon":-104.9903}"#,
+            source: "add-drone-suite MSL scenario: 5,680 ft MSL; EGM96 N = -16.9928 m from GeographicLib GeoidEval 2.x (egm96-15, cubic)",
+        },
+    ],
     primary_example: "primary",
+    assets: &[heights::EGM96_ID],
     visualization: &[Layer {
         kind: "profile-chart",
         map: &[("value", "max_agl")],
@@ -430,6 +466,8 @@ pub static PART107_ALTITUDE: ToolDef = ToolDef {
 
 pub static STRUCTURE_ALTITUDE: ToolDef = ToolDef {
     id: "drone.ops.structure-altitude",
+    version: "1.1.0",
+    stability: gp_base::tool::Stability::Stable,
     title: "Part 107 altitude near a structure",
     summary: "The highest a small drone may fly beside a tower, building, or other structure under 14 CFR 107.51(b): 400 ft above its top when within 400 ft of it.",
     aliases: &[
@@ -452,22 +490,33 @@ pub static STRUCTURE_ALTITUDE: ToolDef = ToolDef {
         PART107_ALTITUDE.inputs[1].required(),
         PART107_ALTITUDE.inputs[2],
         PART107_ALTITUDE.inputs[3],
+        PART107_ALTITUDE.inputs[4],
+        PART107_ALTITUDE.inputs[5],
     ],
     outputs: PART107_ALTITUDE.outputs,
     errors: PART107_ALTITUDE.errors,
-    warnings: &["EXPERIMENTAL_TOOL"],
-    model: "14 CFR 107.51(b): 400 ft above ground level, or within a 400 ft radius of a structure, 400 ft above the structure's immediate uppermost limit; MSL = ground elevation + the limit above ground",
-    accuracy: "The rule's own numbers, from a dated regulatory reference; the heights are as accurate as the structure height and ground elevation entered",
-    when_to_use: "Use this when planning an inspection or a flight beside a tower, a building, a bridge, or a similar structure. Enter the structure's height above the ground and your horizontal distance from it. The tool returns the highest altitude above ground the rule allows there, and says whether the structure exception applies. Add the ground elevation to get the limit as an altitude above mean sea level.",
+    warnings: &["INPUT_NORMALIZED"],
+    model: "14 CFR 107.51(b): 400 ft above ground level, or within a 400 ft radius of a structure, 400 ft above the structure's immediate uppermost limit; MSL = ground elevation + the limit above ground; HAE = MSL + N, the geoid height entered or EGM96 at the site",
+    accuracy: "The rule's own numbers, from a dated regulatory reference; the heights are as accurate as the structure height and ground elevation entered. From a site, EGM96 is interpolated within 0.17 m of the model, which is good to about 0.5-1 m.",
+    when_to_use: "Use this when planning an inspection or a flight beside a tower, a building, a bridge, or a similar structure. Enter the structure's height above the ground and your horizontal distance from it. The tool returns the highest altitude above ground the rule allows there, and says whether the structure exception applies. Add the ground elevation to get the limit as an altitude above mean sea level, and the site's latitude and longitude for the height above the ellipsoid.",
     limitations: "This states the Part 107 altitude rule and nothing else. Controlled airspace, a LAANC ceiling, a temporary flight restriction, or a waiver can set a lower or different limit, and the structure's owner may not allow the flight. The exception follows the structure, so the limit drops back to 400 ft above ground once you are more than 400 ft from it. It is a planning aid, not legal advice.",
     references: PART107_ALTITUDE.references,
-    examples: &[Example {
-        id: "primary",
-        title: "250 ft from a 1,150 ft tower",
-        input: r#"{"structure_height":"1150 ft","structure_distance":"250 ft"}"#,
-        source: "14 CFR 107.51(b): within 400 ft of the structure, 400 ft above its top is 1,550 ft above ground",
-    }],
+    examples: &[
+        Example {
+            id: "primary",
+            title: "250 ft from a 1,150 ft tower",
+            input: r#"{"structure_height":"1150 ft","structure_distance":"250 ft"}"#,
+            source: "14 CFR 107.51(b): within 400 ft of the structure, 400 ft above its top is 1,550 ft above ground",
+        },
+        Example {
+            id: "denver-hae",
+            title: "1,000 ft from a 300 ft mast in Denver, as MSL and HAE",
+            input: r#"{"structure_height":"300 ft","structure_distance":"1000 ft","ground_elevation":"5280 ft","lat":39.7392,"lon":-104.9903}"#,
+            source: "14 CFR 107.51(b) prints 400 ft above ground beyond the radius: 5,680 ft MSL; EGM96 N = -16.9928 m from GeographicLib GeoidEval (egm96-15, cubic) gives 5,624.25 ft HAE",
+        },
+    ],
     primary_example: "primary",
+    assets: PART107_ALTITUDE.assets,
     visualization: &[Layer {
         kind: "table-only",
         map: &[],
@@ -588,12 +637,52 @@ fn altitude(ctx: &mut Ctx) -> Result<Json, ToolError> {
         }
     }
     let mut o = vec![("max_agl", ctx.out("max_agl", q(max, QT::Length, "ft")))];
+    let site = match (ctx.raw("lat").is_some(), ctx.raw("lon").is_some()) {
+        (true, true) => Some((point::lat_angle(ctx, "lat")?, point::lon_angle(ctx, "lon")?)),
+        (false, false) => None,
+        (has_lat, _) => {
+            return Err(ToolError::invalid(
+                if has_lat { "/lon" } else { "/lat" },
+                "Give both the latitude and the longitude of the site, or neither.",
+            ));
+        }
+    };
     if let Some(g) = ctx.quantity("ground_elevation")? {
         let msl = g.to(ft) + max;
         o.push(("max_msl", ctx.out("max_msl", q(msl, QT::Length, "ft"))));
-        if let Some(n) = ctx.quantity("geoid_height")? {
-            let hae = q(msl, QT::Length, "ft").base() + n.base();
+        let fmt = ctx.options.format;
+        let geoid = match (ctx.quantity("geoid_height")?, site) {
+            (Some(n), _) => Some((
+                n.base(),
+                format!(
+                    "N = {} m, as entered{}",
+                    display::number(n.base(), Precision::Decimals(3), fmt),
+                    if site.is_some() {
+                        "; it takes the place of EGM96 at the site"
+                    } else {
+                        ""
+                    }
+                ),
+            )),
+            (None, Some((lat, lon))) => {
+                let (n, err) = heights::egm96(ctx, &[(lat, lon)])?;
+                Some((
+                    n[0],
+                    format!(
+                        "N = {} m from EGM96 at {}°, {}° (interpolated within {} m of the model)",
+                        display::number(n[0], Precision::Decimals(3), fmt),
+                        display::number(lat, Precision::Decimals(6), fmt),
+                        display::number(lon, Precision::Decimals(6), fmt),
+                        display::number(err, Precision::Decimals(3), fmt),
+                    ),
+                ))
+            }
+            (None, None) => None,
+        };
+        if let Some((n, used)) = geoid {
+            let hae = q(msl, QT::Length, "ft").base() + n;
             o.push(("max_hae", ctx.out("max_hae", q(hae, QT::Length, "m"))));
+            o.push(("geoid_used", Json::str(used)));
         }
     }
     o.push(("basis", Json::str(basis)));

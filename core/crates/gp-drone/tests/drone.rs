@@ -13,6 +13,15 @@ fn repo(path: &str) -> String {
     std::fs::read_to_string(&p).unwrap_or_else(|e| panic!("read {}: {e}", p.display()))
 }
 
+/// The host supplies data assets; the test plays the host. The store is
+/// thread-local, so each test that reads the geoid puts it first.
+fn geoid() {
+    gp_base::assets::put(
+        "egm96-15@2009-08-29/egm96-15.pgm",
+        include_bytes!("../../../../assets/data/egm96-15/2009-08-29/egm96-15.pgm"),
+    );
+}
+
 fn call(id: &str, input: &str) -> Value {
     serde_json::from_str(&REGISTRY.invoke(id, input)).expect("envelope is JSON")
 }
@@ -36,6 +45,7 @@ const CAM: &str = r#""sensor_width":"13.2 mm","sensor_height":"8.8 mm","focal_le
 
 #[test]
 fn catalog_examples_vectors() {
+    geoid();
     let tax: Value = serde_json::from_str(&repo("data/taxonomy.json")).unwrap();
     let owned: Vec<(String, Vec<String>)> = tax["domains"]
         .as_object()
@@ -1025,5 +1035,70 @@ fn checkpoint_requirements_invariants() {
             assert_eq!(r["checkpoint_rmse_h"]["value"], 2.5);
             assert_eq!(r["checkpoint_rmse_v"]["value"], 5.0);
         }
+    }
+}
+
+#[test]
+fn terrain_overlap_profile_invariants() {
+    // A ground profile gives the same answer as its highest point entered by
+    // hand, whatever the order of the samples or the datum they are on, and
+    // says where that point is.
+    let base = r#""height":"120 m","front_overlap":80,"side_overlap":70,"target_overlap":60"#;
+    let ridge = [
+        (0.0, 3.5),
+        (150.0, 18.0),
+        (300.0, 44.25),
+        (450.0, 31.0),
+        (600.0, -6.0),
+    ];
+    let rows = |shift: f64, order: &[usize]| -> String {
+        order
+            .iter()
+            .map(|&i| {
+                let (d, e) = ridge[i];
+                format!(r#"{{"distance":"{d} m","elevation":"{} m"}}"#, e + shift)
+            })
+            .collect::<Vec<_>>()
+            .join(",")
+    };
+    let hand = call(
+        "drone.photogrammetry.terrain-overlap",
+        &format!(r#"{{{base},"highest_terrain":"44.25 m"}}"#),
+    );
+    assert_eq!(hand["ok"], true, "{hand}");
+    for (shift, order) in [
+        (0.0, [0, 1, 2, 3, 4]),
+        (1600.0, [4, 3, 2, 1, 0]),
+        (-120.5, [2, 0, 4, 1, 3]),
+        (8000.0, [1, 3, 0, 4, 2]),
+    ] {
+        let takeoff = if shift == 0.0 {
+            String::new()
+        } else {
+            format!(r#","takeoff_elevation":"{shift} m""#)
+        };
+        let r = call(
+            "drone.photogrammetry.terrain-overlap",
+            &format!(
+                r#"{{{base},"terrain_profile":[{}]{takeoff}}}"#,
+                rows(shift, &order)
+            ),
+        );
+        assert_eq!(r["ok"], true, "{r}");
+        for k in [
+            "effective_height.value",
+            "front_overlap_worst",
+            "side_overlap_worst",
+            "min_height.value",
+        ] {
+            let (a, b) = (
+                num(&r, &format!("result.{k}")),
+                num(&hand, &format!("result.{k}")),
+            );
+            assert!((a - b).abs() < 1e-9 * b.abs().max(1.0), "{k}: {a} vs {b}");
+        }
+        assert!((num(&r, "result.highest_terrain_used.value") - 44.25).abs() < 1e-9);
+        assert!((num(&r, "result.highest_at.value") - 300.0).abs() < 1e-12);
+        assert_eq!(codes(&r), codes(&hand));
     }
 }

@@ -63,8 +63,24 @@ const fn m_field(name: &'static str, title: &'static str, help: &'static str) ->
     )
 }
 
+/// A ground profile along the flight: heights read from a DEM, in order.
+const PROFILE_ROW: &[Field] = &[
+    m_field(
+        "distance",
+        "Distance along",
+        "From the start of the line, like 250 m; optional",
+    ),
+    m_field(
+        "elevation",
+        "Ground elevation",
+        "From your DEM, like 1,640 m above sea level",
+    )
+    .required(),
+];
+
 pub static TERRAIN_OVERLAP: ToolDef = ToolDef {
     id: "drone.photogrammetry.terrain-overlap",
+    version: "1.1.0",
     stability: gp_base::tool::Stability::Stable,
     title: "Overlap over high terrain",
     summary: "A mission flown at one height above takeoff is closer to the ground over hills, so photos cover less and overlap drops. The lowest overlap and the height left over the highest ground.",
@@ -96,10 +112,24 @@ pub static TERRAIN_OVERLAP: ToolDef = ToolDef {
         m_field(
             "highest_terrain",
             "Highest ground",
-            "Its height above the takeoff point, like 40 m",
+            "Its height above the takeoff point, like 40 m; or give a ground profile",
         )
-        .required()
         .core(),
+        Field::new(
+            "terrain_profile",
+            "Ground profile",
+            "Instead of the highest ground: elevations read from a DEM along the flight, one per line, like 1,640 m",
+            Kind::List {
+                items: PROFILE_ROW,
+                min: 1,
+                max: 10_000,
+            },
+        ),
+        m_field(
+            "takeoff_elevation",
+            "Takeoff elevation",
+            "On the profile's datum, like 1,600 m; 0 if the profile is already above takeoff",
+        ),
         pct(
             "front_overlap",
             "Planned front overlap",
@@ -174,13 +204,27 @@ pub static TERRAIN_OVERLAP: ToolDef = ToolDef {
         )
         .precision(Precision::Decimals(1))
         .optional(),
+        m_field(
+            "highest_terrain_used",
+            "Highest ground on the profile",
+            "Above takeoff",
+        )
+        .precision(Precision::Decimals(1))
+        .optional(),
+        m_field(
+            "highest_at",
+            "Where",
+            "Distance along the profile to the highest ground",
+        )
+        .precision(Precision::Decimals(1))
+        .optional(),
     ],
     errors: &[],
     warnings: &["OVERLAP_BELOW_TARGET"],
     model: "The footprint scales with height above the ground, h − t, while photo and line spacing stay fixed from the flat plan at h. Overlap there = 1 − (1 − o)·h/(h − t); GSD = pixel pitch × (h − t)/f. The height that keeps overlap o_min at the terrain solves (1 − o)·h/(h − t) = 1 − o_min for h, with spacing replanned at that height (Wolf, Dewitt & Wilkinson 2014, ch. 18)",
-    accuracy: "Exact for a vertical camera over the stated highest ground; use the highest point along any flight line, and a DEM profile for more",
-    when_to_use: "Use this before you fly a mapping mission over hills at one height above the takeoff point. It shows how much front and side overlap is left over the highest ground, and the height to fly instead so the overlap there stays at the lowest value your processing software accepts.",
-    limitations: "It checks one highest point, not a full terrain profile, and assumes a camera pointing straight down. Trees and buildings on the high ground bring the surface even closer. Flying higher to hold overlap also coarsens the GSD over low ground, and the new height must still fit your altitude limit. A terrain-following flight avoids the problem instead.",
+    accuracy: "Exact for a vertical camera over the stated highest ground. From a profile, only as good as the DEM and its spacing: a peak between samples is missed",
+    when_to_use: "Use this before you fly a mapping mission over hills at one height above the takeoff point. It shows how much front and side overlap is left over the highest ground, and the height to fly instead so the overlap there stays at the lowest value your processing software accepts. Enter the highest ground, or paste a profile of elevations read from a DEM.",
+    limitations: "It checks the highest point, entered or found on the profile you paste, and assumes a camera pointing straight down. It does not read a DEM for you, and a peak between profile samples is missed. Trees and buildings on the high ground bring the surface even closer. Flying higher to hold overlap also coarsens the GSD over low ground, and the new height must still fit your altitude limit. A terrain-following flight avoids the problem instead.",
     references: &[WOLF, PRYOR],
     examples: &[
         Example {
@@ -188,6 +232,12 @@ pub static TERRAIN_OVERLAP: ToolDef = ToolDef {
             title: "100 m above takeoff over a 40 m hill at 75/65 overlap",
             input: r#"{"height":"100 m","highest_terrain":"40 m","front_overlap":75,"side_overlap":65}"#,
             source: "add-drone-suite hill scenario",
+        },
+        Example {
+            id: "profile",
+            title: "A DEM profile across a ridge, takeoff at 1,600 m",
+            input: r#"{"height":"120 m","terrain_profile":[{"distance":"0 m","elevation":"1600 m"},{"distance":"200 m","elevation":"1618 m"},{"distance":"400 m","elevation":"1645 m"},{"distance":"600 m","elevation":"1631 m"},{"distance":"800 m","elevation":"1607 m"}],"takeoff_elevation":"1600 m","front_overlap":80,"side_overlap":70,"target_overlap":70}"#,
+            source: "Pryor 1959 relation at the profile's highest sample, 45 m above takeoff",
         },
         Example {
             id: "pryor-1959",
@@ -228,7 +278,40 @@ pub static TERRAIN_OVERLAP: ToolDef = ToolDef {
 fn run_terrain(ctx: &mut Ctx) -> Result<Json, ToolError> {
     let m = unit(QT::Length, "m");
     let h = ctx.req_quantity("height")?.to(m);
-    let t = ctx.req_quantity("highest_terrain")?.to(m);
+    let profile = ctx.rows("terrain_profile")?;
+    let (t, at) = match (ctx.quantity("highest_terrain")?, profile.is_empty()) {
+        (Some(_), false) => {
+            return Err(ToolError::invalid(
+                "/terrain_profile",
+                "Give the highest ground or a ground profile, not both.",
+            ));
+        }
+        (Some(t), true) => (t.to(m), None),
+        (None, true) => {
+            return Err(ToolError::invalid(
+                "/highest_terrain",
+                "Give the highest ground above takeoff, or a ground profile from a DEM.",
+            ));
+        }
+        (None, false) => {
+            let base = ctx.quantity("takeoff_elevation")?.map_or(0.0, |q| q.to(m));
+            let mut best: Option<(f64, Option<f64>)> = None;
+            for (i, row) in profile.iter().enumerate() {
+                let e = ctx
+                    .row_quantity("terrain_profile", i, row, "elevation")?
+                    .expect("required")
+                    .to(m);
+                let d = ctx
+                    .row_quantity("terrain_profile", i, row, "distance")?
+                    .map(|q| q.to(m));
+                if best.is_none_or(|(b, _)| e > b) {
+                    best = Some((e, d));
+                }
+            }
+            let (e, d) = best.expect("a profile has a row");
+            (e - base, Some(d))
+        }
+    };
     if h <= 0.0 {
         return Err(ToolError::invalid(
             "/height",
@@ -237,7 +320,11 @@ fn run_terrain(ctx: &mut Ctx) -> Result<Json, ToolError> {
     }
     if t >= h {
         return Err(ToolError::invalid(
-            "/highest_terrain",
+            if at.is_some() {
+                "/terrain_profile"
+            } else {
+                "/highest_terrain"
+            },
             "The ground reaches the flight height: the drone would hit it. Fly higher, or plan this area separately.",
         ));
     }
@@ -321,6 +408,15 @@ fn run_terrain(ctx: &mut Ctx) -> Result<Json, ToolError> {
     }
     if let Some(v) = min_h {
         out.push(("min_height", ctx.emit("min_height", q(v), m)));
+    }
+    if let Some(d) = at {
+        out.push((
+            "highest_terrain_used",
+            ctx.emit("highest_terrain_used", q(t), m),
+        ));
+        if let Some(d) = d {
+            out.push(("highest_at", ctx.emit("highest_at", q(d), m)));
+        }
     }
     Ok(Json::obj(out))
 }

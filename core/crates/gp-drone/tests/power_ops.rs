@@ -1102,3 +1102,96 @@ fn easa_subcategory_invariants() {
         assert_eq!(r["error"]["field"], field);
     }
 }
+
+/// The MSL scenario with a site in place of a typed geoid height: the HAE
+/// limit adds EGM96 N there. GeographicLib GeoidEval (egm96-15, cubic) gives
+/// N = -16.9928 m at 39.7392, -104.9903.
+#[test]
+fn hae_from_the_site_geoid() {
+    gp_base::assets::put(
+        "egm96-15@2009-08-29/egm96-15.pgm",
+        include_bytes!("../../../../assets/data/egm96-15/2009-08-29/egm96-15.pgm"),
+    );
+    for id in ["drone.ops.part107-altitude", "drone.ops.structure-altitude"] {
+        let r = call(
+            id,
+            r#"{"structure_height":"0 ft","structure_distance":"1000 ft","ground_elevation":"5280 ft","lat":39.7392,"lon":-104.9903}"#,
+        );
+        near(&r, "result.max_msl.value", 5680.0, 1e-9);
+        near(
+            &r,
+            "result.max_hae.value",
+            5680.0 - 16.9928 / 0.3048,
+            0.00005 / 0.3048 + 1e-9,
+        );
+        let used = r["result"]["geoid_used"].as_str().unwrap();
+        assert!(used.contains("EGM96"), "{used}");
+        // An entered geoid height takes the place of the model, and says so.
+        let r = call(
+            id,
+            r#"{"structure_height":"0 ft","structure_distance":"1000 ft","ground_elevation":"5280 ft","geoid_height":"-17 m","lat":39.7392,"lon":-104.9903}"#,
+        );
+        near(&r, "result.max_hae.value", 5680.0 - 17.0 / 0.3048, 1e-9);
+        assert!(
+            r["result"]["geoid_used"]
+                .as_str()
+                .unwrap()
+                .contains("entered")
+        );
+        // No ground elevation, no MSL or HAE limit, site or not.
+        let r = call(
+            id,
+            r#"{"structure_height":"0 ft","structure_distance":"1000 ft","lat":39.7392,"lon":-104.9903}"#,
+        );
+        assert!(r["result"].get("max_hae").is_none(), "{r}");
+    }
+}
+
+/// The structure operation is the Part 107 limit with the structure required:
+/// over 6 heights × 7 distances × 3 ground elevations it returns the general
+/// tool's whole result, never less than 400 ft above ground, rising foot for
+/// foot with the structure inside the 400 ft radius and ignoring it outside,
+/// with the MSL limit the AGL limit plus the ground elevation.
+#[test]
+fn structure_altitude_invariants() {
+    let mut reached = 0;
+    for h in [0.0, 35.0, 200.0, 400.0, 1150.0, 2063.0] {
+        for d in [0.0, 120.0, 250.0, 399.9, 400.0, 400.1, 3000.0] {
+            for g in [
+                "",
+                r#","ground_elevation":"-282 ft""#,
+                r#","ground_elevation":"5280 ft""#,
+            ] {
+                let input =
+                    format!(r#"{{"structure_height":"{h} ft","structure_distance":"{d} ft"{g}}}"#);
+                let named = call("drone.ops.structure-altitude", &input);
+                let general = call("drone.ops.part107-altitude", &input);
+                assert_eq!(named["result"], general["result"], "{input}");
+                let agl = num(&named, "result.max_agl.value");
+                assert!(agl >= 400.0);
+                let want = if d <= 400.0 { h + 400.0 } else { 400.0 };
+                assert!((agl - want).abs() < 1e-9, "{named}");
+                if !g.is_empty() {
+                    let ground: f64 = g
+                        .split('"')
+                        .nth(3)
+                        .unwrap()
+                        .trim_end_matches(" ft")
+                        .parse()
+                        .unwrap();
+                    assert!((num(&named, "result.max_msl.value") - ground - agl).abs() < 1e-9);
+                }
+                reached += 1;
+            }
+        }
+    }
+    assert_eq!(reached, 126);
+    // Both values are required here, unlike the general tool.
+    assert_eq!(
+        call(
+            "drone.ops.structure-altitude",
+            r#"{"structure_height":"300 ft"}"#
+        )["ok"],
+        false
+    );
+}

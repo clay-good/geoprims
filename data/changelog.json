@@ -21,6 +21,61 @@
       "summary": "A tide prediction now also hands its lowest predicted height to under-keel clearance, with the datum it is above. For the low water of one transit, predict only its window, like 0.05 days from the arrival time. The clearance tool takes an optional chart datum, like MLLW, and names it in the stack. Its numbers do not change."
     },
     {
+      "date": "2026-12-14",
+      "kind": "fixed",
+      "tools": [
+        "indexing.s2.covering"
+      ],
+      "vectors": [],
+      "summary": "The S2 covering refuses a rectangle whose south or north edge is outside -90° to 90° at once. Bounds fuzzing found one at -1,000,000,000° that ran for about 10 seconds before it was refused."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "drone.mission.geofence-check"
+      ],
+      "vectors": [],
+      "summary": "Checking waypoints against a geofence is now stable: it is held to the same GEOS and PROJ measurements as the geofence tool on ten irregular fields from 55° S to 69° N, within 2 mm, and to that tool's counts and flagged lists."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "added",
+      "tools": [
+        "drone.mission.terrain-following"
+      ],
+      "vectors": [],
+      "summary": "New experimental tool: terrain-following waypoint heights. Enter the ground elevation your DEM gives at each waypoint and the height to hold over it; each waypoint comes back above sea level, above takeoff, or above the ellipsoid (by EGM96), with a 15 m clearance margin unless you set one, and the DEM and its stated accuracy named. It runs only after you acknowledge that a DEM counts trees and buildings unevenly. It does not read a DEM for you."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.terrain-overlap"
+      ],
+      "vectors": [],
+      "summary": "Overlap over high terrain takes a ground profile read from a DEM, instead of the highest point, with an optional takeoff elevation on the profile's datum. It reports the highest point it found and how far along the profile it is. Results for the highest point entered by hand are unchanged."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "drone.ops.part107-altitude",
+        "drone.ops.structure-altitude"
+      ],
+      "vectors": [],
+      "summary": "The Part 107 altitude tools take the site's latitude and longitude and use the EGM96 geoid height there for the ceiling above the ellipsoid, the same grid the geoid tool uses; a geoid height you enter still takes its place. A new line says which geoid height was used. Results without a site are unchanged."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "drone.ops.structure-altitude"
+      ],
+      "vectors": [],
+      "summary": "Part 107 altitude near a structure is now stable: it matches the general Part 107 tool at every case its invariants test, and its ellipsoid ceiling is checked against GeographicLib's GeoidEval."
+    },
+    {
       "date": "2026-12-13",
       "kind": "added",
       "tools": [

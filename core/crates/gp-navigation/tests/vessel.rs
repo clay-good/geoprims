@@ -54,6 +54,23 @@ fn clearance_stack_scenarios() {
 }
 
 #[test]
+fn the_chart_datum_is_named_when_given() {
+    // "with the chart datum named (from the tide tool when sent)": the stack
+    // says what the depth and the tide are above, and the numbers do not move.
+    let base = json!({"charted_depth": "12.0 m", "tide": "1.5 m", "draft": "10.8 m",
+                      "squat": "0.6 m", "margin": "1.0 m"});
+    let mut named = base.clone();
+    named["datum"] = json!("MLLW");
+    let (a, b) = (run(base), run(named));
+    assert_eq!(a["result"]["clearance"], b["result"]["clearance"]);
+    assert_eq!(
+        b["result"]["stack"],
+        "charted depth 12.00 + tide 1.50 − draft 10.80 − squat 0.60 − margin 1.00 = 1.10 (m above MLLW, your own squat)"
+    );
+    assert!(!a["result"]["stack"].as_str().unwrap().contains("above"));
+}
+
+#[test]
 fn under_keel_clearance_invariants() {
     let base = |tide: f64, margin: f64| {
         run(

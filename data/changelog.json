@@ -11,6 +11,16 @@
       "summary": "The tide prediction's MU2 constituent now uses Schureman's own definition, with M2's node factor and correction. It had been built as 2 M2 − S2, which squared the node factor and doubled the correction, up to 0.04 in f and 2° in phase from NOAA's. MU2 is small (0.11 ft at Seattle, the largest of the five stations checked), so heights move by less than 0.01 ft: the five-station check against NOAA's October 2026 predictions now agrees within 0.0081 ft, from 0.0085 ft. A new check compares all 37 constituents' f and V0 + u with NOAA's own yearly table for 1990 to 2025."
     },
     {
+      "date": "2026-12-14",
+      "kind": "added",
+      "tools": [
+        "navigation.tide.predict",
+        "navigation.vessel.under-keel-clearance"
+      ],
+      "vectors": [],
+      "summary": "A tide prediction now also hands its lowest predicted height to under-keel clearance, with the datum it is above. For the low water of one transit, predict only its window, like 0.05 days from the arrival time. The clearance tool takes an optional chart datum, like MLLW, and names it in the stack. Its numbers do not change."
+    },
+    {
       "date": "2026-12-13",
       "kind": "added",
       "tools": [

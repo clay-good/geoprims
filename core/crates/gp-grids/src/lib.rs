@@ -15,7 +15,9 @@
 //! readers (`hgrid`, `vgrid`), and the per-country math (`ostn15`, `osi`,
 //! `rdnap`, `chenyx06`, `beta2007`, `ch1903`).
 
+pub mod ausgeoid;
 pub mod beta2007;
+pub mod cgg;
 pub mod ch1903;
 pub mod chenyx06;
 pub mod csrs;
@@ -48,6 +50,8 @@ pub static TOOLS: &[&ToolDef] = &[
     &nzgeoid::NZGEOID2016,
     &rgf93::RGF93,
     &csrs::NAD83CSRS_EPOCH,
+    &cgg::CGG2013A,
+    &ausgeoid::AUSGEOID2020,
 ];
 
 pub static REGISTRY: Registry = Registry {

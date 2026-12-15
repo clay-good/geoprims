@@ -766,3 +766,196 @@ fn nad83csrs_epochs_round_trip_scale_with_time_and_stop_at_the_grid() {
         assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{r}");
     }
 }
+
+/// Puts every committed tile of a tiled height grid, and checks the tool's
+/// own tile list is exactly the tiles committed and pinned in the registry.
+fn put_tiles(id: &str, version: &str, names: &[&str]) {
+    let root = format!("{}/../../..", env!("CARGO_MANIFEST_DIR"));
+    let dir = format!("{root}/assets/data/{id}/{version}");
+    let mut committed: Vec<String> = std::fs::read_dir(&dir)
+        .unwrap()
+        .map(|e| e.unwrap().file_name().into_string().unwrap())
+        .collect();
+    committed.sort();
+    let mut listed: Vec<String> = names.iter().map(|n| format!("{n}.grid")).collect();
+    listed.sort();
+    assert_eq!(
+        committed, listed,
+        "{id}: the tool's tiles and the committed ones"
+    );
+    let registry: Value = serde_json::from_str(
+        &std::fs::read_to_string(format!("{root}/assets/registry.json")).unwrap(),
+    )
+    .unwrap();
+    let entry = registry["assets"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|a| a["id"] == id && a["version"] == version)
+        .unwrap();
+    let mut pinned: Vec<String> = entry["files"]
+        .as_object()
+        .unwrap()
+        .keys()
+        .cloned()
+        .collect();
+    pinned.sort();
+    assert_eq!(pinned, listed, "{id}: the registry's tiles");
+    for name in &committed {
+        let bytes = std::fs::read(format!("{dir}/{name}")).unwrap();
+        // Far under Cloudflare's 25 MiB cap on one served file.
+        assert!(bytes.len() < 2_000_000, "{name}: {} bytes", bytes.len());
+        gp_base::assets::put(&format!("{id}@{version}/{name}"), &bytes);
+    }
+}
+
+/// Where tiles meet, every tile holding the point reads the same value: the
+/// tiles overlap and share their nodes.
+fn tiles_agree_on_their_edges(id: &str, version: &str, degrees: f64, names: &[&str]) {
+    let dir = format!(
+        "{}/../../../assets/data/{id}/{version}",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    let corner = |name: &str| {
+        let s: f64 = name[1..3].parse().unwrap();
+        let w: f64 = name[4..7].parse().unwrap();
+        (
+            if name.starts_with('s') { -s } else { s },
+            if &name[3..4] == "w" { -w } else { w },
+        )
+    };
+    let files: Vec<(f64, f64, Vec<u8>)> = names
+        .iter()
+        .map(|n| {
+            let (s, w) = corner(n);
+            (s, w, std::fs::read(format!("{dir}/{n}.grid")).unwrap())
+        })
+        .collect();
+    let mut compared = 0;
+    for (s, w, _) in &files {
+        // Points along the tile's south and west edges, and its corner.
+        for k in 0..=8 {
+            let t = f64::from(k) / 8.0 * degrees;
+            for (lat, lon) in [(*s, w + t), (s + t, *w)] {
+                let values: Vec<f64> = files
+                    .iter()
+                    .filter(|(ts, tw, _)| {
+                        (*ts..=ts + degrees).contains(&lat) && (*tw..=tw + degrees).contains(&lon)
+                    })
+                    .filter_map(|(_, _, b)| gp_geo::vgrid::Grid::parse(b).unwrap().at(lat, lon))
+                    .collect();
+                for v in &values[1.min(values.len())..] {
+                    assert!(
+                        (v - values[0]).abs() < 1e-9,
+                        "{id} at {lat}, {lon}: {values:?}"
+                    );
+                    compared += 1;
+                }
+            }
+        }
+    }
+    assert!(compared > 20, "{id}: only {compared} edge points compared");
+}
+
+#[test]
+fn cgg2013a_heights_round_trip_and_its_tiles_agree() {
+    // add-international-grids, geodesy/national-grids: GNSS heights to
+    // CGVD2013 heights by NRCan's CGG2013a, read from the committed tiles.
+    put_tiles("cgg2013a", "2013a", gp_grids::cgg::TILES.names);
+    tiles_agree_on_their_edges("cgg2013a", "2013a", 20.0, gp_grids::cgg::TILES.names);
+    let call = |input: serde_json::Value| -> Value {
+        serde_json::from_str(&REGISTRY.invoke("geodesy.height.cgg2013a", &input.to_string()))
+            .unwrap()
+    };
+    let num = |v: &Value, f: &str| v["result"][f]["value"].as_f64().unwrap();
+    for (lat, lon, h) in [
+        (45.42, -75.70, 100.0),
+        (49.28, -123.12, 20.0),
+        (60.57, -140.41, 5959.0),
+        (82.50, -62.35, 50.0),
+        (47.57, -52.68, 150.0),
+        (60.0, -100.0, 300.0),
+    ] {
+        let up = call(serde_json::json!({"lat": lat, "lon": lon, "height": h}));
+        assert_eq!(up["ok"], true, "{up}");
+        let n = num(&up, "geoid_height");
+        // The grid's nodes run from -69.013 m to 68.611 m over its whole
+        // extent (every node read from ca_nrc_CGG2013an83.tif), and bilinear
+        // interpolation cannot leave that range.
+        assert!((-69.013..=68.611).contains(&n), "{lat}, {lon}: N {n}");
+        assert!((num(&up, "converted") - (h - n)).abs() < 1e-9, "{up}");
+        let back = call(serde_json::json!({
+            "lat": lat, "lon": lon, "height": num(&up, "converted"), "from": "orthometric"
+        }));
+        assert!((num(&back, "converted") - h).abs() < 1e-9, "{back}");
+        assert_eq!(num(&back, "geoid_height"), n, "{back}");
+    }
+    // The served tiles' own corners answer; just past them nothing does.
+    for (lat, lon) in [(20.0, -160.0), (89.98, -40.02), (20.0, -40.02)] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["ok"], true, "{lat}, {lon}: {r}");
+    }
+    for (lat, lon) in [
+        (19.99, -100.0),
+        (50.0, -160.01),
+        (50.0, -39.99),
+        (89.99, -100.0),
+    ] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{lat}, {lon}: {r}");
+    }
+}
+
+#[test]
+fn ausgeoid2020_heights_round_trip_and_its_tiles_agree() {
+    // add-international-grids, geodesy/national-grids: GNSS heights to AHD
+    // heights by GA's AUSGeoid2020, read from the committed tiles.
+    put_tiles("ausgeoid2020", "20180201", gp_grids::ausgeoid::TILES.names);
+    tiles_agree_on_their_edges(
+        "ausgeoid2020",
+        "20180201",
+        10.0,
+        gp_grids::ausgeoid::TILES.names,
+    );
+    let call = |input: serde_json::Value| -> Value {
+        serde_json::from_str(&REGISTRY.invoke("geodesy.height.ausgeoid2020", &input.to_string()))
+            .unwrap()
+    };
+    let num = |v: &Value, f: &str| v["result"][f]["value"].as_f64().unwrap();
+    for (lat, lon, h) in [
+        (-35.31, 149.12, 600.0),
+        (-12.46, 130.85, 30.0),
+        (-31.95, 115.86, 10.0),
+        (-42.88, 147.33, 20.0),
+        (-10.42, 105.68, 20.0),
+        (-30.0, 140.0, 100.0),
+        (-24.74, 153.74, 0.0),
+    ] {
+        let up = call(serde_json::json!({"lat": lat, "lon": lon, "height": h}));
+        assert_eq!(up["ok"], true, "{up}");
+        let n = num(&up, "geoid_height");
+        // The grid's values run from -41.417 m to 75.140 m (every node with
+        // a value in au_ga_AUSGeoid2020_20180201.tif), and a weighted mean
+        // of nodes, reweighted or not, cannot leave that range.
+        assert!((-41.417..=75.140).contains(&n), "{lat}, {lon}: N {n}");
+        assert!((num(&up, "converted") - (h - n)).abs() < 1e-9, "{up}");
+        let back = call(serde_json::json!({
+            "lat": lat, "lon": lon, "height": num(&up, "converted"), "from": "orthometric"
+        }));
+        assert!((num(&back, "converted") - h).abs() < 1e-9, "{back}");
+        assert_eq!(num(&back, "geoid_height"), n, "{back}");
+    }
+    // Offshore, past the grid's edges, and in a square with no tile.
+    for (lat, lon) in [
+        (-30.0, 160.0),
+        (-40.0, 155.0),
+        (-7.9, 140.0),
+        (-61.0, 140.0),
+        (-30.0, 92.9),
+        (-30.0, 174.1),
+        (-45.0, 170.0),
+    ] {
+        let r = call(serde_json::json!({"lat": lat, "lon": lon, "height": 0}));
+        assert_eq!(r["error"]["code"], "OUT_OF_DOMAIN", "{lat}, {lon}: {r}");
+    }
+}

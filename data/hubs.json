@@ -1155,6 +1155,18 @@
           "tools": [
             "nzgeoid2016"
           ]
+        },
+        {
+          "want": "turn a GNSS height in Canada into a CGVD2013 height by CGG2013a",
+          "tools": [
+            "cgg2013a"
+          ]
+        },
+        {
+          "want": "turn a GNSS height in Australia into an AHD height by AUSGeoid2020",
+          "tools": [
+            "ausgeoid2020"
+          ]
         }
       ]
     },

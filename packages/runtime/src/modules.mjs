@@ -23,6 +23,8 @@ export const MODULE_EXCEPTIONS = [
   ['geodesy.datum.ostn15', 'national-grids'],
   ['geodesy.datum.rdnaptrans', 'national-grids'],
   ['geodesy.datum.rgf93', 'national-grids'],
+  ['geodesy.height.ausgeoid2020', 'national-grids'],
+  ['geodesy.height.cgg2013a', 'national-grids'],
   ['geodesy.height.nzgeoid2016', 'national-grids'],
   ['geodesy.height.raf20', 'national-grids'],
   ['geodesy.height.sageoid2010', 'national-grids'],

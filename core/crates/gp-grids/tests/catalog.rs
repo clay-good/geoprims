@@ -83,6 +83,21 @@ fn put_assets() {
             &std::fs::read(&full).unwrap_or_else(|e| panic!("read {}: {e}", full.display())),
         );
     }
+    // The tiled grids: every tile committed.
+    for (id, version) in [("cgg2013a", "2013a"), ("ausgeoid2020", "20180201")] {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../../../assets/data")
+            .join(id)
+            .join(version);
+        for entry in std::fs::read_dir(&dir).unwrap() {
+            let path = entry.unwrap().path();
+            let name = path.file_name().unwrap().to_str().unwrap().to_string();
+            gp_base::assets::put(
+                &format!("{id}@{version}/{name}"),
+                &std::fs::read(&path).unwrap(),
+            );
+        }
+    }
 }
 
 #[test]

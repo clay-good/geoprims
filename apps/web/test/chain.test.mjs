@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cameFrom, chainHref, chainState, chainTargets, MAX_TARGETS, routeOf } from '../src/lib/chain.mjs';
 import { fuelHandoff, windHandoff } from '../src/lib/handoff/aviation.mjs';
-import { tideHandoff } from '../src/lib/handoff/navigation.mjs';
+import { clearanceHandoff, handoff as navigationHandoff, tideHandoff } from '../src/lib/handoff/navigation.mjs';
 import { hydrologyHandoff } from '../src/lib/handoff/raster.mjs';
 import { nodeHost } from '../../../packages/runtime/src/node.mjs';
 
@@ -183,6 +183,33 @@ test('a predicted tide goes to the datum tool with its datum and the station she
   const app = readFileSync(join(web, 'src/components/ToolApp.svelte'), 'utf8');
   assert.match(app, /import\('\.\.\/lib\/handoff\.mjs'\)/);
   assert.doesNotMatch(app, /from '\.\.\/lib\/handoff\.mjs'/);
+});
+
+test('a predicted tide goes to under-keel clearance with its datum', async () => {
+  // navigation/tides "Send to clearance": the tool opens with the tide height and datum filled.
+  const invoke = async (id, input) => JSON.parse(await host.invoke(id, JSON.stringify(input)));
+  const f = JSON.parse(readFileSync(join(root, 'core/crates/gp-navigation/tests/data/tides/8443970.json'), 'utf8'));
+  // The transit window: 72 minutes from 14:30 UTC; the lowest height in it is sent.
+  const input = { constituents: JSON.stringify(f.harcon), datum_sheet: JSON.stringify(f.datums), start: '2026-10-21T14:30', days: 0.05 };
+  const predicted = await invoke('navigation.tide.predict', input);
+  assert.ok(predicted.ok, JSON.stringify(predicted.error));
+  const low = predicted.result.low.value;
+  assert.equal(low, Math.min(...predicted.result.series.map((p) => p.height.value)));
+  const h = clearanceHandoff('navigation.tide.predict', predicted, input);
+  assert.equal(h.id, 'navigation.vessel.under-keel-clearance');
+  assert.deepEqual(h.state.i, { tide: `${low} ft`, datum: 'MLLW' });
+  assert.match(h.note, new RegExp(`above MLLW at ${predicted.result.low_time}`));
+  const enc = await link(h.state);
+  assert.ok(enc.ok);
+  assert.deepEqual((await unlink(enc.result.fragment)).result.state.i, h.state.i);
+  // The clearance tool takes it as sent and names the datum in its stack.
+  const ukc = await invoke(h.id, { ...h.state.i, charted_depth: '40 ft', draft: '33 ft', squat: '1 ft', margin: '3 ft' });
+  assert.ok(ukc.ok, JSON.stringify(ukc.error));
+  assert.match(ukc.result.stack, /\(m above MLLW, your own squat\)$/);
+  assert.ok(Math.abs(ukc.result.clearance.value - (40 + low - 33 - 1 - 3) * 0.3048) < 1e-9);
+  // A prediction offers both hand-offs; without a datum sheet, neither.
+  assert.deepEqual(navigationHandoff('navigation.tide.predict', predicted, input).map((x) => x.id), ['navigation.tide.datums', 'navigation.vessel.under-keel-clearance']);
+  assert.equal(navigationHandoff('navigation.tide.predict', predicted, { ...input, datum_sheet: undefined }), null);
 });
 
 test('a conditioned DEM goes on to the flow tools, pits and all out of the way', async () => {

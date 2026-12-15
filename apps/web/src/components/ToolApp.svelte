@@ -517,15 +517,16 @@
   // a decoded wind still marked true, a corrected fuel density with its
   // temperature, a predicted tide with its datum. The code loads with the
   // first result.
-  let handoff = $state(null);
+  let handoffs = $state([]);
   $effect(() => {
     const [r, args, at] = [result, drawnArgs, tool.id];
-    handoff = null;
+    handoffs = [];
     if (!r?.ok || !compute) return;
     import('../lib/handoff.mjs')
       .then(({ handoff: find }) => find(at, r, args))
-      .then((h) => {
-        if (h && result === r) compute.encodeLink(h.state).then((enc) => (handoff = enc?.ok && result === r ? { ...h, href: `${routeOf(h.id)}#${enc.result.fragment}` } : null));
+      .then((hs) => Promise.all(hs.map((h) => compute.encodeLink(h.state).then((enc) => enc?.ok && { ...h, href: `${routeOf(h.id)}#${enc.result.fragment}` }))))
+      .then((list) => {
+        if (result === r) handoffs = list.filter(Boolean);
       });
   });
   async function copyRow(k, v) {
@@ -755,7 +756,7 @@
         </dl>
       </details>
     {/if}
-    {#if handoff}<p class="handoff"><a href={handoff.href}>{handoff.title} →</a> <span class="help">{handoff.note}</span></p>{/if}
+    {#each handoffs as handoff (handoff.id)}<p class="handoff"><a href={handoff.href}>{handoff.title} →</a> <span class="help">{handoff.note}</span></p>{/each}
     <div class="actions">
       <button type="button" class="primary" onclick={() => copy('value')}>{copied === 'value' ? T.tool.copiedShort : T.tool.copy}</button>
       <button type="button" class="quiet" onclick={() => copy('reference')} title={T.tool.copyReferenceTitle}>{copied === 'reference' ? T.tool.copiedShort : T.tool.copyReference}</button>

@@ -10,9 +10,9 @@ const PARTS = {
   raster: () => import('./handoff/raster.mjs'),
 };
 
-/** The hand-off a tool's result offers, if any. */
+/** The hand-offs a tool's result offers, as a list (empty for none). */
 export async function handoff(fromId, result, input) {
   const part = PARTS[String(fromId).split('.')[0]];
-  if (!part || !result?.ok) return null;
-  return (await part()).handoff(fromId, result, input) ?? null;
+  if (!part || !result?.ok) return [];
+  return [(await part()).handoff(fromId, result, input) ?? []].flat();
 }

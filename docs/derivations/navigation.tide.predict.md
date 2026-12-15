@@ -9,7 +9,7 @@ The tide at a station is the sum of cosine waves, one per harmonic constituent, 
 
 - h(t) = (MSL − datum) + Σ f·H·cos(a·t + V₀ + u − κ), with t in hours from 1 January 00:00 UTC and a the pasted speed in degrees per hour.
 - V = Σ cᵢ·xᵢ over x = (T + h − s, s, h, p, N, p₁, 90°), with each constituent's integer coefficients; compound constituents sum their members' V and u with their multipliers and multiply their f values.
-- Node factors and u follow Schureman's equations as pytides2 transcribes them (SP 98 equations 65 to 78, 195 to 235), with these as NOAA's predictions require: M1 is Schureman's composite of A16 and A23 (paragraphs 121 and 122, equations 190 to 196), argument T − s + h + p − 90° − ν − Q_a with tan Q_a = sin 2P / (3 cos I / cos² ½I + cos 2P) and f = f(O1)·(1/Q_a) by equation 195, plus a measured +20.5°; 2MK3 = 2 M2 − K1; RHO and 2Q1 are O1-type constituents.
+- Node factors and u follow Schureman's equations as pytides2 transcribes them (SP 98 equations 65 to 78, 195 to 235), with these as NOAA's predictions require: M1 is Schureman's composite of A16 and A23 (paragraphs 121 and 122, equations 190 to 196), argument T − s + h + p − 90° − ν − Q_a with tan Q_a = sin 2P / (3 cos I / cos² ½I + cos 2P) and f = f(O1)·(1/Q_a) by equation 195, plus a measured +20.5°; 2MK3 = 2 M2 − K1; RHO and 2Q1 are O1-type constituents; MU2 is Schureman's μ2, 2T − 4s + 4h with M2's f and u (until 2026-12-14 it was the compound 2 M2 − S2, whose f is f(M2)² and u twice M2's, up to 0.039 in f and 2.2° in V₀ + u from NOAA's).
 - Local phases convert to Greenwich: κ = κ′ − a × (UTC offset in hours).
 
 ## Symbols and units
@@ -39,9 +39,10 @@ The tide is astronomical only: wind, pressure, and river flow are not modeled. N
 
 ## Differential tests
 
-- `core/crates/gp-navigation/tests/tide.rs` `predictions_match_noaa_within_0_02_ft_and_2_minutes`: October 2026 at Boston, Seattle, San Francisco, Key West, and Honolulu, from fixtures of NOAA's own constituents, datums, and predictions (`tests/data/tides/`): all 3,720 hourly heights within 0.0085 ft of NOAA's, and all 600 highs and lows matched one for one within 2 minutes and 0.0085 ft.
+- `core/crates/gp-navigation/tests/tide.rs` `predictions_match_noaa_within_0_02_ft_and_2_minutes`: October 2026 at Boston, Seattle, San Francisco, Key West, and Honolulu, from fixtures of NOAA's own constituents, datums, and predictions (`tests/data/tides/`): all 3,720 hourly heights within 0.0081 ft of NOAA's, and all 600 highs and lows matched one for one within 2 minutes and 0.0081 ft.
 - `tools/vectors/gen_tide.py` predict: 20 vectors expecting NOAA's published hourly heights (four a day, four days at each station) within 0.02 ft, and two refusals; 22 vectors in `core/vectors/navigation.tide.predict.jsonl`.
 - `core/crates/gp-navigation/tests/tide.rs` `node_factors_match_pytides_1990_to_2040`: f and V₀ + u of M2, S2, N2, K1, and O1 for every year from 1990 to 2040 within 1e-6 and 0.001° of pytides2 0.0.5 (`tests/data/tides/pytides_fu.json`, generated from its source).
+- `core/crates/gp-navigation/tests/tide.rs` `node_factors_match_noaa_ft03_1990_to_2025`: f and V₀ + u of all 37 constituents for every year from 1990 to 2025 against NOAA's own yearly table, the `reordFT03.csv` that NCEP's ETSS `calctide.f` reads, printed to 0.001 and 0.1° (`tests/data/tides/noaa_ft03_1990_2025.csv`). Measured: f within 0.0016 and V₀ + u within 0.25° (the overtides carry M2's rounding times their order), except K2's f, up to 0.0030 above NOAA's, and M1, whose NOAA definition is not Schureman's: f up to 0.039 and V₀ + u up to 0.67° apart. This check found the MU2 error above.
 - During development, a Python reimplementation on pytides2 was checked against full years of NOAA's hourly predictions (Seattle 2019 to 2029), which isolated the M1, 2MK3, RHO, and 2Q1 conventions.
 
 ## Invariants

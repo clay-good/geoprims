@@ -523,7 +523,9 @@ const CONSTITUENTS: [(&str, Def); 37] = [
     ("MN4", Def::Compound(&[("M2", 1), ("N2", 1)])),
     ("NU2", Def::Base([2, -1, 2, -1, 0, 0, 0], F::M2, U::M2)),
     ("S6", Def::Compound(&[("S2", 3)])),
-    ("MU2", Def::Compound(&[("M2", 2), ("S2", -1)])),
+    // Schureman's μ2 is 2T − 4s + 4h with M2's f and u, not the compound
+    // 2 M2 − S2, whose f would be f(M2)² and u twice M2's.
+    ("MU2", Def::Base([2, -2, 2, 0, 0, 0, 0], F::M2, U::M2)),
     ("2N2", Def::Base([2, -2, 0, 2, 0, 0, 0], F::M2, U::M2)),
     ("OO1", Def::Base([1, 3, 0, 0, 0, 0, -1], F::Oo1, U::Oo1)),
     ("LAM2", Def::Base([2, 1, -2, 1, 0, 0, 2], F::M2, U::M2)),

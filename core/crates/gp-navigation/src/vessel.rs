@@ -132,6 +132,12 @@ pub static UNDER_KEEL_CLEARANCE: ToolDef = ToolDef {
             "Squat",
             "Give your own instead of the estimate, like 0.6 m",
         ),
+        Field::new(
+            "datum",
+            "Chart datum",
+            "What the charted depth and the tide are both above, like MLLW",
+            Kind::Text { max_len: 40 },
+        ),
     ],
     outputs: &[
         length(
@@ -440,7 +446,11 @@ fn run_clearance(ctx: &mut Ctx) -> Result<Json, ToolError> {
     out.push(("water_depth", ctx.out("water_depth", m(water))));
     out.push(("keel_depth", ctx.out("keel_depth", m(keel))));
     out.push(("depth_to_draft", Json::Num((ratio * 1e3).round() / 1e3)));
-    out.push(("stack", Json::str(format!("{stack} (m, {how})"))));
+    let on = match ctx.text("datum")? {
+        Some(d) if !d.trim().is_empty() => format!(" above {}", d.trim()),
+        _ => String::new(),
+    };
+    out.push(("stack", Json::str(format!("{stack} (m{on}, {how})"))));
     out.push((
         "notice",
         Json::str("The master and the port authority decide what clearance is acceptable; this is arithmetic, not permission."),

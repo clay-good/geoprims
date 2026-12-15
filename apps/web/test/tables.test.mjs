@@ -14,7 +14,7 @@ const dist = join(web, 'dist');
 const catalog = JSON.parse(readFileSync(join(root, 'dist/catalog/v1.json'), 'utf8'));
 const route = (id) => '/' + id.split('.').join('/') + '/';
 const page = (r) => readFileSync(join(dist, r, 'index.html'), 'utf8');
-const tables = (html) => [...html.matchAll(/<div class="table-scroll rows">([\s\S]*?)<\/table>/g)].map((m) => m[1]);
+const tables = (html) => [...html.matchAll(/<div class="table-scroll rows"[^>]*>([\s\S]*?)<\/table>/g)].map((m) => m[1]);
 const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&deg;/g, '°').replace(/\s+/g, ' ');
 
 test('a forecast shows its periods, not how many there are', () => {

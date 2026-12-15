@@ -90,11 +90,6 @@ export function exaggeration(len, target = 50) {
   return [5, 2, 1].map((m) => m * p).find((f) => len * f <= target) ?? p;
 }
 
-/** Sets the marker-id scope for the drawing being built (see `scope`). */
-export function setScope(s) {
-  scope = s;
-}
-
 /** Draws one diagram with its own marker ids, or null when it cannot. */
 export function draw(f, args, result, at = '', view = {}) {
   if (!f || !result?.ok) return null;

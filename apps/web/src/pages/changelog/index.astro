@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import T from '../../lib/i18n/en.js';
 import { changelog, CHANGE_KINDS, route, tool } from '../../lib/catalog.mjs';
 const dates = [...new Set(changelog.entries.map((e) => e.date))];
 ---
-<Base title="Changelog · geoprims" description="What changed in geoprims, newest first. Result changes, where a published answer moved, are labeled and name the test vectors they replaced." canonical="/changelog/">
-  <PageHeader title="Changelog" purpose={`What changed, newest first. A <strong>result change</strong> means a published answer moved; it names the test vectors it replaced, which stay in each tool's downloadable test vectors, marked superseded. Every release also has a <a href="/verification/">verification report</a>.`} />
+<Base title={`${T.changelog.title} · ${T.site.brand}`} description={T.changelog.description} canonical="/changelog/">
+  <PageHeader title={T.changelog.title} purpose={T.changelog.purpose} />
   {dates.map((d) => (
     <section>
       <h2>{d}</h2>
@@ -13,8 +14,8 @@ const dates = [...new Set(changelog.entries.map((e) => e.date))];
         {changelog.entries.filter((e) => e.date === d).map((e) => (
           <li class={`card change ${e.kind}`}>
             <p><span class={e.kind === 'result-change' ? 'badge' : 'label'}>{CHANGE_KINDS[e.kind]}</span> {e.summary}</p>
-            {e.tools.length > 0 && <p class="notice">Tools: {e.tools.map((id, i) => <>{i > 0 && ', '}<a href={route(id)}>{tool(id)?.title ?? id}</a></>)}</p>}
-            {e.vectors.length > 0 && <p class="notice">Replaced vectors: {e.vectors.join(', ')}</p>}
+            {e.tools.length > 0 && <p class="notice">{T.changelog.tools} {e.tools.map((id, i) => <>{i > 0 && ', '}<a href={route(id)}>{tool(id)?.title ?? id}</a></>)}</p>}
+            {e.vectors.length > 0 && <p class="notice">{T.changelog.replaced(e.vectors.join(', '))}</p>}
           </li>
         ))}
       </ul>

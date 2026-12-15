@@ -18,6 +18,10 @@ Density altitude before a flight. Ground sample distance for a drone survey. A t
 
 Geodesy, navigation, geometry, aviation, drones, surveying, spatial indexing, raster and terrain, time, and units — with guided workflows that chain the calculators end to end, and explainers for the concepts behind them.
 
+There are 527 tools, 457 of them past the stable bar and 70 experimental, across 10 topics, with 15 workflows and 41 explainers. The website tests check each of these numbers against the build, so a stale one fails.
+
+There are two ways in, and only two: the website and the local MCP server. There is no hosted API, command-line tool, or published library.
+
 ## Progress
 
 Live at [geoprims.com](https://geoprims.com) since September 23, 2026, and still growing. The plan and specs live in [`openspec/changes/`](openspec/changes/).
@@ -26,13 +30,24 @@ Live at [geoprims.com](https://geoprims.com) since September 23, 2026, and still
 
 You need [rustup](https://rustup.rs), binaryen's `wasm-opt`, and Node 22 or newer.
 
-```bash
-npm run build
-```
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the Rust core to WebAssembly and writes the catalog into `dist/` |
+| `npm run mcp` | Starts the MCP server from that local build (`node mcp/server.mjs`) |
+| `npm run build:mcp` | Copies the build into `mcp/dist/`, the payload a release tag carries |
+| `npm install --prefix apps/web` then `npm run build --prefix apps/web` | Builds the website into `apps/web/dist/` |
+| `npm test` | The Rust tests and the JavaScript tests for the tools, the MCP server, and the report Worker |
+| `npm test --prefix apps/web` | The website checks, against the built site |
+| `npm run test:browser --prefix apps/web` | The Playwright browser suite, against the built site |
 
-```bash
-node mcp/server.mjs
-```
+| Path | What |
+|---|---|
+| `core/` | The Rust calculators, one crate per domain |
+| `apps/web/` | The website ([apps/web/README.md](apps/web/README.md)) |
+| `mcp/` | The MCP server ([mcp/README.md](mcp/README.md)) |
+| `worker/` | The problem-report Worker, the only server code (the site itself is static files) |
+| `data/` | Citations, the sources ledger, reference data, and the glossary |
+| `openspec/changes/` | The specs and task lists |
 
 To contribute, start with [AGENTS.md](AGENTS.md).
 

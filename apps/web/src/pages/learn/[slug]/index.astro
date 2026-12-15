@@ -7,6 +7,7 @@ import PageHeader from '../../../components/PageHeader.astro';
 import ToolApp from '../../../components/ToolApp.svelte';
 import { firstDrawings } from '../../../lib/first-drawings.mjs';
 import ToolCards from '../../../components/ToolCards.astro';
+import T from '../../../lib/i18n/en.js';
 import { EXPLAINERS } from '../../../lib/learn.js';
 import { breadcrumbs, clientTool, exampleResult, primaryExample, route, tool as find } from '../../../lib/catalog.mjs';
 
@@ -17,7 +18,7 @@ const e = EXPLAINERS.find((x) => x.slug === Astro.params.slug);
 const { Content } = e;
 const tools = e.tools.map((id) => {
   const t = find(id);
-  if (!t) throw new Error(`${e.slug}: unknown tool ${id}`);
+  if (!t) throw new Error(`${e.slug}: unknown tool ${id}`); // i18n-ignore: a build error
   return t;
 });
 // The live example: the named tool's own worked example, the same one its page opens with.
@@ -28,49 +29,49 @@ const url = new URL(e.route, Astro.site).href;
 const jsonld = [
   {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'Article', // i18n-ignore: a schema.org type
     headline: e.title,
     description: e.description,
     datePublished: e.published,
     dateModified: e.updated ?? e.published,
-    author: { '@type': 'Organization', name: 'geoprims', url: 'https://geoprims.com/' },
-    publisher: { '@type': 'Organization', name: 'geoprims', url: 'https://geoprims.com/' },
+    author: { '@type': 'Organization', name: 'geoprims', url: 'https://geoprims.com/' }, // i18n-ignore: a schema.org type
+    publisher: { '@type': 'Organization', name: 'geoprims', url: 'https://geoprims.com/' }, // i18n-ignore: a schema.org type
     mainEntityOfPage: url,
     image: new URL(`/og${e.route.replace(/\/$/, '')}.jpg`, Astro.site).href,
     isAccessibleForFree: true,
     citation: e.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
   },
-  breadcrumbs([['geoprims', '/'], ['Learn', '/learn/'], [e.title, e.route]]),
+  breadcrumbs([['geoprims', '/'], [T.site.learn, '/learn/'], [e.title, e.route]]),
 ];
 ---
-<Base title={`${e.title} · geoprims`} description={e.description} canonical={e.route} jsonld={jsonld} og={{ eyebrow: `Learn / ${e.audience}`, title: e.title, caption: e.summary }}>
-  <PageHeader title={e.title} crumbs={[['Learn', '/learn/']]} purpose={e.summary}>
-    <p class="guide-meta">For {e.audience.toLowerCase()} · updated {e.updated ?? e.published}</p>
+<Base title={`${e.title} · geoprims`} description={e.description} canonical={e.route} jsonld={jsonld} og={{ eyebrow: T.learn.eyebrow(e.audience), title: e.title, caption: e.summary }}>
+  <PageHeader title={e.title} crumbs={[[T.site.learn, '/learn/']]} purpose={e.summary}>
+    <p class="guide-meta">{T.learn.meta(e.audience.toLowerCase(), e.updated ?? e.published)}</p>
   </PageHeader>
   {operational && (
     <p class="safety" role="note">
-      <span><strong>Planning and education aid. Not for primary navigation.</strong> <a href="/disclaimer/">Full disclaimer</a></span>
+      <span><strong>{T.page.safety}</strong> <a href="/disclaimer/">{T.page.fullDisclaimer}</a></span>
     </p>
   )}
   <article class="prose">
     <Content />
   </article>
   <section class="learn-live" aria-labelledby="live-title">
-    <h2 id="live-title">Try it: {live.title}</h2>
-    <p class="help">The calculator below is the real tool, running its worked example. Change any value; nothing leaves your device.</p>
+    <h2 id="live-title">{T.learn.tryIt(live.title)}</h2>
+    <p class="help">{T.learn.tryHelp}</p>
     <ToolApp client:visible tool={clientTool(live)} example={primaryExample(live).input} initial={initial} embedded {...firstDrawings(live, primaryExample(live).input, initial)} />
   </section>
   <section class="learn-tools" aria-labelledby="tools-title">
-    <h2 id="tools-title">Tools for this</h2>
+    <h2 id="tools-title">{T.learn.toolsFor}</h2>
     <ToolCards tools={tools} />
   </section>
   <section class="learn-sources" aria-labelledby="sources-title">
-    <h2 id="sources-title">Sources</h2>
+    <h2 id="sources-title">{T.page.sources}</h2>
     <ul class="sources">
       {e.sources.map((s) => (
         <li><a href={s.url}>{s.title}</a>, {s.issuer}{s.edition ? `, ${s.edition}` : ''}.{s.locator ? ` ${s.locator}.` : ''}</li>
       ))}
     </ul>
-    <p class="help">Every number on this page comes from the tools above, which cite their sources on their own pages under "How we got this." Found a mistake? Use "Report a problem" at the bottom of the page.</p>
+    <p class="help" set:html={T.learn.sourcesHelp} />
   </section>
 </Base>

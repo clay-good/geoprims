@@ -19,6 +19,10 @@ const PAGES = [
   '/indexing/h3/grid-disk/',
   '/indexing/a5/lon-lat-to-cell/',
   '/survey/land/deed-plot/',
+  // Row tables wider than the page, which scroll in their own box.
+  '/geometry/validity/make-valid/',
+  '/learn/winds-aloft-forecast/',
+  '/agents/',
   '/workflows/preflight-check/',
   '/sources/',
   '/offline/',

@@ -79,7 +79,9 @@ test('the pages render no control the rule does not cover', () => {
   const covered = new Set(['input', 'select', 'textarea', 'button', 'summary', 'a', 'dialog', 'details', 'form', 'label']);
   const problems = new Set();
   for (const t of catalog.tools.slice(0, 60)) {
-    for (const [, tag] of page(t.id).matchAll(/<([a-z]+)[^>]*\b(?:onclick|tabindex|role="button")/g)) {
+    for (const [whole, tag] of page(t.id).matchAll(/<([a-z]+)[^>]*\b(?:onclick|tabindex|role="button")[^>]*>/g)) {
+      // A table box that scrolls takes focus so a keyboard can scroll it; it is not a tap target.
+      if (/\brole="region"/.test(whole) && !/onclick|role="button"/.test(whole)) continue;
       if (!covered.has(tag)) problems.add(`${t.id}: <${tag}> is interactive but not a control`);
     }
   }

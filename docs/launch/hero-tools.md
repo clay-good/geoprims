@@ -1,6 +1,6 @@
 # Hero tools: launch checklist
 
-The ~30 hero tools from the [launch plan](../../openspec/changes/plan-launch-and-value-proof/design.md) (L2), each against the launch-ready bar (L4). A box is checked only when its gate passes in the build.
+The 39 hero tools from the [launch plan](../../openspec/changes/plan-launch-and-value-proof/design.md) (L2), each against the launch-ready bar (L4). A box is checked only when its gate passes in the build.
 
 - **Stable:** passes `tools/trust/promotion.mjs` (derivation note, independent worked example, invariant and differential tests, 20+ vectors, search reachability).
 - **Reviewed:** a signed row in [review-signoffs.md](../review-signoffs.md). Until then, every page says "Not yet independently reviewed."

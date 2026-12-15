@@ -1,11 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import T from '../../lib/i18n/en.js';
 import { catalog } from '../../lib/catalog.mjs';
 ---
-<Base title="Verification reports · geoprims" description="One verification report per geoprims release, listing every tool's test vectors, sources, largest observed error, and tolerance." canonical="/verification/">
-  <PageHeader title="Verification reports" purpose={`One report per release. Each lists every tool's golden test vectors, their sources, the largest observed error against the reference, and the declared tolerance.`} />
+<Base title={`${T.verification.title} · ${T.site.brand}`} description={T.verification.description} canonical="/verification/">
+  <PageHeader title={T.verification.title} purpose={T.verification.purpose} />
   <ul>
-    <li><a href={`/verification/${catalog.coreVersion}/`}>Release {catalog.coreVersion}</a> (current)</li>
+    <li><a href={`/verification/${catalog.coreVersion}/`}>{T.verification.release(catalog.coreVersion)}</a> {T.verification.current}</li>
   </ul>
 </Base>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro';
+import T from '../../../../lib/i18n/en.js';
 import ToolApp from '../../../../components/ToolApp.svelte';
 import { KINDS, kindsFor } from '../../../../lib/profiles.mjs';
 import { firstDrawings } from '../../../../lib/first-drawings.mjs';
@@ -54,7 +55,7 @@ const siblings = { previous: inGroup[at - 1], next: inGroup[at + 1] };
 const inverse = t.related.find((r) => r.reason === 'inverse' && find(r.id));
 const related = t.related.filter((r) => find(r.id) && r !== inverse);
 // Plain words for why a tool is related (tool.rs `Related`).
-const WHY = { inverse: 'Goes the other way', next: 'A common next step', alternative: 'Another way to get this', parent: 'The bigger calculation this is part of' };
+const WHY = { inverse: T.toolPage.inverse, next: T.toolPage.next, alternative: T.toolPage.alternative, parent: T.toolPage.parent };
 const client = clientTool(t);
 // Explainers that teach this tool's concept (search-pages, "Concept explainers").
 const learn = explainersFor(t.id);
@@ -65,17 +66,17 @@ const terms = termsFor(t.id);
 const purpose = markTerms(t.summary, terms);
 
 ---
-<Base title={pageTitle(t.title, t.domain === 'units' ? 'free converter' : 'free calculator')} og={og} description={[t.summary, common.length > 0 && initial.ok ? initial.summary : '', t.whenToUse].filter(Boolean).join(' ')} canonical={canonicalOf(t)} noindex={!indexable(t)} jsonld={jsonld}>
+<Base title={pageTitle(t.title, t.domain === 'units' ? T.toolPage.freeConverter : T.toolPage.freeCalculator)} og={og} description={[t.summary, common.length > 0 && initial.ok ? initial.summary : '', t.whenToUse].filter(Boolean).join(' ')} canonical={canonicalOf(t)} noindex={!indexable(t)} jsonld={jsonld}>
   <PageHeader
     title={t.title}
     crumbs={[[DOMAIN_TITLES[t.domain] ?? t.domain, route(t.domain)], [groupName, route(`${t.domain}.${t.group}`)]]}
     purpose={purpose.html}
   >
-    {inverse && <p class="other-way"><a href={route(inverse.id)}>Go the other way: {find(inverse.id).title} →</a></p>}
+    {inverse && <p class="other-way"><a href={route(inverse.id)}>{T.toolPage.otherWay(find(inverse.id).title)}</a></p>}
   </PageHeader>
   {['aviation', 'drone', 'navigation'].includes(t.domain) && (
     <p class="safety" role="note">
-      <span><strong>Planning and education aid. Not for primary navigation.</strong> <a href="/disclaimer/">Full disclaimer</a></span>
+      <span><strong>{T.page.safety}</strong> <a href="/disclaimer/">{T.page.fullDisclaimer}</a></span>
     </p>
   )}
   {notices.map((n) => (
@@ -83,29 +84,29 @@ const purpose = markTerms(t.summary, terms);
   ))}
   {moreNotices.length > 0 && (
     <details class="card notice more">
-      <summary>{moreNotices.length} more {moreNotices.length === 1 ? 'note' : 'notes'}</summary>
+      <summary>{T.toolPage.moreNotes(moreNotices.length)}</summary>
       <ul>{moreNotices.map((n) => <li>{n.text} <a href={n.href}>{n.linkText}</a></li>)}</ul>
     </details>
   )}
-  <noscript><p class="card notice" role="note">Computing your own values needs JavaScript and WebAssembly. The worked example below was computed when this page was built, and the documentation under "How we got this" applies.</p></noscript>
+  <noscript><p class="card notice" role="note" set:html={T.toolPage.noScript} /></noscript>
   <ToolApp client:load tool={client} example={ex.input} initial={initial} profileKinds={kindsFor(t.id).map((kind) => ({ kind, title: KINDS[kind].title }))} {...firstDrawings(t, ex.input, initial)} />
   {common.length > 0 && (
     <section class="common-values" aria-labelledby="common-title">
-      <h2 id="common-title">Common conversions</h2>
+      <h2 id="common-title">{T.toolPage.commonConversions}</h2>
       <table>
         <thead><tr><th scope="col">{fromName}</th><th scope="col">{toName}</th></tr></thead>
         <tbody>{common.map((r) => <tr><td>{r.from}</td><td>{r.to}</td></tr>)}</tbody>
       </table>
-      <p class="help">Each row is computed by the same core as the converter above, from the exact unit definitions.</p>
+      <p class="help">{T.toolPage.commonHelp}</p>
     </section>
   )}
   <details class="card proof">
-    <summary>How we got this<span class="summary-note">Formula, worked example, sources, and proof</span></summary>
-    <p><strong>Model:</strong> {t.model}</p>
+    <summary>{T.toolPage.howWeGotThis}<span class="summary-note">{T.toolPage.howNote}</span></summary>
+    <p><strong>{T.toolPage.model}</strong> {t.model}</p>
     {groups.length > 0 && (
       <>
-        <h3 class="no-print">Show your work</h3>
-        <p class="help no-print">Every coded group of the report, and what it says.</p>
+        <h3 class="no-print">{T.toolPage.showYourWork}</h3>
+        <p class="help no-print">{T.toolPage.groupsHelp}</p>
         <dl class="groups no-print">
           {groups.map((g) => (
             <>
@@ -118,7 +119,7 @@ const purpose = markTerms(t.summary, terms);
     )}
     {trace.length > 0 && (
       <>
-        <h3>Show your work</h3>
+        <h3>{T.toolPage.showYourWork}</h3>
         <ol class="trace">
           {trace.map((s) => (
             <li>
@@ -130,38 +131,38 @@ const purpose = markTerms(t.summary, terms);
             </li>
           ))}
         </ol>
-        <p class="help no-print">The same steps an agent gets from the MCP server with <code>explain: true</code>.</p>
+        <p class="help no-print" set:html={T.toolPage.traceHelp} />
       </>
     )}
-    <p><strong>Accuracy:</strong> {t.accuracy}</p>
+    <p><strong>{T.toolPage.accuracy}</strong> {t.accuracy}</p>
     {/* Orientation for a reader, not part of the sheet carried into the field. */}
-    {t.whenToUse && <p class="no-print"><strong>When to use this:</strong> {t.whenToUse}</p>}
-    {t.limitations && <p class="no-print"><strong>Limitations:</strong> {t.limitations}</p>}
-    <p class="no-print"><strong>Worked example:</strong> {ex.title}. Source: {ex.source}.{golden && <> It is golden test vector {golden.id}, and every build checks the tool still gives its answer within its tolerance.</>}</p>
+    {t.whenToUse && <p class="no-print"><strong>{T.toolPage.whenToUse}</strong> {t.whenToUse}</p>}
+    {t.limitations && <p class="no-print"><strong>{T.toolPage.limitations}</strong> {t.limitations}</p>}
+    <p class="no-print"><strong>{T.toolPage.workedExample}</strong> {T.toolPage.exampleSource(ex.title, ex.source)}{golden && T.toolPage.golden(golden.id)}</p>
     <div class="worked no-print">
       <div>
-        <h3>You enter</h3>
+        <h3>{T.toolPage.youEnter}</h3>
         <dl>{worked.enter.map((r) => <><dt>{r.label}</dt><dd>{r.value}{r.unit ? ` ${r.unit}` : ''}</dd></>)}</dl>
       </div>
       <div>
-        <h3>You get</h3>
+        <h3>{T.toolPage.youGet}</h3>
         <dl>{worked.get.map((r) => <><dt>{r.label}</dt><dd>{r.value}</dd></>)}</dl>
       </div>
     </div>
-    <p><strong>Review:</strong> {reviewLine(t.domain, t.id)}</p>
-    {lastVerified && <p><strong>Last verified:</strong> {lastVerified}, when a maintainer last confirmed this tool's sources at the issuer. See the <a href="/sources/">sources ledger</a>.</p>}
-    <p><strong>Status:</strong> version {t.version}, core {catalog.coreVersion}. See this tool in the <a href={`/verification/${catalog.coreVersion}/#${t.id}`}>verification report</a>.</p>
+    <p><strong>{T.toolPage.review}</strong> {reviewLine(t.domain, t.id)}</p>
+    {lastVerified && <p><strong>{T.toolPage.lastVerified}</strong><Fragment set:html={T.toolPage.lastVerifiedHtml(lastVerified)} /></p>}
+    <p><strong>{T.toolPage.status}</strong><Fragment set:html={T.toolPage.statusHtml(t.version, catalog.coreVersion, t.id)} /></p>
     {changesFor(t.id).length > 0 && (
       <>
-        <h3 class="no-print">Changes</h3>
-        <ul class="no-print">{changesFor(t.id).map((e) => <li>{e.date}, {CHANGE_KINDS[e.kind].toLowerCase()}: {e.summary} <a href="/changelog/">Changelog</a></li>)}</ul>
+        <h3 class="no-print">{T.toolPage.changes}</h3>
+        <ul class="no-print">{changesFor(t.id).map((e) => <li>{e.date}, {CHANGE_KINDS[e.kind].toLowerCase()}: {e.summary} <a href="/changelog/">{T.toolPage.changelog}</a></li>)}</ul>
       </>
     )}
-    <p><strong>Checked against:</strong> {t.vectorCount} golden test vectors (<a href={`/vectors/${t.id}.jsonl`} download>download the test vectors</a>, each with its source and tolerance). See <a href="/methodology/">how results are checked</a> and <a href="/sources/">every source</a>.</p>
+    <p><strong>{T.toolPage.checkedAgainst}</strong><Fragment set:html={T.toolPage.checkedHtml(t.vectorCount, t.id)} /></p>
     {(t['x-assumptions'] ?? []).length > 0 && (
       <>
-        <h3 class="no-print">Constants this tool assumes</h3>
-        <p class="help no-print">Values you do not enter, and where each comes from.</p>
+        <h3 class="no-print">{T.toolPage.constants}</h3>
+        <p class="help no-print">{T.toolPage.constantsHelp}</p>
         <dl class="groups assumptions no-print">
           {t['x-assumptions'].map((a) => (
             <>
@@ -172,7 +173,7 @@ const purpose = markTerms(t.summary, terms);
         </dl>
       </>
     )}
-    <h3>Sources</h3>
+    <h3>{T.page.sources}</h3>
     <ul class="sources">
       {t.references.map((r) => {
         const row = rowFor(ledger, r);
@@ -180,7 +181,7 @@ const purpose = markTerms(t.summary, terms);
         const rule = ruleStatus(row);
         return (
           <li>
-            {rule?.kind === 'proposed' && <><span class="rule-label proposed">Proposed</span> </>}
+            {rule?.kind === 'proposed' && <><span class="rule-label proposed">{T.toolPage.proposed}</span> </>}
             <a href={r.url}>{r.title}</a>, {r.issuer}, {r.edition}. {r.locator}.
             {free && (free.url
               ? <> <a class="free-access" href={free.url}>{free.label}</a>.</>
@@ -192,33 +193,33 @@ const purpose = markTerms(t.summary, terms);
     </ul>
     {termsFor(t.id).length > 0 && (
       <>
-        <h3 class="no-print">Terms</h3>
+        <h3 class="no-print">{T.toolPage.terms}</h3>
         <dl class="terms no-print">
           {termsFor(t.id).map((e) => (
             <>
               <dt id={`term-${e.id}`}><abbr title={e.expansion}>{e.term}</abbr>: {e.expansion}</dt>
-              <dd>{e.definition}{sourceRow(e.source) && <span class="def-source"> Source: {sourceRow(e.source).name}</span>}</dd>
+              <dd>{e.definition}{sourceRow(e.source) && <span class="def-source"> {T.toolPage.source(sourceRow(e.source).name)}</span>}</dd>
             </>
           ))}
         </dl>
       </>
     )}
     {t.stability === 'experimental' && (
-      <p class="notice">Experimental means this tool has not yet met the stable bar: at least 20 golden vectors, differential tests, and an independent worked example.</p>
+      <p class="notice">{T.toolPage.experimental}</p>
     )}
   </details>
   {purpose.used.map((e) => (
     <div popover id={defId(e)} class="card def">
       <p class="def-term"><strong>{e.term}</strong> — {e.expansion}</p>
       <p>{e.definition}</p>
-      {sourceOf(e, { get: sourceRow }) && <p class="def-source">Source: {sourceOf(e, { get: sourceRow }).name}</p>}
+      {sourceOf(e, { get: sourceRow }) && <p class="def-source">{T.toolPage.source(sourceOf(e, { get: sourceRow }).name)}</p>}
     </div>
   ))}
-  {pairPages.length > 0 && <p class="learn-links">Common conversions: {pairPages.map((x, i) => <>{i > 0 && ', '}<a href={route(x.id)}>{x.title}</a></>)}</p>}
-  {learn.length > 0 && <p class="learn-links">Learn the concept: {learn.map((e, i) => <>{i > 0 && ', '}<a href={e.route}>{e.title}</a></>)}</p>}
+  {pairPages.length > 0 && <p class="learn-links">{T.toolPage.conversionsLead} {pairPages.map((x, i) => <>{i > 0 && ', '}<a href={route(x.id)}>{x.title}</a></>)}</p>}
+  {learn.length > 0 && <p class="learn-links">{T.toolPage.learnLead} {learn.map((e, i) => <>{i > 0 && ', '}<a href={e.route}>{e.title}</a></>)}</p>}
   {related.length > 0 && (
     <section class="related" aria-labelledby="related-title">
-      <h2 id="related-title">Related tools</h2>
+      <h2 id="related-title">{T.toolPage.related}</h2>
       <ul>
         {related.map((r) => <li><a href={route(r.id)}><span class="related-title">{find(r.id).title}</span><span class="related-why">{WHY[r.reason] ?? r.reason}</span></a></li>)}
       </ul>

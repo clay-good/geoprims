@@ -17,7 +17,7 @@
 
   import { isNumeric, isSigned, flipped, stepLabel, stepped, stepsOf } from '../lib/fields.mjs';
   import { keyboardInset, trackKeyboard } from '../lib/keyboard.mjs';
-  import { assetMessage } from '../lib/messages.js';
+  import { assetMessage, NO_WASM } from '../lib/messages.js';
   import T from '../lib/i18n/en.js';
   import { publicInputs } from '../lib/private.mjs';
   import { cameFrom, chainHref, chainState, chainTargets, routeOf } from '../lib/chain.mjs';
@@ -642,7 +642,6 @@
       if (compute) run(true);
     });
     if (typeof WebAssembly !== 'object') {
-      const { NO_WASM } = await import('../lib/messages.js');
       result = { ok: false, error: { code: 'UNSUPPORTED', message: NO_WASM } };
     }
     compute = await import('../lib/compute.js');
@@ -709,7 +708,7 @@
     {/if}
     {#if deedConfirmation}<DeedConfirm {...deedConfirmation} />{/if}
     {#each tables as t}
-      <div class="table-scroll rows">
+      <div class="table-scroll rows" tabindex="0" role="region" aria-label={tool.outputs.properties[t.key]?.title ?? t.key}>
         <table>
         <caption>{tool.outputs.properties[t.key]?.title ?? t.key}</caption>
         <thead><tr>{#each t.columns as c}<th scope="col">{columnTitle(t.key, c)}</th>{/each}</tr></thead>

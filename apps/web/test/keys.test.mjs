@@ -54,3 +54,13 @@ test('page shortcuts: c, y, l, s, p, [, and ] map to their actions, and each can
   const listed = SHORTCUTS.map(([k]) => k).join(' ');
   for (const k of ['c', 'y', 'l', 's', 'p', '[ and ]']) assert.ok(listed.includes(k), `${k} is on the sheet`);
 });
+
+test('no message sends the reader to a Settings page the site does not have', () => {
+  // /settings/ was removed at launch; the `m` shortcut still said "Turn them
+  // on in Settings." Sounds are turned on from the palette now.
+  const src = readFileSync(join(import.meta.dirname, '../src/lib/keys.js'), 'utf8');
+  assert.doesNotMatch(src, /\bin Settings\b|\/settings\//);
+  const palette = readFileSync(join(import.meta.dirname, '../src/lib/palette.js'), 'utf8');
+  assert.match(src, /"Turn sounds on"/);
+  assert.match(palette, /title: 'Turn sounds on'/);
+});

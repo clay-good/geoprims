@@ -66,14 +66,14 @@ The first command runs at the repository root and builds the Wasm modules and ca
 | `src/lib/licenses.mjs` | What `/licenses/` renders: the asset registry's rows with their attribution, the build dependencies, and the datasets left out with reasons |
 | `src/lib/head.mjs` | The one source for every page's title and description: the 60- and 155-character caps, the qualifier-drop rule, and the repeated-title and superlative lints |
 | `src/lib/notices.mjs` | Ranks a tool page's notes, including the simplified-method banner a manifest declares as `x-limitation`, by the contract's priority and splits them into the two shown in full and the rest behind "N more notes" |
-| `test/i18n.test.mjs` | No physical writing direction in any stylesheet, and a shared message lives in the catalog rather than being written out twice |
+| `test/i18n.test.mjs` | No physical writing direction in any stylesheet; every word the components, the layout, and the interface pages show comes from the message catalog (`src/lib/i18n/en.js`); the document pages it leaves alone are listed in `DOCUMENT_PAGES` |
 | `test/compute.test.mjs` | Stale results: an out-of-order reply is dropped, the newest wins, and edits are debounced |
 | `test/worker.test.mjs` | The browser compute worker driven as the page drives it: every message gets exactly one envelope back |
 | `test/compute-cancel.test.mjs`, `test/browser/cancellation.test.mjs` | A stuck calculation cancels within 100 ms, another request survives the worker restart, and elapsed-time updates stop after cancellation; Chromium checks cancellation during a real H3 calculation and the replacement answer |
 | `test/browser/determinism.test.mjs` | Every live golden vector returns byte-identical JSON in Chromium, Firefox, WebKit, and Node, including tools that load assets |
 | `test/browser/mobile.test.mjs` | Every hero page at 320 px and at the 200% text equivalent in WebKit, including the no-overflow header and its reachable 48 × 48 px theme toggle |
 | `test/browser/egress.test.mjs` | Chromium visits every tool page with a unique sentinel input and captures all requests, including compute-worker fetches; an injected leaking fetch proves the detector works |
-| `test/browser/csp.test.mjs` | Runtime CSP and third-party request report for the 87 non-tool routes and both report-dialog states; an injected inline script is blocked, and the Turnstile script loads only after the dialog opens |
+| `test/browser/csp.test.mjs` | Runtime CSP and third-party request report for every non-tool route and both report-dialog states; an injected inline script is blocked, and the Turnstile script loads only after the dialog opens |
 | `test/browser/asset-recovery.test.mjs` | A corrupt service-worker geoid asset is rejected and evicted; retry fetches verified bytes, which a fresh worker can use offline |
 | `src/lib/keyboard.mjs`, `test/keyboard.test.mjs` | Lifting the sticky answer above the on-screen keyboard: what the visual viewport says is covered becomes `--keyboard` on the document, re-read whenever it moves |
 | `test/responsive.test.mjs` | Layouts for every width: nothing declared wider than a 320 px screen, no column that refuses to narrow, wide tables inside a box that scrolls, and the side-by-side layout starting at a tablet |

@@ -64,11 +64,6 @@ export function setAudioMuted(m) {
   player?.setMuted(m === true);
 }
 
-export function setAudioVolume(v) {
-  write('gp-audio-volume', v);
-  player?.setVolume(audioVolume());
-}
-
 /** Waits for the first gesture on a page where audio is on, then starts it. */
 export function wireAudio() {
   if (!audioOn()) return;

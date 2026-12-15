@@ -1,29 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
+import T from '../lib/i18n/en.js';
 import { catalog, DOMAIN_TITLES, route, tool } from '../lib/catalog.mjs';
 import { icon } from '../lib/icons.mjs';
 const POPULAR = ['aviation.altimetry.density-altitude', 'aviation.wind.runway-components', 'navigation.geodesic.inverse', 'geodesy.utm.forward', 'units.length.convert'].map(tool).filter(Boolean);
 const domains = [...new Set(catalog.tools.map((t) => t.domain))];
 ---
-<Base title="Page not found · geoprims" description="This page does not exist." canonical="/404/" noindex>
-  <PageHeader title="We couldn’t find that page" purpose="The link may be old, or the address has a typo. Search for the tool you wanted:" />
+<Base title={`${T.notFound.title} · ${T.site.brand}`} description={T.notFound.description} canonical="/404/" noindex>
+  <PageHeader title={T.notFound.heading} purpose={T.notFound.purpose} />
   <form class="hero-search" role="search" action="/tools/" method="get">
-    <label class="sr-only" for="notfound-q">Search tools</label>
+    <label class="sr-only" for="notfound-q">{T.site.search}</label>
     <span class="hero-search-icon" set:html={icon('search', { size: 22 })} />
-    <input id="notfound-q" type="search" name="q" autocomplete="off" spellcheck="false" placeholder="Search tools or ask with your numbers" />
-    <button type="submit" class="hero-search-go">Go</button>
+    <input id="notfound-q" type="search" name="q" autocomplete="off" spellcheck="false" placeholder={T.notFound.placeholder} />
+    <button type="submit" class="hero-search-go">{T.notFound.go}</button>
   </form>
   <script>
     import { mountHomeSearch } from '../lib/home-search.js';
     mountHomeSearch(document.querySelector('form.hero-search'));
   </script>
-  <h2>Popular</h2>
+  <h2>{T.notFound.popular}</h2>
   <ul class="tools">
     {POPULAR.map((t) => <li><a href={route(t.id)}>{t.title}</a><p class="clamp3">{t.summary}</p></li>)}
   </ul>
-  <h2>Browse by topic</h2>
-  <nav class="chips" aria-label="Topics">
+  <h2>{T.notFound.browse}</h2>
+  <nav class="chips" aria-label={T.notFound.topics}>
     {domains.map((d) => <a class="chip-button" href={route(d)}>{DOMAIN_TITLES[d] ?? d}</a>)}
   </nav>
 </Base>

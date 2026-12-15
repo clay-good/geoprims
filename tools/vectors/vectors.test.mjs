@@ -13,9 +13,9 @@ import assert from 'node:assert/strict';
 const root = new URL('../..', import.meta.url).pathname;
 const dir = join(root, 'core/vectors');
 
-// The units files are built by four generators in order: gen_units.py writes
-// the hand-picked cases and a sweep, then gen_units_gaps.py, gen_units_pairs.py
-// and gen_units_special.py append what it did not reach. Reproducibility is the
+// The units files are built by five generators in order: gen_units.py writes
+// the hand-picked cases and a sweep, then gen_units_gaps.py, gen_units_pairs.py,
+// gen_units_special.py and gen_units_survey_volume.py append what it did not reach. Reproducibility is the
 // whole chain, run in that order, not the first script alone.
 //
 // A superseded vector is the one thing the generators cannot reproduce, and
@@ -42,7 +42,7 @@ function near(got, want) {
   return got;
 }
 
-const GENERATORS = ['gen_units.py', 'gen_units_gaps.py', 'gen_units_pairs.py', 'gen_units_special.py'];
+const GENERATORS = ['gen_units.py', 'gen_units_gaps.py', 'gen_units_pairs.py', 'gen_units_special.py', 'gen_units_survey_volume.py'];
 
 test('units vectors are reproducible from tools/vectors/gen_units.py', () => {
   const out = mkdtempSync(join(tmpdir(), 'gp-vectors-'));

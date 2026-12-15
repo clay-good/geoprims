@@ -18,7 +18,7 @@ A site shot on a square grid gives a depth of cut or fill at each node: existing
 
 ## Symbols and units
 
-a cell size, h depth. Grid elevations are plain numbers in the cell size's unit. Feet of either kind give volumes in cubic feet, converted through cubic meters; meters give cubic meters. The net is also given in cubic yards. Balance points are given as x east from the first column and y south from the first row, in the cell size's unit. Rows run north to south and values west to east.
+a cell size, h depth. Grid elevations are plain numbers in the cell size's unit. International feet give volumes in cubic feet and US survey feet in cubic US survey feet, converted exactly through cubic meters; meters give cubic meters. The net is also given in cubic yards. Balance points are given as x east from the first column and y south from the first row, in the cell size's unit. Rows run north to south and values west to east.
 
 ## Domain
 

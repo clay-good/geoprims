@@ -140,6 +140,7 @@ pub fn unit_label(symbol: &str) -> (&str, bool) {
         "m3" => ("m³", false),
         "ft3" => ("ft³", false),
         "yd3" => ("yd³", false),
+        "ftUS3" => ("US survey ft³", false),
         "m/s2" => ("m/s²", false),
         "ft/s2" => ("ft/s²", false),
         "g0" => ("g", false),

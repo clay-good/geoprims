@@ -14,7 +14,7 @@ A pile or pit close to a simple shape can be measured with a tape and a level an
 
 ## Symbols and units
 
-r cone base radius or frustum top radius, R frustum base radius, h height, A prism cross-section area, θ angle of repose. Lengths share the unit of the first length given. The volume is reported in cubic feet when that unit is a foot and in cubic meters otherwise, and also in cubic yards.
+r cone base radius or frustum top radius, R frustum base radius, h height, A prism cross-section area, θ angle of repose. Lengths share the unit of the first length given. The volume is reported in cubic feet when that unit is the international foot, in cubic US survey feet when it is the US survey foot, and in cubic meters otherwise, and also in cubic yards. A prism's area converts exactly into the square of that length unit.
 
 ## Domain
 

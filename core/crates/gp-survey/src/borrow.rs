@@ -34,6 +34,7 @@ const BALANCE: &[Field] = &[
 
 pub static BORROW_PIT: ToolDef = ToolDef {
     id: "survey.earthwork.borrow-pit",
+    version: "1.0.1",
     title: "Grid (borrow-pit) volume",
     summary: "Cut and fill over a grid of existing elevations against a finished grade: the net volume by corner weights and the four-point method, with the balance line where cut turns to fill.",
     aliases: &[
@@ -178,6 +179,7 @@ pub static BORROW_PIT: ToolDef = ToolDef {
 
 pub static FOUR_POINT_AVERAGE: ToolDef = ToolDef {
     id: "survey.earthwork.four-point-average",
+    version: "1.0.1",
     title: "Four-point average cut and fill",
     summary: "Cut and fill volumes over a grid, cell by cell: each cell's four corner depths averaged over its area, with cells that cross from cut to fill split between the two.",
     aliases: &[
@@ -398,15 +400,8 @@ fn borrow(ctx: &mut Ctx, four_point: bool) -> Result<Json, ToolError> {
     }
     .to(unit(QT::Length, "m"));
     let m3 = unit(QT::Volume, "m3");
-    // Feet of either kind report in cubic feet (converted exactly through m³).
-    let vu = unit(
-        QT::Volume,
-        if u.symbol.starts_with("ft") {
-            "ft3"
-        } else {
-            "m3"
-        },
-    );
+    // Each kind of foot reports in its own cubic feet (converted exactly through m³).
+    let vu = unit(QT::Volume, crate::stockpile::volume_unit(u).0);
     let vol = |v: f64| Q {
         value: v * per_m * per_m * per_m,
         unit: m3,

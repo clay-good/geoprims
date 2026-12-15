@@ -17,7 +17,7 @@ The two gallons are the reason this tool needs care. The US gallon is defined as
 
 ## Symbols and units
 
-x is the volume in the source unit and y in the target. The units are m3, L, mL, galUS, galImp, ft3 and yd3.
+x is the volume in the source unit and y in the target. The units are m3, L, mL, galUS, galImp, ft3, yd3 and ftUS3 (cubic US survey feet, (1200/3937)³ m³ exactly).
 
 ## Domain
 

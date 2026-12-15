@@ -159,6 +159,7 @@ fn plane(base: &[P3]) -> Option<(f64, f64, f64)> {
 
 pub static STOCKPILE: ToolDef = ToolDef {
     id: "survey.earthwork.stockpile",
+    version: "1.0.1",
     title: "Stockpile volume (TIN)",
     summary: "A stockpile's volume from its base outline and surface shots: a Delaunay TIN measured above the plane fitted to the base, in cubic units and cubic yards.",
     aliases: &[
@@ -315,11 +316,13 @@ fn read_xyz(
     Ok(out)
 }
 
-fn volume_unit(u: &gp_base::units::Unit) -> (&'static str, &'static str) {
-    if u.symbol.starts_with("ft") {
-        ("ft3", "ft2")
-    } else {
-        ("m3", "m2")
+/// The volume and area units that go with a length unit: each foot keeps
+/// its own kind, so US survey feet give cubic and square US survey feet.
+pub(crate) fn volume_unit(u: &gp_base::units::Unit) -> (&'static str, &'static str) {
+    match u.symbol {
+        "ftUS" => ("ftUS3", "ftUS2"),
+        s if s.starts_with("ft") => ("ft3", "ft2"),
+        _ => ("m3", "m2"),
     }
 }
 
@@ -432,6 +435,7 @@ fn run_stockpile(ctx: &mut Ctx) -> Result<Json, ToolError> {
 
 pub static SOLID: ToolDef = ToolDef {
     id: "survey.earthwork.solid-volume",
+    version: "1.0.1",
     title: "Cone, frustum, and prism volumes",
     summary: "The volume of a cone, frustum, or prism from its dimensions, or of a conical pile from its base and an angle of repose you enter with its source.",
     aliases: &[
@@ -624,6 +628,15 @@ fn run_solid(ctx: &mut Ctx) -> Result<Json, ToolError> {
             let a = area.ok_or_else(|| {
                 ToolError::invalid("/base_area", "A prism needs its cross-section area.")
             })?;
+            let us_area = matches!(a.unit.symbol, "ftUS2" | "acUS");
+            let intl_area = matches!(a.unit.symbol, "ft2" | "ac" | "mi2");
+            if (us_area && u.symbol == "ft") || (intl_area && u.symbol == "ftUS") {
+                return Err(ToolError::new(
+                    gp_base::ErrorCode::UnitMismatch,
+                    "The area and the height are in different kinds of foot, which differ by 2 parts per million. Give both in US survey feet or both in international feet.",
+                )
+                .at("/base_area"));
+            }
             let per_m = Q {
                 value: 1.0,
                 unit: u,

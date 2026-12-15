@@ -1,5 +1,5 @@
 {
-  "note": "Queries practitioners type, with the tool that must rank in the top 3 (includeExperimental). Shared by the web palette and geoprims_search. Grows with every domain.",
+  "note": "Queries practitioners type, with the tool that must rank in the top 3 (includeExperimental), or first where a case says \"first\": true. Shared by the web palette and geoprims_search. Grows with every domain.",
   "cases": [
     {
       "query": "knots to mph",
@@ -1415,19 +1415,183 @@
     },
     {
       "query": "GPS latitude longitude to National Grid reference",
-      "expect": "geodesy.grid-ref.latlon-to-bng"
+      "expect": "geodesy.grid-ref.latlon-to-bng",
+      "first": true
     },
     {
       "query": "National Grid reference to GPS latitude longitude",
-      "expect": "geodesy.grid-ref.bng-to-latlon"
+      "expect": "geodesy.grid-ref.bng-to-latlon",
+      "first": true
     },
     {
       "query": "MGA2020 to GDA2020 latitude longitude",
-      "expect": "geodesy.projection.mga-to-latlon"
+      "expect": "geodesy.projection.mga-to-latlon",
+      "first": true
     },
     {
       "query": "NZTM2000 to NZGD2000 latitude longitude",
-      "expect": "geodesy.projection.nztm-to-latlon"
+      "expect": "geodesy.projection.nztm-to-latlon",
+      "first": true
+    },
+    {
+      "query": "convert NZTM to lat long",
+      "expect": "geodesy.projection.nztm-inverse",
+      "first": true
+    },
+    {
+      "query": "NZTM to latitude longitude",
+      "expect": "geodesy.projection.nztm-inverse",
+      "first": true
+    },
+    {
+      "query": "lat long to NZTM",
+      "expect": "geodesy.projection.nztm-forward",
+      "first": true
+    },
+    {
+      "query": "convert lat long to NZTM2000",
+      "expect": "geodesy.projection.nztm-forward",
+      "first": true
+    },
+    {
+      "query": "MGA to lat long",
+      "expect": "geodesy.projection.mga-inverse",
+      "first": true
+    },
+    {
+      "query": "convert MGA to lat long",
+      "expect": "geodesy.projection.mga-inverse",
+      "first": true
+    },
+    {
+      "query": "lat long to MGA",
+      "expect": "geodesy.projection.mga-forward",
+      "first": true
+    },
+    {
+      "query": "convert latitude longitude to MGA2020",
+      "expect": "geodesy.projection.mga-forward",
+      "first": true
+    },
+    {
+      "query": "MGA2020 easting northing to latitude longitude",
+      "expect": "geodesy.projection.mga-inverse",
+      "first": true
+    },
+    {
+      "query": "convert utm to latitude longitude",
+      "expect": "geodesy.utm.inverse",
+      "first": true
+    },
+    {
+      "query": "convert latitude longitude to utm",
+      "expect": "geodesy.utm.forward",
+      "first": true
+    },
+    {
+      "query": "bng to lat long",
+      "expect": "geodesy.grid-ref.bng-inverse",
+      "first": true
+    },
+    {
+      "query": "convert british national grid to lat long",
+      "expect": "geodesy.grid-ref.bng-inverse",
+      "first": true
+    },
+    {
+      "query": "lat long to bng",
+      "expect": "geodesy.grid-ref.bng-forward",
+      "first": true
+    },
+    {
+      "query": "convert lat long to british national grid",
+      "expect": "geodesy.grid-ref.bng-forward",
+      "first": true
+    },
+    {
+      "query": "mgrs to lat long",
+      "expect": "geodesy.grid-ref.mgrs-inverse",
+      "first": true
+    },
+    {
+      "query": "lat long to mgrs",
+      "expect": "geodesy.grid-ref.mgrs-forward",
+      "first": true
+    },
+    {
+      "query": "convert lat long to state plane",
+      "expect": "geodesy.spcs.spcs83-forward",
+      "first": true
+    },
+    {
+      "query": "ecef to lat long",
+      "expect": "geodesy.frame.ecef-to-geodetic",
+      "first": true
+    },
+    {
+      "query": "lat long to ecef",
+      "expect": "geodesy.frame.geodetic-to-ecef",
+      "first": true
+    },
+    {
+      "query": "geohash to lat long",
+      "expect": "indexing.geohash.decode",
+      "first": true
+    },
+    {
+      "query": "lat long to geohash",
+      "expect": "indexing.geohash.encode",
+      "first": true
+    },
+    {
+      "query": "convert feet to meters",
+      "expect": "units.length.ft-to-m",
+      "first": true
+    },
+    {
+      "query": "meters to feet",
+      "expect": "units.length.m-to-ft",
+      "first": true
+    },
+    {
+      "query": "convert meters to feet",
+      "expect": "units.length.m-to-ft",
+      "first": true
+    },
+    {
+      "query": "ft to m",
+      "expect": "units.length.ft-to-m",
+      "first": true
+    },
+    {
+      "query": "m to ft",
+      "expect": "units.length.m-to-ft",
+      "first": true
+    },
+    {
+      "query": "km to nautical miles",
+      "expect": "units.length.km-to-nm",
+      "first": true
+    },
+    {
+      "query": "hpa to inhg",
+      "expect": "units.pressure.hpa-to-inhg",
+      "first": true
+    },
+    {
+      "query": "convert celsius to fahrenheit",
+      "expect": "units.temperature.c-to-f",
+      "first": true
+    },
+    {
+      "query": "convert fahrenheit to celsius",
+      "expect": "units.temperature.f-to-c",
+      "first": true
+    },
+    {
+      "query": "gps time to utc",
+      "expect": "time.scale.gps-to-utc",
+      "first": true
     }
   ]
 }

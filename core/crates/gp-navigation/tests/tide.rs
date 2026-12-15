@@ -257,3 +257,48 @@ fn node_factors_match_pytides_1990_to_2040() {
         );
     }
 }
+
+#[test]
+fn node_factors_match_noaa_ft03_1990_to_2025() {
+    // NOAA's own yearly f and V0 + u for all 37 constituents, the table NCEP's
+    // calctide.f reads, printed to 0.001 and 0.1 degree. Measured spread:
+    // f within 0.0016 and V0 + u within 0.25 degree (M8 is four times M2's
+    // rounding), except K2's f, up to 0.0030 above NOAA's (its coefficients
+    // differ in the fourth figure), and M1, whose NOAA definition is not
+    // Schureman's: f up to 0.039 and V0 + u up to 0.67 degree apart.
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/tests/data/tides/noaa_ft03_1990_2025.csv"
+    );
+    let names = [
+        "M2", "S2", "N2", "K1", "M4", "O1", "M6", "MK3", "S4", "MN4", "NU2", "S6", "MU2", "2N2",
+        "OO1", "LAM2", "S1", "M1", "J1", "MM", "SSA", "SA", "MSF", "MF", "RHO", "Q1", "T2", "R2",
+        "2Q1", "P1", "2SM2", "M3", "L2", "2MK3", "K2", "M8", "MS4",
+    ];
+    let mut years = 0;
+    for line in std::fs::read_to_string(path).unwrap().lines() {
+        if line.starts_with('#') {
+            continue;
+        }
+        let c: Vec<f64> = line.split(',').map(|s| s.trim().parse().unwrap()).collect();
+        assert_eq!(c.len(), 75);
+        let year = c[0] as i64;
+        years += 1;
+        for (i, name) in names.iter().enumerate() {
+            let (f, vu) = gp_navigation::tide::year_factors(name, year).unwrap();
+            let (tf, tv) = match *name {
+                "M1" => (0.04, 0.7),
+                "K2" => (0.0035, 0.25),
+                _ => (0.0016, 0.25),
+            };
+            let dv = (vu - c[2 + 2 * i] + 540.0).rem_euclid(360.0) - 180.0;
+            assert!(
+                (f - c[1 + 2 * i]).abs() <= tf && dv.abs() <= tv,
+                "{year} {name}: f {f:.4} V0+u {vu:.2} against NOAA's {} {}",
+                c[1 + 2 * i],
+                c[2 + 2 * i]
+            );
+        }
+    }
+    assert_eq!(years, 36);
+}

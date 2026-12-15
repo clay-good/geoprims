@@ -4897,6 +4897,46 @@
       ]
     },
     {
+      "currentReleaseDate": "2007-04-30",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-14",
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false,
+      "id": "parker-nos-coops-3",
+      "name": "Tidal Analysis and Prediction (NOAA Special Publication NOS CO-OPS 3)",
+      "issuer": "Parker, B. B., NOAA National Ocean Service, CO-OPS",
+      "currentEdition": "July 2007",
+      "verificationNote": "Read at tidesandcurrents.noaa.gov on 2026-12-14 (Tidal_Analysis_and_Predictions.pdf, 388 pages, text layer): §2.2.4 (node factors and equilibrium arguments: in the U.S. one f per year for the middle of the year, V0 for the start of the year with u for its center, as the tide engine does), §2.3.2 (compound constituents: μ2 and 2MS2 share the same node factor, f(M2), which the MU2 fix of 2026-12-14 follows), §3.4.2 (the harmonic prediction equation), and §4.1.5 (node factors against satellite constituents).",
+      "freeAccessUrl": "https://tidesandcurrents.noaa.gov/publications/Tidal_Analysis_and_Predictions.pdf",
+      "matchTerms": [
+        "Tidal Analysis and Prediction"
+      ]
+    },
+    {
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-14",
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false,
+      "id": "ncep-etss-calctide",
+      "name": "NCEP ETSS calctide.f and its yearly node-factor table (reordFT03.csv)",
+      "issuer": "NOAA NCEP Central Operations (Extra-Tropical Storm Surge model, ETSS)",
+      "currentEdition": "etss.v2.4.2 (calctide.f); etss.v2.1.1 parm/tide/reordFT03.csv",
+      "verificationNote": "Read on 2026-12-14. NCO no longer serves ETSS under www.nco.ncep.noaa.gov/pmb/codes/nwprod/, so both files were read from the Internet Archive's copies (calctide.f and gettide.f of etss.v2.4.2, captured 2024-12-22; reordFT03.csv of etss.v2.1.1, captured 2017-06-26). calctide.f evaluates Tide = Ho + Σ F·H·cos(A·t + VPU − K) for the 37 NOAA constituents from gettide.f's yearly F and VPU; reordFT03.csv is NOAA's table of those values for 1800 to 2025, f to 0.001 and V0+u to 0.1°, in NOAA's constituent order. Its 1990 to 2025 rows are the f and V0+u reference in core/crates/gp-navigation/tests/data/tides/noaa_ft03_1990_2025.csv.",
+      "freeAccessUrl": "https://web.archive.org/web/20241222133846/https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/etss.v2.4.2/sorc/etss_post_tideAll.fd/calctide.f",
+      "matchTerms": [
+        "calctide.f"
+      ]
+    },
+    {
       "currentReleaseDate": null,
       "cycleMonths": null,
       "nextExpected": null,

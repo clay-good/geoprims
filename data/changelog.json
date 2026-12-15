@@ -3,6 +3,15 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "kind": "added",
+      "tools": [
+        "raster.terrain.profile"
+      ],
+      "vectors": [],
+      "summary": "New experimental tool: the ground along a path across a grid of elevations you enter, read at least once per cell, with the lowest and highest points, the total climb and drop, and the steepest grade, and the Earth's bulge on request for drawing sight lines. On a geographic grid the path follows geodesics. A 10 km path on a 30 m grid is read at 335 points, and 24 test profiles agree with GeographicLib and GDAL's gdallocationinfo."
+    },
+    {
+      "date": "2026-12-14",
       "kind": "result-change",
       "tools": [
         "indexing.a5.lon-lat-to-cell",

@@ -385,6 +385,85 @@ pub(crate) fn read_grid(
     Ok(grid)
 }
 
+/// East-west and north-south spacing in meters, and for a geographic grid
+/// its north-west point's latitude, longitude, and step in degrees.
+pub(crate) type GridPlace = (f64, f64, Option<(f64, f64, f64)>);
+
+/// A grid's spacing and placement from its cell-size inputs: (east-west
+/// meters, north-south meters, and for a geographic grid its north-west
+/// point's latitude, longitude, and step in degrees).
+pub(crate) fn grid_georef(ctx: &mut Ctx, z: &[Vec<f64>]) -> Result<GridPlace, ToolError> {
+    let m = units::by_symbol(QT::Length, "m").expect("m");
+    let deg_unit = units::by_symbol(QT::Angle, "deg").expect("deg");
+    let cell_size = ctx.quantity("cell_size")?.map(|v| v.to(m));
+    let cell_degrees = ctx.number("cell_degrees")?;
+    let north_west_lat = ctx.quantity("north_west_lat")?.map(|v| v.to(deg_unit));
+    let north_west_lon = ctx.quantity("north_west_lon")?.map(|v| v.to(deg_unit));
+    Ok(
+        match (cell_size, cell_degrees, north_west_lat, north_west_lon) {
+            (Some(cell), None, None, None) if cell.is_finite() && cell > 0.0 => (cell, cell, None),
+            (Some(_), None, Some(_), _) | (Some(_), None, _, Some(_)) => {
+                return Err(ToolError::invalid(
+                    "/north_west_lat",
+                    "A meter grid stays in local coordinates. To place contours on the map, give cell_degrees with both north-west coordinates.",
+                ));
+            }
+            (Some(_), Some(_), _, _) => {
+                return Err(ToolError::invalid(
+                    "/cell_size",
+                    "Give the cell size in meters or in degrees, not both.",
+                ));
+            }
+            (None, Some(step), Some(lat), Some(lon)) if step.is_finite() && step > 0.0 => {
+                let lat = check_lat(lat, "/north_west_lat")?;
+                let south = lat - (z.len() - 1) as f64 * step;
+                check_lat(south, "/cell_degrees").map_err(|_| {
+                ToolError::invalid(
+                    "/cell_degrees",
+                    "The geographic grid extends past 90 degrees south. Use a smaller cell size or a different north-west latitude.",
+                )
+            })?;
+                if (z[0].len() - 1) as f64 * step > 360.0 {
+                    return Err(ToolError::invalid(
+                        "/cell_degrees",
+                        "The geographic grid spans more than 360 degrees of longitude.",
+                    ));
+                }
+                let (lon, warning) = accept_lon(lon, "/north_west_lon")?;
+                ctx.warnings.extend(warning);
+                let center_lat = (lat + south) / 2.0;
+                let (per_lat, per_lon) = degree_lengths(center_lat);
+                let (dx, dy) = (step * per_lon, step * per_lat);
+                if dx <= 0.0 || dy <= 0.0 {
+                    return Err(ToolError::invalid(
+                        "/north_west_lat",
+                        "A geographic grid at a pole has no east-west cell width.",
+                    ));
+                }
+                (dx, dy, Some((lat, lon, step)))
+            }
+            (None, Some(_), _, _) => {
+                return Err(ToolError::invalid(
+                    "/north_west_lat",
+                    "A cell size in degrees needs both north-west latitude and longitude.",
+                ));
+            }
+            (None, None, None, None) => {
+                return Err(ToolError::invalid(
+                    "/cell_size",
+                    "Give the cell size in meters, or in degrees with both north-west coordinates.",
+                ));
+            }
+            _ => {
+                return Err(ToolError::invalid(
+                    "/cell_size",
+                    "Give a positive cell size in meters, or a positive cell size in degrees with both north-west coordinates.",
+                ));
+            }
+        },
+    )
+}
+
 fn run_contours(ctx: &mut Ctx) -> Result<Json, ToolError> {
     let m = units::by_symbol(QT::Length, "m").expect("m");
     let deg_unit = units::by_symbol(QT::Angle, "deg").expect("deg");
@@ -398,71 +477,7 @@ fn run_contours(ctx: &mut Ctx) -> Result<Json, ToolError> {
             "The contour interval must be more than zero.",
         ));
     }
-    let cell_size = ctx.quantity("cell_size")?.map(|v| v.to(m));
-    let cell_degrees = ctx.number("cell_degrees")?;
-    let north_west_lat = ctx.quantity("north_west_lat")?.map(|v| v.to(deg_unit));
-    let north_west_lon = ctx.quantity("north_west_lon")?.map(|v| v.to(deg_unit));
-    let (dx, dy, georef) = match (cell_size, cell_degrees, north_west_lat, north_west_lon) {
-        (Some(cell), None, None, None) if cell.is_finite() && cell > 0.0 => (cell, cell, None),
-        (Some(_), None, Some(_), _) | (Some(_), None, _, Some(_)) => {
-            return Err(ToolError::invalid(
-                "/north_west_lat",
-                "A meter grid stays in local coordinates. To place contours on the map, give cell_degrees with both north-west coordinates.",
-            ));
-        }
-        (Some(_), Some(_), _, _) => {
-            return Err(ToolError::invalid(
-                "/cell_size",
-                "Give the cell size in meters or in degrees, not both.",
-            ));
-        }
-        (None, Some(step), Some(lat), Some(lon)) if step.is_finite() && step > 0.0 => {
-            let lat = check_lat(lat, "/north_west_lat")?;
-            let south = lat - (z.len() - 1) as f64 * step;
-            check_lat(south, "/cell_degrees").map_err(|_| {
-                ToolError::invalid(
-                    "/cell_degrees",
-                    "The geographic grid extends past 90 degrees south. Use a smaller cell size or a different north-west latitude.",
-                )
-            })?;
-            if (z[0].len() - 1) as f64 * step > 360.0 {
-                return Err(ToolError::invalid(
-                    "/cell_degrees",
-                    "The geographic grid spans more than 360 degrees of longitude.",
-                ));
-            }
-            let (lon, warning) = accept_lon(lon, "/north_west_lon")?;
-            ctx.warnings.extend(warning);
-            let center_lat = (lat + south) / 2.0;
-            let (per_lat, per_lon) = degree_lengths(center_lat);
-            let (dx, dy) = (step * per_lon, step * per_lat);
-            if dx <= 0.0 || dy <= 0.0 {
-                return Err(ToolError::invalid(
-                    "/north_west_lat",
-                    "A geographic grid at a pole has no east-west cell width.",
-                ));
-            }
-            (dx, dy, Some((lat, lon, step)))
-        }
-        (None, Some(_), _, _) => {
-            return Err(ToolError::invalid(
-                "/north_west_lat",
-                "A cell size in degrees needs both north-west latitude and longitude.",
-            ));
-        }
-        (None, None, None, None) => {
-            return Err(ToolError::invalid(
-                "/cell_size",
-                "Give the cell size in meters, or in degrees with both north-west coordinates.",
-            ));
-        }
-        _ => {
-            return Err(ToolError::invalid(
-                "/cell_size",
-                "Give a positive cell size in meters, or a positive cell size in degrees with both north-west coordinates.",
-            ));
-        }
-    };
+    let (dx, dy, georef) = grid_georef(ctx, &z)?;
     let known: Vec<f64> = z
         .iter()
         .flatten()

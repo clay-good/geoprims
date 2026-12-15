@@ -1315,6 +1315,26 @@
       "editionCheck": true
     },
     {
+      "id": "gdallocationinfo",
+      "name": "gdallocationinfo documentation",
+      "issuer": "Open Source Geospatial Foundation",
+      "currentEdition": "GDAL 3.13.3",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-14",
+      "verificationNote": "Checked the official stable GDAL documentation on 2026-12-14: the synopsis lists -r nearest|bilinear|cubic|cubicspline for reading a value at a location, and -geoloc for giving that location in the raster's georeferenced coordinates. Running GDAL 3.13.3 on 24 grids confirmed bilinear reads blend the four pixel centers around the point.",
+      "freeAccessUrl": "https://gdal.org/en/stable/programs/gdallocationinfo.html",
+      "matchTerms": [
+        "gdallocationinfo"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
       "id": "geographiclib",
       "name": "GeographicLib",
       "issuer": "C. F. F. Karney",

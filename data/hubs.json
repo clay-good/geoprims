@@ -2330,6 +2330,12 @@
           ]
         },
         {
+          "want": "see the ground, climb, and steepest grade along a path across a grid of elevations",
+          "tools": [
+            "profile"
+          ]
+        },
+        {
           "want": "check whether the ground blocks the view or a radio link between two points",
           "tools": [
             "line-of-sight",

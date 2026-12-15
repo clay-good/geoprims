@@ -506,6 +506,10 @@
       "expect": "raster.terrain.dem-stats"
     },
     {
+      "query": "elevation profile along a path",
+      "expect": "raster.terrain.profile"
+    },
+    {
       "query": "highest point in a DEM",
       "expect": "raster.terrain.highest-point"
     },

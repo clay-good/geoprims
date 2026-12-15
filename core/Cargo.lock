@@ -211,6 +211,7 @@ dependencies = [
 name = "gp-raster"
 version = "0.1.0"
 dependencies = [
+ "geographiclib-rs",
  "gp-base",
  "libm",
  "serde_json",

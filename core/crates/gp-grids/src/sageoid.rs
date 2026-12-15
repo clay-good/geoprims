@@ -165,6 +165,7 @@ static GRID: HeightGrid = HeightGrid {
     asset: SAGEOID2010_ID,
     version: SAGEOID2010_VERSION,
     file: FILE,
+    tiles: None,
     name: "SAGEOID2010",
     surface: "geoid",
     height: "Land Levelling Datum",

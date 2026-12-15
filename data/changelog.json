@@ -3,6 +3,24 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "kind": "added",
+      "tools": [
+        "geodesy.height.cgg2013a"
+      ],
+      "vectors": [],
+      "summary": "Canadian heights by CGG2013a. A GNSS height in Canada on NAD83(CSRS) becomes a CGVD2013 height, or back, by the geoid NRCan publishes, which EPSG lists at 3 cm. It agrees with PROJ on the same grid at 5,000 random points. The grid is served in 20° tiles of about 1.4 MB, fetched the first time a place needs one, and as an offline pack. The tool is experimental."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "added",
+      "tools": [
+        "geodesy.height.ausgeoid2020"
+      ],
+      "vectors": [],
+      "summary": "Australian heights by AUSGeoid2020. A GNSS height in Australia on GDA2020 becomes an AHD height, or back, by the model Geoscience Australia publishes, which EPSG lists at 15 cm. It agrees with PROJ on the same grid at 5,209 random points, near the coast too. AHD has no value offshore, so there is no answer there. The grid is served in 10° tiles of about 1.4 MB, fetched the first time a place needs one, and as an offline pack. The tool is experimental."
+    },
+    {
+      "date": "2026-12-14",
       "kind": "fixed",
       "tools": [
         "drone.mission.survey-grid",

@@ -107,6 +107,8 @@ const DIAGRAMS = Object.fromEntries(
     'geodesy.height.raf20',
     'geodesy.height.nzgeoid2016',
     'raster.terrain.profile',
+    'geodesy.height.cgg2013a',
+    'geodesy.height.ausgeoid2020',
   ].map((id) => [id, PARTS[id.split('.')[0]][id]]),
 );
 

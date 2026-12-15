@@ -74,6 +74,16 @@
       ]
     },
     {
+      "id": "ahd",
+      "term": "AHD",
+      "expansion": "Australian Height Datum",
+      "definition": "Australia's official height system, realized by holding the tide gauges around the coast at zero; it is defined on land, and AUSGeoid2020 gives its separation from the GDA2020 ellipsoid.",
+      "source": "ga-ausgeoid2020",
+      "relatedTools": [
+        "geodesy.height.ausgeoid2020"
+      ]
+    },
+    {
       "id": "aim",
       "term": "AIM",
       "expansion": "Aeronautical Information Manual",
@@ -314,7 +324,8 @@
       "definition": "Canada's realization of NAD83, fixed to the North American plate; its versions are tied to reference epochs (1997.0, 2002.0, 2010.0), and NRCan's velocity grid carries a position between them.",
       "source": "epsg-method-1114",
       "relatedTools": [
-        "geodesy.datum.nad83csrs-epoch"
+        "geodesy.datum.nad83csrs-epoch",
+        "geodesy.height.cgg2013a"
       ]
     },
     {
@@ -724,6 +735,7 @@
       "source": "epsg-crs-registry",
       "relatedTools": [
         "geodesy.datum.gda2020",
+        "geodesy.height.ausgeoid2020",
         "geodesy.projection.mga-forward",
         "geodesy.projection.mga-inverse",
         "geodesy.projection.mga-to-latlon"
@@ -796,6 +808,8 @@
         "geodesy.datum.ostn15-inverse",
         "geodesy.datum.rdnaptrans",
         "geodesy.datum.rdnaptrans-inverse",
+        "geodesy.height.ausgeoid2020",
+        "geodesy.height.cgg2013a",
         "geodesy.height.nzgeoid2016",
         "geodesy.height.raf20",
         "geodesy.height.sageoid2010"
@@ -1437,6 +1451,7 @@
       "source": "nadcon5",
       "relatedTools": [
         "geodesy.datum.nad83csrs-epoch",
+        "geodesy.height.cgg2013a",
         "geodesy.height.convert",
         "geodesy.height.ellipsoidal-to-orthometric",
         "geodesy.height.orthometric-to-ellipsoidal",

@@ -83,6 +83,12 @@ impl<'a> Grid<'a> {
 
     /// The value at a point, bilinearly between the four nodes around it, or
     /// None outside the grid.
+    ///
+    /// A node may be NaN, the package's no-data (AUSGeoid2020 has no value
+    /// offshore). As PROJ's vgridshift does, such a node is left out and the
+    /// others' weights are scaled up to sum to one, so a point near the coast
+    /// still answers from the nodes on land; with no node left there is no
+    /// value. With all four nodes present this is plain bilinear.
     pub fn at(&self, lat: f64, lon: f64) -> Option<f64> {
         let x = (lon - self.west) / self.dlon;
         let y = (lat - self.south) / self.dlat;
@@ -95,12 +101,33 @@ impl<'a> Grid<'a> {
             (y as usize).min(self.rows - 2),
         );
         let (fx, fy) = (x - c as f64, y - r as f64);
-        Some(
-            self.node(r, c) * (1.0 - fx) * (1.0 - fy)
-                + self.node(r, c + 1) * fx * (1.0 - fy)
-                + self.node(r + 1, c) * (1.0 - fx) * fy
-                + self.node(r + 1, c + 1) * fx * fy,
-        )
+        let (a, b, cc, d) = (
+            self.node(r, c),
+            self.node(r, c + 1),
+            self.node(r + 1, c),
+            self.node(r + 1, c + 1),
+        );
+        if !(a.is_nan() || b.is_nan() || cc.is_nan() || d.is_nan()) {
+            return Some(
+                a * (1.0 - fx) * (1.0 - fy)
+                    + b * fx * (1.0 - fy)
+                    + cc * (1.0 - fx) * fy
+                    + d * fx * fy,
+            );
+        }
+        let (mut value, mut weight) = (0.0, 0.0);
+        for (v, w) in [
+            (a, (1.0 - fx) * (1.0 - fy)),
+            (b, fx * (1.0 - fy)),
+            (cc, (1.0 - fx) * fy),
+            (d, fx * fy),
+        ] {
+            if !v.is_nan() {
+                value += v * w;
+                weight += w;
+            }
+        }
+        (weight > 0.0).then(|| value / weight)
     }
 }
 
@@ -128,5 +155,27 @@ mod tests {
         assert!((g.at(20.5, 10.5).unwrap() - 40.275).abs() < 1e-6);
         assert!(g.at(19.9, 10.5).is_none() && g.at(20.5, 11.1).is_none());
         assert!(Grid::parse(&bytes[..bytes.len() - 1]).is_err());
+    }
+
+    #[test]
+    fn a_no_data_node_is_left_out_and_the_rest_reweighted() {
+        // The tiny grid with its north-east node, 40.7 m, made no-data.
+        let mut bytes = tiny();
+        let n = bytes.len();
+        bytes[n - 4..].copy_from_slice(&f32::NAN.to_le_bytes());
+        let g = Grid::parse(&bytes).unwrap();
+        // At the centre each node weighs a quarter; the three left share it.
+        let v = g.at(20.5, 10.5).unwrap();
+        assert!((v - (40.0 + 40.1 + 40.3) / 3.0).abs() < 1e-6, "{v}");
+        // On the no-data node itself nothing is left to weigh.
+        assert!(g.at(21.0, 11.0).is_none());
+        // At a node with a value, only that node counts.
+        assert!((g.at(20.0, 10.0).unwrap() - 40.0).abs() < 1e-6);
+        // All four no-data: no value.
+        let mut empty = b"VGRID 10 20 1 1 2 2\n".to_vec();
+        for _ in 0..4 {
+            empty.extend(f32::NAN.to_le_bytes());
+        }
+        assert!(Grid::parse(&empty).unwrap().at(20.5, 10.5).is_none());
     }
 }

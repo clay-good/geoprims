@@ -166,6 +166,7 @@ static GRID: HeightGrid = HeightGrid {
     asset: RAF20_ID,
     version: RAF20_VERSION,
     file: FILE,
+    tiles: None,
     name: "RAF20",
     surface: "quasi-geoid",
     height: "IGN69",

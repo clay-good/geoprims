@@ -165,6 +165,7 @@ static GRID: HeightGrid = HeightGrid {
     asset: NZGEOID2016_ID,
     version: NZGEOID2016_VERSION,
     file: FILE,
+    tiles: None,
     name: "NZGeoid2016",
     surface: "quasigeoid",
     height: "NZVD2016",

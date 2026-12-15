@@ -627,6 +627,220 @@
         "mcp-server"
       ],
       "interpolation": "Bilinear between the one arc-minute nodes, as PROJ's vgridshift applies the same grid"
+    },
+    {
+      "id": "cgg2013a",
+      "version": "2013a",
+      "title": "CGG2013a: NRCan's Canadian Gravimetric Geoid 2013a, the reference surface of CGVD2013",
+      "issuer": "Natural Resources Canada (NRCan), Canadian Geodetic Survey",
+      "license": "Open Government Licence – Canada",
+      "attribution": "Contains information licensed under the Open Government Licence – Canada; derived from CGG2013a by Natural Resources Canada.",
+      "licenseUrl": "http://open.canada.ca/en/open-government-licence-canada",
+      "sourceUrl": "https://cdn.proj.org/ca_nrc_CGG2013an83.tif",
+      "retrievedAt": "2026-12-14",
+      "files": {
+        "n20w160.grid": {
+          "sha256": "a397ca673e2a94ffd8ea4f28b78453e621db38ac8139e5dd45562cf3853644dd",
+          "bytes": 1459330
+        },
+        "n20w140.grid": {
+          "sha256": "61900b622e2c3352122054a56ed4efe781e278f234a867a4c063af69199ba00e",
+          "bytes": 1459330
+        },
+        "n20w120.grid": {
+          "sha256": "6f690bf6a1161ec30dc89c77b1407690ade6d1a8295d231606971003ff1dd7a4",
+          "bytes": 1459330
+        },
+        "n20w100.grid": {
+          "sha256": "d9da87b890bc5c2108e2cd75e5edcd469dcbad44fec3599516e73dc913b2833c",
+          "bytes": 1459330
+        },
+        "n20w080.grid": {
+          "sha256": "f2492763f715995c0fe3874b9edfda17b9e63b95a771360c46a821cdeec5b8b9",
+          "bytes": 1459329
+        },
+        "n20w060.grid": {
+          "sha256": "325db39e5ebf64fadf919275b8e6696647aa06c6eb27d84daf4b74d3a8384415",
+          "bytes": 1459329
+        },
+        "n40w160.grid": {
+          "sha256": "eb30121d33de30392ae3831dcee81c4625bdba8daf18c69c81e44eefc7f31554",
+          "bytes": 1459330
+        },
+        "n40w140.grid": {
+          "sha256": "554728b9a653f52dd7eff246a5f7a501409b15b82a25ed5a37528323d41c68b4",
+          "bytes": 1459330
+        },
+        "n40w120.grid": {
+          "sha256": "3f0abdfc8218d7fdaab8a7da0a6b53f28663630940eefc1bf36c6fae3d04dcdf",
+          "bytes": 1459330
+        },
+        "n40w100.grid": {
+          "sha256": "2cf5ac54b02c1cb8323d8ef1f1c148213280192c7bf68bb555aea2bd9c4d2cc0",
+          "bytes": 1459330
+        },
+        "n40w080.grid": {
+          "sha256": "b7c21324a39131c75756aba269fe950a5ef46ed7205a33763685171a3b328d30",
+          "bytes": 1459329
+        },
+        "n40w060.grid": {
+          "sha256": "73bd148fe153622bcaa430f48c21467dff0d5da2d2ce73241dc7e61be73511b8",
+          "bytes": 1459329
+        },
+        "n60w160.grid": {
+          "sha256": "25f97dbce79f8f81ce8f4725148603faeaf937b4748d29afac6514887966cc2d",
+          "bytes": 1459330
+        },
+        "n60w140.grid": {
+          "sha256": "122a1c36321c07d8e42240f4a1940f820684afe2ebff86ab44fbf35a3aae2dbf",
+          "bytes": 1459330
+        },
+        "n60w120.grid": {
+          "sha256": "2a34ef4b47584d968a3f71b8caa7fbb8c9cbc7531661ab30bf55b852100d1769",
+          "bytes": 1459330
+        },
+        "n60w100.grid": {
+          "sha256": "217b93dac83c0303da1bcaedaff3ca62c8a18064b1c3743da64d0529eb7a1fde",
+          "bytes": 1459330
+        },
+        "n60w080.grid": {
+          "sha256": "07648c988316ff6ee7617df866a4e52717d6cf650d299f63dbd7e43a028ffa04",
+          "bytes": 1459329
+        },
+        "n60w060.grid": {
+          "sha256": "4803b851915b540e319d28ea250401e3ff4d78ea5ff84b12d21fc2d0d728dbc7",
+          "bytes": 1459329
+        },
+        "n80w160.grid": {
+          "sha256": "12837eedd2e44b7ca027e7463fea1161317194455abb064d518b6ab27c9b147b",
+          "bytes": 729698
+        },
+        "n80w140.grid": {
+          "sha256": "4995e25c7a21a23b74981ebff51aaa38730eea04821928b818d16462209251ab",
+          "bytes": 729698
+        },
+        "n80w120.grid": {
+          "sha256": "f831a4f9c2a14cf05b47bd85783f3b00e7fa0db966d6ecbd1b7fe3da2085de14",
+          "bytes": 729698
+        },
+        "n80w100.grid": {
+          "sha256": "ef9c10176f580f3f5c57855e4472164c9f66ef4f8f351ab75c0595adf892479d",
+          "bytes": 729698
+        },
+        "n80w080.grid": {
+          "sha256": "1dd91dcd95b17bfa06462194ab065a641cf48f21f0db1cddeb594c3e86871996",
+          "bytes": 729697
+        },
+        "n80w060.grid": {
+          "sha256": "28f4337c99e2fe89251d441013e4243c885e54c649ceac4254f71921972ea9fc",
+          "bytes": 729697
+        }
+      },
+      "tiling": "20° by 20° tiles aligned to multiples of 20°, about 1.4 MB each, far coarser than the 1° privacy floor; only the tiles that meet Canada and its waters (EPSG's area of use, 38.21°N to 86.46°N and 141.01°W to 40.73°W) are served",
+      "loadPolicy": "on-demand",
+      "offlinePack": "Convert GNSS heights in Canada to CGVD2013 heights offline with CGG2013a.",
+      "consumers": [
+        "web-assets",
+        "mcp-server"
+      ],
+      "interpolation": "Bilinear between the two arc-minute nodes, as PROJ's vgridshift applies the same grid"
+    },
+    {
+      "id": "ausgeoid2020",
+      "version": "20180201",
+      "title": "AUSGeoid2020: Geoscience Australia's ellipsoid to AHD separation model",
+      "issuer": "Geoscience Australia (GA), for the Intergovernmental Committee on Surveying and Mapping",
+      "license": "CC BY 4.0",
+      "attribution": "© Commonwealth of Australia (Geoscience Australia), AUSGeoid2020, licensed under the Creative Commons Attribution 4.0 International Licence.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceUrl": "https://cdn.proj.org/au_ga_AUSGeoid2020_20180201.tif",
+      "retrievedAt": "2026-12-14",
+      "files": {
+        "s50e140.grid": {
+          "sha256": "7856d2f0e10c8f0a0892bcba7ab66aaee66f94d7187b2f8e8479d63d5ab18907",
+          "bytes": 1454522
+        },
+        "s40e110.grid": {
+          "sha256": "19aa7e63b6de50732cf4f3a5c1fe52059a021072df834cf5041a92c645024ce5",
+          "bytes": 1454522
+        },
+        "s40e120.grid": {
+          "sha256": "581d07c4dcc3c20bec20924fdc477962f216ee7f5a534d63fcfb8074e02c7dbd",
+          "bytes": 1454522
+        },
+        "s40e130.grid": {
+          "sha256": "0cc0faff05975ff6cf447197ab3b142bc8098107618439f0972dc2d2ba75b953",
+          "bytes": 1454522
+        },
+        "s40e140.grid": {
+          "sha256": "993dfafb8d6cf6d6d5cac7b90e2ce97037584083c142cabd9f48e498b0726a15",
+          "bytes": 1454522
+        },
+        "s40e150.grid": {
+          "sha256": "f6469629bce5812abe4e00950bc6156a8c426ad2320fa78d4c3c89ac8a36e1fc",
+          "bytes": 1454521
+        },
+        "s30e110.grid": {
+          "sha256": "c5b22a9ad7a218ae16af7538c9611f201e57770b55115e540627dc419b26a455",
+          "bytes": 1454522
+        },
+        "s30e120.grid": {
+          "sha256": "f54748202cc9abbab6beaf21bf3d24cb68a698447655c379ab943bea6724e262",
+          "bytes": 1454522
+        },
+        "s30e130.grid": {
+          "sha256": "fbf6cbdae098cee36a7e4c4ccabe8f35be636002e3465b0bbfab4c1224685d0e",
+          "bytes": 1454522
+        },
+        "s30e140.grid": {
+          "sha256": "1308320602e8dc98ef8bad3acdb8fa1a0f8388bc332d18d6774901bc75e81822",
+          "bytes": 1454522
+        },
+        "s30e150.grid": {
+          "sha256": "cd44bdee69cd5310c7b13845d0784f1beea97a2852f81a3f4954f788692d284d",
+          "bytes": 1454521
+        },
+        "s20e090.grid": {
+          "sha256": "53e7d913ba93764dc810b9d72927a7fa7569b3d246be8498fafcb2dfaf59a64c",
+          "bytes": 1017936
+        },
+        "s20e100.grid": {
+          "sha256": "88599e780a8924dc668ee0afa24288cfea945f9b78ab9f545eb1bbee6b7a1f42",
+          "bytes": 1454521
+        },
+        "s20e110.grid": {
+          "sha256": "396d179d361bc5d92d40bfba2ad0b1d7527a1e7011848cd59c3ba2e695fe68ff",
+          "bytes": 1454522
+        },
+        "s20e120.grid": {
+          "sha256": "9474568e42541c27c2c64101f5bac9f2295cb2288b63955e1cd53fb1077ece8b",
+          "bytes": 1454522
+        },
+        "s20e130.grid": {
+          "sha256": "cb0873aa9793c4c6a3645eb9159bd39def5305d95f6edbf5498724ca77fff367",
+          "bytes": 1454522
+        },
+        "s20e140.grid": {
+          "sha256": "0fa3c4d51de2d9344ee60fd0b03fdcea9f06058d57917a0e214cbf2ceeeb9d11",
+          "bytes": 1454522
+        },
+        "s10e100.grid": {
+          "sha256": "2d2dab5994635054c5febc9b870a7a163b7b37e47263970d60128d1a663a20e7",
+          "bytes": 294349
+        },
+        "s10e140.grid": {
+          "sha256": "f10f2b25768350e1b0a56510a6e84b71f9bc454e5270c1e739fbe7f393c56e97",
+          "bytes": 294350
+        }
+      },
+      "tiling": "10° by 10° tiles aligned to multiples of 10°, about 1.4 MB each, far coarser than the 1° privacy floor; offshore nodes, where AHD has no value, are kept as no-data, and tiles with no value at all are not served",
+      "loadPolicy": "on-demand",
+      "offlinePack": "Convert GNSS heights in Australia to AHD heights offline with AUSGeoid2020.",
+      "consumers": [
+        "web-assets",
+        "mcp-server"
+      ],
+      "interpolation": "Bilinear between the one arc-minute nodes, leaving out no-data nodes and weighting the rest as PROJ's vgridshift does"
     }
   ]
 }

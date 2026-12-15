@@ -5196,6 +5196,86 @@
       "editionStatus": "current",
       "legalStatus": null,
       "editionCheck": false
+    },
+    {
+      "id": "epsg-op-9247",
+      "name": "NAD83(CSRS)v6 to CGVD2013a(2010) height (1), EPSG coordinate operation 9247",
+      "issuer": "IOGP, from Natural Resources Canada",
+      "currentEdition": "As PROJ 9.9.0's database (EPSG v13.102) carries it",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-14",
+      "verificationNote": "Read on 2026-12-14 from PROJ 9.9.0's proj.db with projinfo -k operation EPSG:9247: accuracy 0.03 m; area of use Canada onshore and offshore, bounding box 38.21°N to 86.46°N and 141.01°W to 40.73°W; the grid ca_nrc_CGG2013an83.tif applied as vgridshift; the remark that CGVD2013 heights change with time because CSRS ellipsoidal heights carry glacial isostatic adjustment. The grid is NRCan's CGG2013an83 as PROJ-data distributes it (OGL-Canada, sha256 a129e9e9…2968cb); NRCan's own download needs an account. 30 vectors and 5,000 random points agree with PROJ 9.9.0's vgridshift on the same grid.",
+      "freeAccessUrl": "https://epsg.org/transformation_9247/NAD83-CSRS-v6-to-CGVD2013a-2010-height-1.html",
+      "matchTerms": [
+        "EPSG coordinate operation 9247"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "nrcan-gpsh",
+      "name": "GPS·H: GNSS ellipsoidal heights to orthometric heights",
+      "issuer": "Natural Resources Canada (NRCan), Canadian Geodetic Survey",
+      "currentEdition": "As published, read 2026-12-14",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-14",
+      "verificationNote": "Read at webapp.csrs-scrs.nrcan-rncan.gc.ca on 2026-12-14: applying CGG2013a gives heights directly in CGVD2013, from h in NAD83(CSRS) or ITRF; the sample batch files carry inputs only, no results; the geoid models page (geod/data-donnees/geoid.php) states in its footer that use of Canadian Geodetic Survey products and data is subject to the Open Government Licence – Canada, which confirms CGG2013a's licence at the issuer. The grid download itself needs a sign-in.",
+      "freeAccessUrl": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/gpsh.php?locale=en",
+      "matchTerms": [
+        "GPS·H: GNSS ellipsoidal heights"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "ga-ausgeoid2020",
+      "name": "AUSGeoid2020",
+      "issuer": "Geoscience Australia (GA)",
+      "currentEdition": "Page last updated 2022-09-01, read 2026-12-14",
+      "currentReleaseDate": "2022-09-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-14",
+      "verificationNote": "Read at ga.gov.au on 2026-12-14: H(AHD) = h − N(AHD); AHD is onshore only, so the model is for onshore and near-shore use; combined gravimetric and geometric model at 1'; ASCII and NTv2 (AUSGeoid2020_20180201.gsb) downloads with a separate uncertainty grid. GA's copyright page licenses all material on the site under CC BY 4.0 unless stated otherwise, which confirms the licence at the issuer. 19 nodes read by byte range from GA's own .gsb (header updated 2022-09-08) equal PROJ-data's au_ga_AUSGeoid2020_20180201.tif (sha256 1eb8bc33…98af) exactly, with -999 offshore. No worked point is printed.",
+      "freeAccessUrl": "https://www.ga.gov.au/scientific-topics/positioning-navigation/positioning-australia/geodesy/ahdgm/ausgeoid2020",
+      "matchTerms": [
+        "AUSGeoid2020"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "epsg-op-8451",
+      "name": "GDA2020 to AHD height (1), EPSG coordinate operation 8451",
+      "issuer": "IOGP, from Geoscience Australia",
+      "currentEdition": "As PROJ 9.9.0's database (EPSG v13.102) carries it",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-12-14",
+      "verificationNote": "Read on 2026-12-14 from PROJ 9.9.0's proj.db with projinfo -k operation EPSG:8451: accuracy 0.15 m; area of use Australia onshore, Christmas Island and the Cocos (Keeling) Islands onshore, bounding box 43.7°S to 9.86°S and 96.76°E to 153.69°E; uncertainties in AUSGeoid2020_20180201_error.gsb.",
+      "freeAccessUrl": "https://epsg.org/transformation_8451/GDA2020-to-AHD-height-1.html",
+      "matchTerms": [
+        "EPSG coordinate operation 8451"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
     }
   ]
 }

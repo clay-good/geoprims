@@ -88,10 +88,12 @@ test('the licenses page lists every registered dataset with its attribution', ()
   for (const a of registry.assets) {
     assert.ok(html.includes(a.title), `${a.id} is not listed`);
     assert.ok(html.includes(a.license), `${a.id} has no license`);
+    assert.ok(html.includes(a.attribution), `${a.id} has no attribution`);
+    if (a.licenseUrl) assert.match(html, new RegExp(`<a href="${a.licenseUrl.replace(/[.?]/g, '\\$&')}"[^>]*>${a.license.replace(/[()/]/g, '\\$&')}</a>`), `${a.id} does not link its license text`);
   }
   assert.match(html, /Open Font License/, 'the fonts are attributed');
   assert.match(html, /Made with Natural Earth/, 'the base map carries its required attribution');
-  for (const left of ['what3words', 'Enhanced Magnetic Model', 'Natural Earth']) assert.ok(html.includes(left), left);
+  for (const left of ['what3words', 'Enhanced Magnetic Model', 'Natural Earth', 'TKY2JGD', 'Survey Act']) assert.ok(html.includes(left), left);
 });
 
 test('the licenses page is generated from the complete CycloneDX SBOM', () => {

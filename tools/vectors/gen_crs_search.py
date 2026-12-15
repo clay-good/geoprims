@@ -4,17 +4,27 @@ itself, not from the tool's index: for a point, `projinfo --list-crs --bbox`
 with PROJ's own area-of-use test (PROJ 9.9.0, EPSG v13.102), kept to the
 families the index holds; for a code, `projinfo` naming it; and for SPCS2022,
 the NGS bounds in the beta zone file. The order is the tool's documented one:
-State Plane 1983, then 2022, then UTM, Web Mercator, and geographic, by code
-within each.
+State Plane 1983, then 2022, then the national grids, UTM, Web Mercator, and
+geographic, by code within each. The national grids are the index's own list
+(tools/codegen/crs_registry.py NATIONAL); PROJ still decides which cover a point.
+
+The file is frozen once pushed: a vector whose expectation changes is kept with
+`supersededBy` and a reason, and the new expectation is appended with a fresh
+id, as are new cases.
 
 Usage: python3 tools/vectors/gen_crs_search.py
 """
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/codegen"))
+from crs_registry import NATIONAL  # noqa: E402
+
+NATIONAL_CODES = {str(code) for code, _ in NATIONAL}
 OUT = ROOT / "core/vectors/geodesy.crs.search.jsonl"
 NGS = json.loads((ROOT / "assets/data/spcs2022-beta/2026-06-01/spcs2022-beta.json").read_text())["zones"]
 # The SPCS83 zones' EPSG codes (the NAD83 metre CRS of each), for the family
@@ -34,11 +44,13 @@ ZONE_NAMES = set()
 
 def family(code, name):
     if code in GEOGRAPHIC:
-        return 4, "Geographic"
+        return 5, "Geographic"
     if code == "3857":
-        return 3, "Web Mercator"
+        return 4, "Web Mercator"
+    if code in NATIONAL_CODES:
+        return 2, "National grid"
     if UTM.match(name):
-        return 2, "UTM"
+        return 3, "UTM"
     m = SPCS.match(name)
     if m and m.group(2) in ZONE_NAMES:
         return 0, "State Plane 1983"
@@ -119,8 +131,9 @@ for code, note in [(2232, "a feet code from a file's metadata"), (26913, "NAD83 
     CASES.append(by_code(code, note))
 CASES.append(vector({"query": "EPSG:2232"}, [(0, f"{2232:09}", "EPSG:2232", "State Plane 1983")], "the EPSG: prefix"))
 CASES.append(vector({"query": "27700"}, [], "a code outside the index (British National Grid)"))
+CASE_27700 = len(CASES) - 1
 # Words: every word must be in the name or the kind's common names.
-CASES.append(vector({"query": "UTM 13N"}, [(2, f"{c:09}", f"EPSG:{c}", "UTM") for c in (26913, 6342, 32613)], "three datums of one UTM zone"))
+CASES.append(vector({"query": "UTM 13N"}, [(3, f"{c:09}", f"EPSG:{c}", "UTM") for c in (26913, 6342, 32613)], "three datums of one UTM zone"))
 CASES.append(vector({"query": "Colorado Central ftUS"},
                     [(0, f"{c:09}", f"EPSG:{c}", "State Plane 1983") for c in (2232, 6428)], "a zone in US survey feet on both datums"))
 CASES.append(vector({"query": "UTM", "lat": 39.74, "lon": -104.99},
@@ -129,7 +142,43 @@ denver_ngs = [z for z in ngs_at(39.74, -104.99)]
 CASES.append(vector({"query": "080001"}, [r for r in denver_ngs if r[1] == "080001"], "an SPCS2022 zone by its NGS code"))
 CASES.append(vector({"query": "NGS:SPCS2022:081026"}, [r for r in denver_ngs if r[1] == "081026"], "an SPCS2022 zone by its full id"))
 
+# 2026-12-14: the national grids joined the index (add-international-grids
+# task 3), so British National Grid is now in it, and Paris and Sydney gain
+# their national systems.
+CASES[CASE_27700] = by_code(27700, "British National Grid, a national grid in the index")
+NATIONAL_POINTS = [
+    (51.5, -0.12, "London: British National Grid, LAEA and LCC Europe"),
+    (53.35, -6.26, "Dublin: the Irish Grid and ITM"),
+    (35.68, 139.77, "Tokyo: the JGD2011 systems whose boxes cover it"),
+    (-26.2, 28.05, "Johannesburg: the Lo belts whose boxes cover it"),
+    (52.37, 4.9, "Amsterdam: RD and the pan-European grids"),
+    (52.52, 13.4, "Berlin: Gauss-Kruger and ETRS89 UTM 33N"),
+    (46.95, 7.45, "Bern: LV95 and LV03"),
+    (-41.29, 174.78, "Wellington: NZTM2000"),
+]
+for lat, lon, note in NATIONAL_POINTS:
+    CASES.append(vector({"lat": lat, "lon": lon}, epsg_at(lat, lon) + ngs_at(lat, lon), note))
+CASES.append(vector({"query": "Japan Plane Rectangular"},
+                    [(2, f"{c:09}", f"EPSG:{c}", "National grid") for c in range(6669, 6688)], "all 19 Japanese systems by name"))
+CASES.append(vector({"query": "national grid", "lat": -33.87, "lon": 151.21},
+                    [r for r in epsg_at(-33.87, 151.21) if r[3] == "National grid"], "the national grids at Sydney: MGA 56 on both datums"))
+
+REASON = ("The national grids joined the index (add-international-grids task 3), so this "
+          "answer gained the national systems that cover it.")
+old = [json.loads(line) for line in OUT.read_text().splitlines()] if OUT.exists() else []
+live = {json.dumps(r["input"], sort_keys=True): r for r in old if not r.get("supersededBy")}
+rows = list(old)
+for case in CASES:
+    key = json.dumps(case["input"], sort_keys=True)
+    kept = live.get(key)
+    if kept and kept["expect"] == case["expect"]:
+        continue
+    new_id = f"v{len(rows) + 1:03d}"
+    if kept:
+        kept["supersededBy"] = new_id
+        kept["reason"] = REASON
+    rows.append({"id": new_id, **case})
 with OUT.open("w") as f:
-    for i, row in enumerate(CASES, 1):
-        f.write(json.dumps({"id": f"v{i:03d}", **row}) + "\n")
-print(f"wrote {len(CASES)} vectors to {OUT}")
+    for row in rows:
+        f.write(json.dumps(row) + "\n")
+print(f"wrote {len(rows)} vectors to {OUT} ({len(rows) - len(old)} new)")

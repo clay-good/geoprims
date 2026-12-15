@@ -150,6 +150,7 @@ dependencies = [
  "geographiclib-rs",
  "gp-base",
  "gp-geo",
+ "gp-grids",
  "libm",
  "serde_json",
 ]

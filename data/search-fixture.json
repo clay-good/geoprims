@@ -1384,6 +1384,22 @@
     {
       "query": "azimuth of a line from a solar observation",
       "expect": "survey.astro.solar-azimuth"
+    },
+    {
+      "query": "GPS latitude longitude to National Grid reference",
+      "expect": "geodesy.grid-ref.latlon-to-bng"
+    },
+    {
+      "query": "National Grid reference to GPS latitude longitude",
+      "expect": "geodesy.grid-ref.bng-to-latlon"
+    },
+    {
+      "query": "MGA2020 to GDA2020 latitude longitude",
+      "expect": "geodesy.projection.mga-to-latlon"
+    },
+    {
+      "query": "NZTM2000 to NZGD2000 latitude longitude",
+      "expect": "geodesy.projection.nztm-to-latlon"
     }
   ]
 }

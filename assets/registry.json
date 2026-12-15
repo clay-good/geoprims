@@ -337,6 +337,7 @@
       "issuer": "Ordnance Survey",
       "license": "BSD (Open Source Initiative BSD Licence)",
       "attribution": "© Copyright and database rights Ordnance Survey Limited 2016. All rights reserved.",
+      "licenseUrl": "https://opensource.org/licenses/bsd-license.php",
       "sourceUrl": "https://www.ordnancesurvey.co.uk/documents/resources/OSTN15-OSGM15-DevelopersPack.zip",
       "retrievedAt": "2026-11-16",
       "files": {
@@ -361,6 +362,7 @@
       "issuer": "Ordnance Survey, Ordnance Survey Ireland, and Land & Property Services",
       "license": "BSD (Open Source Initiative BSD Licence)",
       "attribution": "© Copyright and database rights Ordnance Survey Limited 2016, © Crown copyright and database rights Land & Property Services 2016 and/or © Ordnance Survey Ireland, 2016. All rights reserved.",
+      "licenseUrl": "https://opensource.org/licenses/bsd-license.php",
       "sourceUrl": "https://www.ordnancesurvey.co.uk/documents/resources/OSTN15-OSGM15-DevelopersPack.zip",
       "retrievedAt": "2026-11-16",
       "files": {
@@ -413,6 +415,7 @@
       "issuer": "Federal Office of Topography swisstopo",
       "license": "CC0 1.0",
       "attribution": "Derived from work by swisstopo, released under CC0 1.0.",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "sourceUrl": "https://cdn.proj.org/ch_swisstopo_CHENyx06a.tif",
       "retrievedAt": "2026-11-21",
       "files": {
@@ -437,6 +440,7 @@
       "issuer": "Land Information New Zealand (LINZ)",
       "license": "CC BY 4.0",
       "attribution": "Sourced from the LINZ Data Service and licensed for reuse under the CC BY 4.0 licence.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://cdn.proj.org/nz_linz_nzgd2kgrid0005.tif",
       "retrievedAt": "2026-11-16",
       "files": {
@@ -461,6 +465,7 @@
       "issuer": "Nederlandse Samenwerking Geodetische Infrastructuur (NSGI)",
       "license": "CC BY 4.0",
       "attribution": "Derived from work by Nederlandse Samenwerking Geodetische Infrastructuur (NSGI), licensed under CC BY 4.0.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://cdn.proj.org/nl_nsgi_rdtrans2018.tif",
       "retrievedAt": "2026-11-21",
       "files": {
@@ -489,6 +494,7 @@
       "issuer": "Chief Directorate: National Geospatial Information (CD:NGI), South Africa",
       "license": "CC BY 4.0",
       "attribution": "Derived from SAGEOID2010 by the Chief Directorate: National Geospatial Information (CD:NGI), South Africa, licensed under CC BY 4.0.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://cdn.proj.org/za_cdngi_sageoid2010.tif",
       "retrievedAt": "2026-12-13",
       "files": {
@@ -513,6 +519,7 @@
       "issuer": "Institut national de l'information géographique et forestière (IGN)",
       "license": "Licence Ouverte / Open Licence (Etalab)",
       "attribution": "Derived from RAF20 by IGN France, under the Licence Ouverte (Etalab), last updated 2022-06-09.",
+      "licenseUrl": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Open_Licence.pdf",
       "sourceUrl": "https://cdn.proj.org/fr_ign_RAF20.tif",
       "retrievedAt": "2026-12-13",
       "files": {
@@ -537,6 +544,7 @@
       "issuer": "Institut national de l'information géographique et forestière (IGN), France",
       "license": "Licence Ouverte (Etalab)",
       "attribution": "Derived from gr3df97a by IGN France, under the Licence Ouverte (Etalab).",
+      "licenseUrl": "https://www.etalab.gouv.fr/wp-content/uploads/2014/05/Open_Licence.pdf",
       "sourceUrl": "https://cdn.proj.org/fr_ign_gr3df97a.tif",
       "retrievedAt": "2026-12-13",
       "files": {
@@ -569,6 +577,7 @@
       "issuer": "Natural Resources Canada (NRCan), Canadian Geodetic Survey",
       "license": "Open Government Licence – Canada",
       "attribution": "Contains information licensed under the Open Government Licence – Canada; derived from NAD83v70VG by Natural Resources Canada.",
+      "licenseUrl": "http://open.canada.ca/en/open-government-licence-canada",
       "sourceUrl": "https://cdn.proj.org/ca_nrc_NAD83v70VG.tif",
       "retrievedAt": "2026-12-13",
       "files": {
@@ -601,6 +610,7 @@
       "issuer": "Land Information New Zealand (LINZ)",
       "license": "CC BY 4.0",
       "attribution": "Sourced from the LINZ Data Service and licensed for reuse under the CC BY 4.0 licence.",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
       "sourceUrl": "https://cdn.proj.org/nz_linz_nzgeoid2016.tif",
       "retrievedAt": "2026-12-13",
       "files": {

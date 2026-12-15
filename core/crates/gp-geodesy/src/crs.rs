@@ -49,7 +49,7 @@ const ROW: &[Field] = &[
     text(
         "kind",
         "Kind",
-        "Geographic, UTM, State Plane, or Web Mercator",
+        "Geographic, UTM, State Plane, national grid, or Web Mercator",
         40,
     ),
     text("unit", "Unit", "Of its coordinates", 24),
@@ -69,9 +69,10 @@ const ROW: &[Field] = &[
 
 pub static SEARCH: ToolDef = ToolDef {
     id: "geodesy.crs.search",
+    version: "1.1.0",
     stability: gp_base::tool::Stability::Stable,
     title: "Coordinate system finder",
-    summary: "Finds coordinate reference systems by EPSG code, by name, or by a point inside their area of use: UTM, State Plane 1983 and 2022, and geographic, each with its unit, its status, and the tool that converts to it.",
+    summary: "Finds coordinate reference systems by EPSG code, by name, or by a point inside their area of use: UTM, State Plane 1983 and 2022, national grids, and geographic, each with its unit, its status, and the tool that converts to it.",
     aliases: &[
         "EPSG lookup",
         "find EPSG code",
@@ -148,8 +149,8 @@ pub static SEARCH: ToolDef = ToolDef {
     warnings: &["INPUT_NORMALIZED", "UNIT_ASSUMED"],
     model: "Code or name match against the CRS index from EPSG v13.102 and the SPCS2022 beta zones, or the area-of-use box of each",
     accuracy: "Areas of use are EPSG's and NGS's rectangular boxes, so near a zone line more than one zone covers a point",
-    when_to_use: "Use this when you have coordinates and a code or a name but are not sure what they are, or when you need the right system for a place: give an EPSG code from a file’s metadata, a name like Colorado Central, or a point, and it lists the UTM zones, State Plane zones in meters and feet, and geographic systems that fit, with each one’s unit, whether it is current, legacy, or still beta, and which tool here converts to it.",
-    limitations: "The index holds only what the converters here produce: geographic WGS 84, NAD83, NAD83(2011), and NAD27, Web Mercator, every UTM zone on WGS 84, NAD83, and NAD83(2011), and every SPCS83 zone on NAD83 and NAD83(2011), plus the SPCS2022 beta zones. Other EPSG systems, county and local grids among them, are not listed. A point search uses each system’s rectangular area of use, not the county or state line, so confirm a State Plane zone by county. Finding a system does not transform between datums; that is the datum tools.",
+    when_to_use: "Use this when you have coordinates and a code or a name but are not sure what they are, or when you need the right system for a place: give an EPSG code from a file’s metadata, a name like Colorado Central, or a point, and it lists the UTM zones, State Plane zones in meters and feet, national grids such as British National Grid or MGA, and geographic systems that fit, with each one’s unit, whether it is current, legacy, or still beta, and which tool here converts to it.",
+    limitations: "The index holds only what the converters here produce: geographic WGS 84, NAD83, NAD83(2011), and NAD27, Web Mercator, every UTM zone on WGS 84, NAD83, and NAD83(2011), and every SPCS83 zone on NAD83 and NAD83(2011), plus the SPCS2022 beta zones and 79 national grids (Great Britain, Ireland, Europe, France, Germany, Switzerland, the Netherlands, South Africa, Australia, New Zealand, and Japan’s 19 systems), each pointing at its own tool. Other EPSG systems, county and local grids among them, are not listed. A point search uses each system’s rectangular area of use, not the county or state line, so confirm a State Plane zone by county. Finding a system does not transform between datums; that is the datum tools.",
     references: &[EPSG, NGS_SPCS2022],
     examples: &[Example {
         id: "primary",
@@ -187,9 +188,10 @@ fn rank(kind: &str) -> u8 {
     match kind {
         "State Plane 1983" => 0,
         "State Plane 2022" => 1,
-        "UTM" => 2,
-        "Web Mercator" => 3,
-        _ => 4,
+        "National grid" => 2,
+        "UTM" => 3,
+        "Web Mercator" => 4,
+        _ => 5,
     }
 }
 
@@ -208,6 +210,7 @@ fn epsg_row(c: &Crs) -> (u8, String, Json) {
         CrsKind::WebMercator => ("Web Mercator", "geodesy.projection.web-mercator-forward"),
         CrsKind::Utm { .. } => ("UTM", "geodesy.utm.forward"),
         CrsKind::Spcs83 { .. } => ("State Plane 1983", "geodesy.spcs.spcs83-forward"),
+        CrsKind::National { tool } => ("National grid", tool),
     };
     let unit = match c.unit {
         "deg" => "degrees",
@@ -215,7 +218,12 @@ fn epsg_row(c: &Crs) -> (u8, String, Json) {
         "ftUS" => "US survey feet",
         _ => "international feet",
     };
-    let status = if c.code == 4267 { "legacy" } else { "current" };
+    // NAD27, and the national grids their issuers have replaced: LV03 by
+    // LV95, MGA on GDA94 by GDA2020, and DHDN Gauss-Krüger by ETRS89 UTM.
+    let status = match c.code {
+        4267 | 21781 | 28348..=28358 | 31466..=31469 => "legacy",
+        _ => "current",
+    };
     (
         rank(kind),
         format!("{:09}", c.code),
@@ -316,7 +324,7 @@ fn run_search(ctx: &mut Ctx) -> Result<Json, ToolError> {
         format!("{how} Showing the first {MAX_ROWS}; add words to narrow it.")
     } else if count == 0 {
         format!(
-            "{how} Nothing matched; the index holds geographic, UTM, State Plane, and Web Mercator systems only."
+            "{how} Nothing matched; the index holds geographic, UTM, State Plane, Web Mercator, and the national grids converted here only."
         )
     } else {
         how.to_owned()
@@ -372,6 +380,7 @@ const fn len(name: &'static str, title: &'static str, help: &'static str) -> Fie
 
 pub static TRANSFORM: ToolDef = ToolDef {
     id: "geodesy.crs.transform",
+    version: "1.0.1",
     stability: gp_base::tool::Stability::Stable,
     title: "Coordinate system to coordinate system",
     summary: "Converts coordinates from one EPSG coordinate system to another, such as State Plane to UTM, through every step between: the inverse projection, the datum and frame changes at an epoch, and the forward projection, each with its accuracy.",
@@ -520,7 +529,7 @@ pub static TRANSFORM: ToolDef = ToolDef {
     model: "Inverse projection on the source system's ellipsoid, the frame path of the datum transformation tool at the epoch, and the forward projection, applied in turn",
     accuracy: "The projections are exact formulas; the frame steps carry their published uncertainties, summed as a root sum of squares. The coordinates' own accuracy is not included.",
     when_to_use: "Use this when coordinates come in one system and are needed in another and the two may sit on different datums: State Plane on NAD 83 (2011) to UTM on WGS 84 for a drone or GIS layer, UTM to geographic, or feet to meters between the same zone’s twins. Give both EPSG codes, the coordinates, and the epoch they are for, and it lists every step it took and how sure each is.",
-    limitations: "It works between the systems the coordinate system finder lists on WGS 84 and NAD 83 (2011). NAD 27 and the original NAD 83 move by the NADCON5 grids, which this does not chain yet, so convert them with the NADCON5 tool first; the SPCS2022 beta zones sit on frames not in the chain. WGS 84 is taken as its current realization, G2296. Heights are ellipsoid heights and are not converted to or from orthometric heights. A point far outside the target zone is computed with a warning, and one the zone cannot hold is refused.",
+    limitations: "It works between the systems the coordinate system finder lists on WGS 84 and NAD 83 (2011). NAD 27 and the original NAD 83 move by the NADCON5 grids, which this does not chain yet, so convert them with the NADCON5 tool first; the SPCS2022 beta zones sit on frames not in the chain. The national grids the finder lists are refused with the name of the tool that converts each. WGS 84 is taken as its current realization, G2296. Heights are ellipsoid heights and are not converted to or from orthometric heights. A point far outside the target zone is computed with a warning, and one the zone cannot hold is refused.",
     references: &[IOGP_G7_2, EPSG],
     examples: &[Example {
         id: "primary",
@@ -589,6 +598,7 @@ fn describe(c: &Crs) -> String {
             "UTM zone {zone}{}, transverse Mercator (Krüger series)",
             if north { "N" } else { "S" }
         ),
+        CrsKind::National { .. } => c.name.to_owned(),
         CrsKind::Spcs83 { fips, .. } => {
             let z = gp_geo::spcs::find(fips).expect("zone in the table");
             format!(
@@ -621,6 +631,17 @@ fn system(ctx: &mut Ctx, name: &str) -> Result<&'static Crs, ToolError> {
         .at(&at)
         .hint("It works with the UTM, State Plane, Web Mercator, and geographic systems the coordinate system finder lists")
     })?;
+    if let CrsKind::National { tool } = c.kind {
+        return Err(ToolError::new(
+            gp_base::ErrorCode::OutOfDomain,
+            format!(
+                "{} is a national grid that this tool does not chain; its own tool converts it.",
+                c.name
+            ),
+        )
+        .at(&at)
+        .hint(format!("Use {tool}")));
+    }
     if frame_of(c).is_none() {
         return Err(ToolError::new(
             gp_base::ErrorCode::OutOfDomain,
@@ -687,7 +708,7 @@ fn run_transform(ctx: &mut Ctx) -> Result<Json, ToolError> {
                     let (zfe, zfn) = z.false_origin();
                     z.inverse(e - fe + zfe, n - fn_ + zfn)
                 }
-                CrsKind::Geographic => unreachable!(),
+                CrsKind::Geographic | CrsKind::National { .. } => unreachable!(),
             };
             if !(la.is_finite() && lo.is_finite() && la.abs() <= 90.0) {
                 return Err(ToolError::new(
@@ -803,7 +824,7 @@ fn run_transform(ctx: &mut Ctx) -> Result<Json, ToolError> {
                     let g = z.forward(lat2, lon2);
                     (g.e - zfe + fe, g.n - zfn + fn_)
                 }
-                CrsKind::Geographic => unreachable!(),
+                CrsKind::Geographic | CrsKind::National { .. } => unreachable!(),
             };
             if !(e.is_finite() && n.is_finite()) {
                 return Err(ToolError::new(

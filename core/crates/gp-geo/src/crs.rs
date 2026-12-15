@@ -21,6 +21,11 @@ pub enum CrsKind {
         fe: f64,
         fn_: f64,
     },
+    /// A national grid (British National Grid, MGA, JGD2011, ...) that a
+    /// tool of its own converts into, named by its catalog id.
+    National {
+        tool: &'static str,
+    },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -53,6 +58,7 @@ impl Crs {
             CrsKind::WebMercator => "web mercator pseudo google",
             CrsKind::Utm { .. } => "utm universal transverse mercator",
             CrsKind::Spcs83 { .. } => "state plane spcs spcs83",
+            CrsKind::National { .. } => "national grid",
         };
         format!("{} {extra}", self.name)
     }

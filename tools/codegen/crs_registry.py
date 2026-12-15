@@ -9,7 +9,9 @@ The index holds what the converters here can produce:
 - four geographic CRSs (WGS 84, NAD83, NAD83(2011), NAD27) and Web Mercator;
 - every UTM zone on WGS 84, NAD83, and NAD83(2011);
 - every SPCS83 zone on NAD83 and NAD83(2011), in meters and in each foot EPSG
-  defines for it (US survey or international), tied to the zone's NGS code.
+  defines for it (US survey or international), tied to the zone's NGS code;
+- the national grids of add-international-grids, each tied to the tool that
+  converts into it (NATIONAL below).
 
 Deprecated EPSG entries are left out. Needs projinfo and sqlite3 on the PATH.
 Rerunning must reproduce the file.
@@ -34,6 +36,30 @@ def lit(x):
 
 def esc(s):
     return s.replace("\\", "\\\\").replace('"', '\\"')
+
+
+# The national projected systems the international-grids tools produce, by
+# EPSG code, with the tool that converts a latitude and longitude into each.
+NATIONAL = (
+    [(27700, "geodesy.grid-ref.bng-forward"),
+     (29903, "geodesy.grid-ref.irish-forward"),
+     (2157, "geodesy.grid-ref.itm-forward"),
+     (2193, "geodesy.projection.nztm-forward"),
+     (3034, "geodesy.projection.etrs89-forward"),
+     (3035, "geodesy.projection.etrs89-forward"),
+     (2056, "geodesy.projection.lv95-forward"),
+     (21781, "geodesy.datum.chenyx06"),
+     (28992, "geodesy.datum.rdnaptrans"),
+     (25832, "geodesy.utm.forward"),
+     (25833, "geodesy.utm.forward"),
+     (2154, "geodesy.projection.lambert93-forward")]
+    + [(c, "geodesy.projection.mga-forward") for c in range(7846, 7860)]
+    + [(c, "geodesy.projection.mga-forward") for c in range(28348, 28359)]
+    + [(c, "geodesy.datum.beta2007-inverse") for c in range(31466, 31470)]
+    + [(c, "geodesy.projection.lambert93-forward") for c in range(3942, 3951)]
+    + [(c, "geodesy.projection.lo-forward") for c in range(2046, 2056)]
+    + [(c, "geodesy.projection.jgd2011-forward") for c in range(6669, 6688)]
+)
 
 
 def run(*args):
@@ -64,7 +90,8 @@ def main():
         d = definition(code)
         unit = d["coordinate_system"]["axis"][0]["unit"]
         unit = UNITS[unit if isinstance(unit, str) else unit["name"]]
-        b = d["bbox"]
+        # A system with several usages (ETRS89 / UTM) states its box per usage.
+        b = d.get("bbox") or d["usages"][0]["bbox"]
         rows.append((code, f'    Crs {{ code: {code}, name: "{esc(d["name"])}", kind: {kind}, unit: "{unit}", '
                            f'bbox: [{lit(b["west_longitude"])}, {lit(b["south_latitude"])}, {lit(b["east_longitude"])}, {lit(b["north_latitude"])}] }},'))
 
@@ -113,6 +140,9 @@ def main():
                     add(code, f'CrsKind::Spcs83 {{ fips: "{fips}", fe: {lit(fe)}, fn_: {lit(fn_)} }}')
                     found += 1
         assert found >= 1, (epsg, base, found)
+
+    for code, tool in NATIONAL:
+        add(code, f'CrsKind::National {{ tool: "{tool}" }}')
 
     rows.sort()
     codes = [c for c, _ in rows]

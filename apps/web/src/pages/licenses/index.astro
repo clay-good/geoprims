@@ -21,7 +21,7 @@ import { datasets, dependencies, excluded, sbom, siteLicense } from '../../lib/l
         <tr>
           <td><a href={d.sourceUrl}>{d.title}</a><br /><span class="help">{d.attribution}</span></td>
           <td>{d.issuer}</td>
-          <td>{d.license}</td>
+          <td>{d.licenseUrl ? <a href={d.licenseUrl}>{d.license}</a> : d.license}</td>
         </tr>
       ))}
     </tbody>

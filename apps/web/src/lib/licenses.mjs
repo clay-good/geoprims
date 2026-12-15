@@ -12,7 +12,7 @@ export const siteLicense = { spdx: 'MIT', file: 'LICENSE' };
 
 /** Every registered dataset, alphabetical by title. */
 export const datasets = JSON.parse(readFileSync(join(root, 'assets/registry.json'), 'utf8')).assets
-  .map(({ id, title, issuer, license, attribution, sourceUrl }) => ({ id, title, issuer, license, attribution, sourceUrl }))
+  .map(({ id, title, issuer, license, licenseUrl, attribution, sourceUrl }) => ({ id, title, issuer, license, licenseUrl, attribution, sourceUrl }))
   .sort((a, b) => a.title.localeCompare(b.title));
 
 /** Every locked third-party package, generated as a CycloneDX SBOM. */
@@ -40,6 +40,10 @@ export const excluded = [
   {
     name: 'Copyrighted design tables (AASHTO, ASTM, and similar)',
     reason: 'Reproducing the tables would infringe. Tools that need a value from one cite the table and take the value as an input instead.',
+  },
+  {
+    name: "Japan's datum transformation grids (GSI's TKY2JGD and PatchJGD parameter files)",
+    reason: 'GSI releases them only with approval under the Survey Act, so they cannot be redistributed here. The 19 JGD2011 plane rectangular systems are offered as projections only.',
   },
   {
     name: 'Commercial basemap tiles',

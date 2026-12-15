@@ -4,13 +4,15 @@
 //!
 //! Scoring is integer-only: weighted fields (id, title, aliases, keywords,
 //! group, summary), exact, stem, prefix, and one-edit typo matches, a coverage
-//! factor for multi-word queries, and boosts for exact id, alias, and title
-//! matches. Ties break by id.
+//! factor for multi-word queries, boosts for exact id, alias, and title
+//! matches, and a question's direction: "A to B" lifts the tools that convert
+//! that way over the ones that convert back. Ties break by id.
 
 mod detect;
 mod prefill;
 
 use std::cell::RefCell;
+use std::cmp::Ordering;
 use std::collections::HashMap;
 
 use gp_base::envelope;
@@ -38,6 +40,11 @@ pub struct Entry {
     /// Alias and keyword phrases, tokenized.
     phrases: Vec<Vec<u32>>,
     title_tokens: Vec<u32>,
+    /// The words before and after "to" across every name that reads
+    /// "A to B" (title, aliases, and the id's operation segment), so a
+    /// question's direction can pick the tool that converts the way it asks.
+    from_words: Vec<u32>,
+    to_words: Vec<u32>,
     /// How a typed question fills this tool's inputs.
     slots: Vec<prefill::SlotDef>,
     /// The tool declares itself a simplified method (`x-limitation`), so on
@@ -51,6 +58,19 @@ const W_ALIAS: u32 = 5;
 const W_KEYWORD: u32 = 3;
 const W_GROUP: u32 = 2;
 const W_SUMMARY: u32 = 1;
+/// Added when a question that says "A to B" runs the way the tool's own
+/// "A to B" names do, and taken away when it runs the other way, so
+/// "convert NZTM to lat long" opens the inverse rather than the forward
+/// tool that shares every word. Above the gap a field weight opens between
+/// two such tools (an alias word over a title word is 100 a word), below a
+/// phrase match.
+const DIRECTION_BONUS: u32 = 250;
+/// Added when every word of an "A to B" question is in the tool's title, in
+/// order, with other title words between them: "MGA2020 to GDA2020 latitude
+/// longitude" is the title "MGA2020 coordinates to GDA2020 latitude and
+/// longitude" less a word, where the parent's "MGA2020 to latitude and
+/// longitude" lacks one the question asked for.
+const IN_ORDER_BONUS: u32 = 300;
 /// Added per question value a tool's inputs can take.
 const FIT_BONUS: u32 = 100;
 /// Above any text score, below an exact id: a decisive paste leads the list.
@@ -63,6 +83,10 @@ const STOPWORDS: &[&str] = &[
 
 /// Words kept for phrase matching ("knots to mph") that never make a match alone.
 const CONNECTORS: &[&str] = &["to", "from"];
+
+/// Words that ask for a conversion, kept like connectors when the question
+/// also says "to".
+const VERBS: &[&str] = &["convert", "converting", "conversion", "converter"];
 
 /// Lowercase alphanumeric tokens.
 pub fn tokens(s: &str) -> Vec<String> {
@@ -245,6 +269,16 @@ impl Entry {
         // The operation segment reads as a phrase too ("f to c", "ft to m"),
         // so a conversion ranks by its direction.
         let op = tokens(id.rsplit('.').next().unwrap_or_default());
+        let (mut from_words, mut to_words) = (Vec::new(), Vec::new());
+        for ws in std::iter::once(content(&s("title")))
+            .chain(aliases.iter().map(|a| content(a)))
+            .chain(std::iter::once(op.clone()))
+        {
+            if let Some(k) = ws.iter().position(|w| w == "to") {
+                from_words.extend(t(ws[..k].to_vec()));
+                to_words.extend(t(ws[k + 1..].to_vec()));
+            }
+        }
         // Phrases drop stopwords as queries do, so "point in polygon" matches
         // its alias word for word.
         let phrases = aliases
@@ -257,6 +291,8 @@ impl Entry {
         Some(Entry {
             slots: prefill::slots(m),
             title_tokens: t(content(&s("title"))),
+            from_words,
+            to_words,
             phrases,
             id,
             title: s("title"),
@@ -270,8 +306,9 @@ impl Entry {
 
     /// The entry's score for a query whose tokens were matched against the
     /// vocabulary: `table[i][v]` is `match_score` of query token `i` and word
-    /// `v`. `connector[i]` marks words that never make a match alone. 0 means no match.
-    fn score(&self, table: &[Vec<u8>], connector: &[bool], raw_id: &str) -> u32 {
+    /// `v`. `connector[i]` marks words that never make a match alone, and
+    /// `to` is where the question's first "to" is. 0 means no match.
+    fn score(&self, table: &[Vec<u8>], connector: &[bool], to: Option<usize>, raw_id: &str) -> u32 {
         if raw_id == self.id {
             return 1_000_000;
         }
@@ -300,9 +337,61 @@ impl Entry {
             .map(|p| phrase_boost(table, p, 1000))
             .max()
             .unwrap_or(0);
-        score += phrase_boost(table, &self.title_tokens, 800);
-        score
+        let title = phrase_boost(table, &self.title_tokens, 800);
+        score += if title > 0 {
+            title
+        } else if to.is_some_and(|k| in_order(table, connector, k, &self.title_tokens)) {
+            IN_ORDER_BONUS
+        } else {
+            0
+        };
+        match to.map(|k| self.direction(table, k)) {
+            Some(Ordering::Greater) => score + DIRECTION_BONUS,
+            // Lower, but still listed: the reader may have the words swapped.
+            Some(Ordering::Less) => score.saturating_sub(DIRECTION_BONUS).max(1),
+            _ => score,
+        }
     }
+
+    /// Whether the question, split at its first "to" (`table[k]`), runs
+    /// the way this tool's "A to B" names do (`Greater`), the other way
+    /// (`Less`), or neither. It runs with them when a word before "to" is
+    /// on the names' first side, a word after it on their second side, and
+    /// more words sit on the sides they are on than on the opposite ones.
+    /// "convert NZTM to lat long" runs with "NZTM to lat long", against
+    /// "lat long to NZTM".
+    fn direction(&self, table: &[Vec<u8>], k: usize) -> Ordering {
+        let (before, after) = (&table[..k], &table[k + 1..]);
+        // A word is on a side when it matches one of the side's words by
+        // more than a typo of a prefix: "lat" for "latitude" counts.
+        let on = |rows: &[Vec<u8>], side: &[u32]| {
+            rows.iter()
+                .filter(|row| side.iter().any(|&w| row[w as usize] >= 60))
+                .count()
+        };
+        let (with_a, with_b) = (on(before, &self.from_words), on(after, &self.to_words));
+        let (back_a, back_b) = (on(before, &self.to_words), on(after, &self.from_words));
+        let (with, back) = (with_a + with_b, back_a + back_b);
+        if with_a > 0 && with_b > 0 && with > back {
+            Ordering::Greater
+        } else if back_a > 0 && back_b > 0 && back > with {
+            Ordering::Less
+        } else {
+            Ordering::Equal
+        }
+    }
+}
+
+/// True when every question word is a word of `phrase` or its stem, in the
+/// question's order, with other words allowed between them. Connectors and
+/// verbs other than the "to" at `table[k]` may be missing: "convert".
+fn in_order(table: &[Vec<u8>], connector: &[bool], k: usize, phrase: &[u32]) -> bool {
+    let mut rest = phrase.iter();
+    table
+        .iter()
+        .zip(connector)
+        .enumerate()
+        .all(|(i, (row, &conn))| (conn && i != k) || rest.any(|&w| row[w as usize] >= 90))
 }
 
 /// Boost when the query matches a phrase word for word, in order: `full` for an
@@ -506,7 +595,15 @@ pub fn search(json: &str) -> String {
                     .collect()
             })
             .collect();
-        let connector: Vec<bool> = q.iter().map(|t| CONNECTORS.contains(&t.as_str())).collect();
+        let to = q.iter().position(|t| t == "to");
+        // In "convert A to B" the verb names no tool: every converter would
+        // match it, and the side words decide.
+        let connector: Vec<bool> = q
+            .iter()
+            .map(|t| {
+                CONNECTORS.contains(&t.as_str()) || (to.is_some() && VERBS.contains(&t.as_str()))
+            })
+            .collect();
         let mut hits: Vec<(u32, u32, &Entry)> = entries
             .iter()
             .filter(|e| domain.is_none_or(|d| e.domain == d))
@@ -514,7 +611,7 @@ pub fn search(json: &str) -> String {
                 if decisive.as_ref().is_some_and(|(id, _)| *id == e.id) {
                     return (DECISIVE_SCORE, 0, e);
                 }
-                let score = e.score(&table, &connector, &raw_id);
+                let score = e.score(&table, &connector, to, &raw_id);
                 let bonus = if score > 0 {
                     FIT_BONUS * prefill::fits(&e.slots, &parsed.values)
                 } else {
@@ -993,6 +1090,79 @@ mod tests {
                 .iter()
                 .all(|r| r["id"] != "indexing.geohash.decode")
         );
+    }
+
+    /// A question's "to" picks the tool that converts that way, whatever
+    /// else it says, and the tool that converts the other way drops below it.
+    #[test]
+    fn a_question_runs_one_way() {
+        load(
+            r#"[
+            {"id":"geodesy.projection.nztm-forward","title":"Latitude and longitude to NZTM2000","summary":"s","domain":"geodesy","group":"projection","aliases":["lat long to NZTM","NZTM2000 converter"],"keywords":["NZTM"],"stability":"stable"},
+            {"id":"geodesy.projection.nztm-inverse","title":"NZTM2000 to latitude and longitude","summary":"s","domain":"geodesy","group":"projection","aliases":["NZTM to lat long"],"keywords":["NZTM"],"stability":"stable"},
+            {"id":"units.length.km-to-nm","title":"Kilometers to nautical miles","summary":"s","domain":"units","group":"length","aliases":[],"keywords":[],"stability":"stable"},
+            {"id":"units.length.nm-to-km","title":"Nautical miles to kilometers","summary":"s","domain":"units","group":"length","aliases":[],"keywords":[],"stability":"stable"}
+        ]"#,
+        );
+        for (q, want) in [
+            // The forward tool's "converter" alias no longer outweighs the
+            // inverse's side words: the verb names no direction.
+            (
+                "convert NZTM to lat long",
+                "geodesy.projection.nztm-inverse",
+            ),
+            (
+                "NZTM2000 to latitude longitude",
+                "geodesy.projection.nztm-inverse",
+            ),
+            (
+                "convert lat long to NZTM",
+                "geodesy.projection.nztm-forward",
+            ),
+            (
+                "latitude longitude to NZTM2000",
+                "geodesy.projection.nztm-forward",
+            ),
+            // Sides from different names: "nautical miles" from the title,
+            // "km" from the id's "nm-to-km".
+            ("nautical miles to km", "units.length.nm-to-km"),
+            ("km to nautical miles", "units.length.km-to-nm"),
+        ] {
+            assert_eq!(top(q)[0], want, "{q}");
+        }
+        // The other way stays listed, below.
+        assert_eq!(
+            top("convert NZTM to lat long")[..2],
+            [
+                "geodesy.projection.nztm-inverse",
+                "geodesy.projection.nztm-forward"
+            ]
+        );
+        // With no "to", the question has no direction and ranks as before.
+        assert_eq!(
+            top("NZTM2000 converter")[0],
+            "geodesy.projection.nztm-forward"
+        );
+    }
+
+    /// A tool whose title holds every word of the question, in order, beats
+    /// its parent whose shorter title leaves one of them out.
+    #[test]
+    fn every_word_in_the_title_in_order_beats_a_parent_missing_one() {
+        load(
+            r#"[
+            {"id":"geodesy.projection.mga-inverse","title":"MGA2020 to latitude and longitude","summary":"s","domain":"geodesy","group":"projection","aliases":["MGA to lat long","MGA2020 to latitude longitude"],"keywords":["MGA2020","GDA2020"],"stability":"stable"},
+            {"id":"geodesy.projection.mga-to-latlon","title":"MGA2020 coordinates to GDA2020 latitude and longitude","summary":"s","domain":"geodesy","group":"projection","aliases":[],"keywords":["MGA2020","GDA2020"],"stability":"experimental"}
+        ]"#,
+        );
+        let q = r#"{"query":"MGA2020 to GDA2020 latitude longitude","includeExperimental":true}"#;
+        let out: Value = serde_json::from_str(&search(q)).unwrap();
+        assert_eq!(
+            out["result"]["results"][0]["id"],
+            "geodesy.projection.mga-to-latlon"
+        );
+        // The parent's own question still opens the parent.
+        assert_eq!(top("MGA to lat long")[0], "geodesy.projection.mga-inverse");
     }
 
     /// A simplified method never wins a tie against the full one: the page

@@ -579,17 +579,18 @@ test('worker host: a queued call can be canceled before it runs', async () => {
   }
 });
 
-test('search fixture: every expected tool ranks in the top 3', async () => {
+test('search fixture: every expected tool ranks in the top 3, or first where the case says so', async () => {
   const { workerHost } = await import('./worker-host.mjs');
   const h = workerHost(join(root, 'dist/wasm'));
   const catalog = JSON.parse(readFileSync(join(root, 'dist/catalog/v1.json'), 'utf8'));
   await h.searchLoad(JSON.stringify(catalog.tools));
   const { cases } = JSON.parse(readFileSync(join(root, 'data/search-fixture.json'), 'utf8'));
   const misses = [];
-  for (const { query, expect } of cases) {
+  for (const { query, expect, first } of cases) {
     const out = JSON.parse(await h.search(JSON.stringify({ query, limit: 3, includeExperimental: true })));
     const ids = out.result.results.map((r) => r.id);
-    if (!ids.includes(expect)) misses.push(`${query} → ${ids.join(', ')} (want ${expect})`);
+    const hit = first ? ids[0] === expect : ids.includes(expect);
+    if (!hit) misses.push(`${query} → ${ids.join(', ')} (want ${expect}${first ? ' first' : ''})`);
   }
   await h.close();
   assert.deepEqual(misses, []);

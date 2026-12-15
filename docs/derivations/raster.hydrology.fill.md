@@ -36,18 +36,18 @@ The ε slope is an alteration of the terrain, not a measurement: it is small eno
 
 ## Worked example
 
-- sourcePublisher: geoprims
-- sourceTitle: A 7 by 7 grid with one pit 3 m deep
-- sourceEdition: add-raster-hydrology, raster/hydrology, the Single bowl scenario
-- sourceLocator: The spec's own scenario: a bowl whose floor is 95 m inside rims of 98, 99, and 100 m, filled to the 100 m rim with an ε step inward
-- independent: no for this example, which is the specification's scenario rather than a published one. What stands in for it is the differential test below: a second implementation of both published algorithms, written in Python from the papers, agrees with the core on every one of the 22 vectors to 1e-6.
-- inputs: the 7 by 7 bowl, cell size 10 m, method fill
-- outputs: 25 cells changed, 3,700.035 m³ filled, the deepest raise 5.00003 m, 1 pit before and 0 after
-- tolerance: 1e-6 m³ and 1e-6 m
-- verifiedBy: golden vector v001 and `core/crates/gp-raster/tests/hydrology.rs` `fill_scenarios`
-- verifiedOn: 2026-11-06
+- sourcePublisher: John Lindsay (WhiteboxTools) and Richard Barnes (RichDEM)
+- sourceTitle: WhiteboxTools FillDepressions and RichDEM's Priority-Flood
+- sourceEdition: WhiteboxTools 2.4.0 and RichDEM 2.3.1, built from the sources `verify/Dockerfile` pins
+- sourceLocator: case 20 (index 19) of core/crates/gp-raster/tests/data/hydrology_oracles.json, an 80 by 90 seeded terrain of 30 m cells flat-filled (ε 0) by both programs from a Float64 GeoTIFF
+- independent: yes
+- inputs: the 80 by 90 grid, cell size 30 m, method fill, epsilon 0
+- outputs: 1,190 cells raised, the same cells and heights in both programs; 1,502,523 m³ filled; the deepest raise 12.45 m; 437 pits before and none after
+- tolerance: exact on the cells, 1e-6 m³ on the volume
+- verifiedBy: `core/crates/gp-raster/tests/hydrology_oracles.rs`, which runs all 25 fixture terrains on every build
+- verifiedOn: 2026-12-14
 
-Filling also agrees exactly with WhiteboxTools 2.4.0 and RichDEM 2.3.1 at an ε of zero, where a fill has only one right answer (see Differential tests). Those are independent implementations, but the terrains they were run on are seeded here rather than published, so this example still counts as the specification's own.
+The specification's own Single bowl scenario (25 cells changed, 3,700.035 m³) is golden vector v001 and `core/crates/gp-raster/tests/hydrology.rs` `fill_scenarios`.
 
 ## Differential tests
 

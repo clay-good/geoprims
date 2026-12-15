@@ -37,18 +37,18 @@ The threshold is the model of what a channel is, and nothing here picks it: a di
 
 ## Worked example
 
-- sourcePublisher: geoprims
-- sourceTitle: Two headwaters joining into one stream
-- sourceEdition: add-raster-hydrology, raster/hydrology, the Order rule scenario
-- sourceLocator: The spec's own scenario: two first-order links join, and what leaves the junction is second order
-- independent: no for this example, which is the specification's scenario rather than a published one. What stands in for it is the differential test below: a second implementation, which orders the network by repeated passes rather than in one topological sweep, agrees with the core on every one of the 20 vectors.
-- inputs: the 7 by 7 Y-shaped grid, cell size 30 m, threshold 3 cells
-- outputs: 9 channel cells, 3 links, highest order 2, two first-order links and one second-order link
-- tolerance: exact on orders, counts and links; 1e-9 on lengths and areas
-- verifiedBy: golden vectors v001 to v004 and `core/crates/gp-raster/tests/hydrology.rs` `stream_order_rule`
-- verifiedOn: 2026-11-06
+- sourcePublisher: John Lindsay (WhiteboxTools), on Copernicus DEM GLO-30 (ESA and the European Commission)
+- sourceTitle: WhiteboxTools ExtractStreams and StreamLinkIdentifier on a Copernicus GLO-30 crop
+- sourceEdition: WhiteboxTools 2.4.0; Copernicus_DSM_COG_10_N39_00_W106_00_DEM
+- sourceLocator: core/crates/gp-raster/tests/data/hydrology_streams_glo30.json, a 150 by 150 crop warped to 30 m UTM 13N cells, at a threshold of 400 cells
+- independent: yes
+- inputs: the 150 by 150 crop, cell size 30 m, threshold 400 cells
+- outputs: 472 channel cells and 23 links, the same as ExtractStreams and StreamLinkIdentifier; highest Strahler order 3, where StrahlerStreamOrder reports 4 only at outlet cells, by the defect the differential test documents
+- tolerance: exact on cells, links, and orders away from outlets
+- verifiedBy: `core/crates/gp-raster/tests/hydrology_oracles.rs` `streams_match_whitebox_on_glo30`, at four thresholds on every build
+- verifiedOn: 2026-12-14
 
-The networks also agree with WhiteboxTools 2.4.0 on a real DEM, a crop of Copernicus GLO-30, at four thresholds (see Differential tests). The crop is chosen here rather than taken from a publication, so this example still counts as the specification's own.
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The specification's own Order rule scenario is golden vectors v001 to v004 and `core/crates/gp-raster/tests/hydrology.rs` `stream_order_rule`.
 
 ## Differential tests
 

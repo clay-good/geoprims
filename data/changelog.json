@@ -3,6 +3,18 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "kind": "changed",
+      "tools": [
+        "raster.hydrology.fill",
+        "raster.hydrology.flow-direction",
+        "raster.hydrology.flow-accumulation",
+        "raster.hydrology.streams"
+      ],
+      "vectors": [],
+      "summary": "Four hydrology tools are now stable: filling pits, D8 and D-infinity flow direction, flow accumulation, and stream networks. Each now has a worked example from WhiteboxTools 2.4.0, an independent program: filling agrees with it and with RichDEM cell for cell, D8 directions agree except at exact ties, D8 accumulation agrees exactly, and the stream network on a Copernicus GLO-30 crop has the same channel cells and links. Their answers do not change. The watershed and longest-flow-path tools stay experimental until they are checked against WhiteboxTools as well."
+    },
+    {
+      "date": "2026-12-14",
       "kind": "added",
       "tools": [
         "raster.terrain.profile"

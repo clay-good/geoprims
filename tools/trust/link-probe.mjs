@@ -57,16 +57,18 @@ const toFrontPage = (from, to) => {
  * - `redirected` (with where to), a document that moved
  * - `refused`: 403, 429, a bot wall or sign-in page, or a redirect to the
  *   site's front page. The page is unchecked rather than known to be gone.
- * - `unreachable`: nothing answered at all, twice. The host may be refusing
- *   automated traffic, or be temporarily down, and the document may be fine.
- * - `broken`: a 4xx or 5xx that is none of the above. This is the only state
- *   that means the document itself is gone.
+ * - `unreachable`: nothing answered at all, or the server failed with a 5xx,
+ *   twice. The host may be refusing automated traffic, or be temporarily down,
+ *   and the document may be fine.
+ * - `broken`: a 4xx that is none of the above. This is the only state that
+ *   means the document itself is gone.
  *
  * Redirects are not followed, so a moved document shows as moved.
  *
- * A connection-level failure is asked again before it counts, because a single
- * timeout is usually the network and not the source: of sixteen links reported
- * broken on 2026-11-01, three answered on the next try.
+ * A connection-level failure or a 5xx is asked again before it counts, because
+ * a single one is usually the network or the server and not the source: of
+ * sixteen links reported broken on 2026-11-01, three answered on the next try,
+ * and on 2026-12-02 github.com answered 503 for four files that were there.
  */
 export async function probe(url, { timeoutMs = 20_000, fetchImpl = fetch, retries = 1, retryDelayMs = 2_000 } = {}) {
   const ask = (method) =>
@@ -99,6 +101,7 @@ export async function probe(url, { timeoutMs = 20_000, fetchImpl = fetch, retrie
         return { state: 'redirected', status, to: target };
       }
       if (status === 403 || status === 429) return { state: 'refused', status };
+      if (status >= 500) return { state: 'unreachable', status };
       if (status >= 400) return { state: 'broken', status };
       return { state: 'ok', status };
     } catch (e) {
@@ -140,7 +143,7 @@ export function report(results, { date } = {}) {
     ...section('Broken', 'These answered with an error. The document itself is gone: find where it went and repoint the citation and the ledger row.', broken),
     ...section('Redirected', 'These answer by sending readers somewhere else. Check the new address is the same document, then cite it directly.', moved),
     ...section('Not checked', 'These sites refused an automated request, asked it to sign in, or sent the probe to their own front page, so the probe cannot say whether the page is still there. Open them in a browser before changing anything.', refused),
-    ...section('No answer', 'Nothing answered, twice. That is usually the host refusing automated traffic or being temporarily down rather than the document moving, so check in a browser first: repointing a citation because the probe could not reach it would make it less accurate, not more.', unreachable),
+    ...section('No answer', 'Nothing answered, or the server answered with its own error (5xx), twice. That is usually the host refusing automated traffic or being temporarily down rather than the document moving, so check in a browser first: repointing a citation because the probe could not reach it would make it less accurate, not more.', unreachable),
   ].join('\n');
 }
 

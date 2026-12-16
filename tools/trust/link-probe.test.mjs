@@ -99,6 +99,22 @@ test('a connection that fails once and then answers is not reported', async () =
   assert.deepEqual([out.state, out.status], ['unreachable', 'timeout']);
 });
 
+test('a server error is asked again, and never reported as a document that is gone', async () => {
+  const { probe } = await import('./link-probe.mjs');
+  // On 2026-12-02 github.com answered 503 for four files that were all there,
+  // and the issue said each document was gone.
+  const answers = (...statuses) => async () => new Response(null, { status: statuses.length > 1 ? statuses.shift() : statuses[0] });
+  const opts = { retryDelayMs: 0 };
+  // HEAD and GET both fail, then the retry answers.
+  assert.equal((await probe('https://example.gov/doc.pdf', { ...opts, fetchImpl: answers(503, 503, 200) })).state, 'ok');
+  // Still failing after the retry: unreachable, with the status the server gave.
+  const down = await probe('https://example.gov/doc.pdf', { ...opts, fetchImpl: answers(504) });
+  assert.deepEqual([down.state, down.status], ['unreachable', 504]);
+  // A 404 is the server saying the document is not there.
+  const gone = await probe('https://example.gov/doc.pdf', { ...opts, fetchImpl: answers(404) });
+  assert.deepEqual([gone.state, gone.status], ['broken', 404]);
+});
+
 test('a redirect to the front page is not a move to cite', async () => {
   const { probe } = await import('./link-probe.mjs');
   // itrf.ign.fr sent every path to its own front page while in maintenance,

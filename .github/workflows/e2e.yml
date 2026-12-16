@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install pinned Rust (rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
       - name: Install pinned wasm-opt
@@ -34,7 +34,7 @@ jobs:
           v=$(node -p "require('./tools/toolchain.json').wasmOpt")
           curl -fsSL "https://github.com/WebAssembly/binaryen/releases/download/version_${v}/binaryen-version_${v}-x86_64-linux.tar.gz" | tar xz
           echo "$PWD/binaryen-version_${v}/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Pin the build date to this commit
@@ -55,7 +55,7 @@ jobs:
         run: npm run bench:browser --prefix apps/web -- --baseline ../../data/performance-baselines/chromium-1.1.0.json --output ../../chromium-benchmark.json > chromium-benchmark.md
       # The benchmark writes its report before it judges it, so a failing run
       # still has the table and the JSON a baseline refresh is built from.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: chromium-benchmark

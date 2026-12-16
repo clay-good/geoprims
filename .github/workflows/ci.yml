@@ -17,7 +17,7 @@ jobs:
   reference-container:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build pinned differential references
         run: docker build -f verify/Dockerfile -t geoprims-references .
       - name: Smoke every reference binary
@@ -26,7 +26,7 @@ jobs:
   core:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Install pinned Rust (rust-toolchain.toml)
@@ -36,7 +36,7 @@ jobs:
           v=$(node -p "require('./tools/toolchain.json').wasmOpt")
           curl -fsSL "https://github.com/WebAssembly/binaryen/releases/download/version_${v}/binaryen-version_${v}-x86_64-linux.tar.gz" | tar xz
           echo "$PWD/binaryen-version_${v}/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Pin the build date to this commit
@@ -86,11 +86,11 @@ jobs:
       # this job's 35 minutes. They run nightly and on demand in e2e.yml.
       - name: Hash shipped artifacts
         run: node tools/wasm/artifact-digests.mjs > artifact-digests.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: build-digests-primary
           path: artifact-digests.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wasm
           path: dist
@@ -98,7 +98,7 @@ jobs:
   independent-build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install pinned Rust (rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
       - name: Install pinned wasm-opt
@@ -106,7 +106,7 @@ jobs:
           v=$(node -p "require('./tools/toolchain.json').wasmOpt")
           curl -fsSL "https://github.com/WebAssembly/binaryen/releases/download/version_${v}/binaryen-version_${v}-x86_64-linux.tar.gz" | tar xz
           echo "$PWD/binaryen-version_${v}/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Pin the build date to this commit
@@ -120,7 +120,7 @@ jobs:
           npm run build --prefix apps/web
       - name: Hash shipped artifacts
         run: node tools/wasm/artifact-digests.mjs > artifact-digests.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: build-digests-independent
           path: artifact-digests.txt
@@ -129,11 +129,11 @@ jobs:
     needs: [core, independent-build]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: build-digests-primary
           path: primary
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: build-digests-independent
           path: independent

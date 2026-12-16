@@ -22,7 +22,7 @@ jobs:
       version: ${{ steps.contract.outputs.version }}
       prerelease: ${{ steps.contract.outputs.prerelease }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Require a version-bound, clone-and-run tag on main
@@ -37,7 +37,7 @@ jobs:
           v=$(node -p "require('./tools/toolchain.json').wasmOpt")
           curl -fsSL "https://github.com/WebAssembly/binaryen/releases/download/version_${v}/binaryen-version_${v}-x86_64-linux.tar.gz" | tar xz
           echo "$PWD/binaryen-version_${v}/bin" >> "$GITHUB_PATH"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -85,12 +85,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh attestation verify "dist/release/geoprims-${{ steps.contract.outputs.version }}.mcpb" -R "$GITHUB_REPOSITORY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-assets
           path: dist/release
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-site
           path: apps/web/dist
@@ -100,7 +100,7 @@ jobs:
     needs: build-and-verify
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: release-assets
           path: dist/release

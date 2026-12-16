@@ -790,6 +790,7 @@ const K95: f64 = 2.447_746_830_680_816;
 
 pub static ALTA_RPP: ToolDef = ToolDef {
     id: "survey.land.alta-rpp",
+    version: "1.0.1",
     stability: gp_base::tool::Stability::Stable,
     title: "ALTA/NSPS relative positional precision",
     summary: "The allowable relative positional precision between two adjacent boundary corners under the 2026 ALTA/NSPS standards, compared with the 95% error ellipse from your adjustment.",
@@ -955,7 +956,10 @@ fn run_alta(ctx: &mut Ctx) -> Result<Json, ToolError> {
             "Give a distance between the corners from 0 to 100 km.",
         ));
     }
-    let constant = if metric { 0.02 } else { 0.07 * 0.3048 };
+    // The foot the distance was given in: US survey (1200/3937 m) or international.
+    let survey_ft = dq.unit.symbol == "ftUS";
+    let foot = if survey_ft { 1200.0 / 3937.0 } else { 0.3048 };
+    let constant = if metric { 0.02 } else { 0.07 * foot };
     let allowable = constant + 50e-6 * d;
     let ellipse = match (
         ctx.quantity("semi_major")?,
@@ -966,7 +970,7 @@ fn run_alta(ctx: &mut Ctx) -> Result<Json, ToolError> {
         (None, Some(se), Some(sn)) => {
             let (se, sn) = (se.base(), sn.base());
             // Covariance is entered in the distance's unit squared.
-            let scale = if metric { 1.0 } else { 0.3048 * 0.3048 };
+            let scale = if metric { 1.0 } else { foot * foot };
             let c = ctx.number("covariance")?.unwrap_or(0.0) * scale;
             let (a, b) = (se * se, sn * sn);
             let big = (a + b) / 2.0 + sqrt(((a - b) / 2.0).powi(2) + c * c);
@@ -986,7 +990,13 @@ fn run_alta(ctx: &mut Ctx) -> Result<Json, ToolError> {
             ));
         }
     };
-    let u = if metric { m } else { ft };
+    let u = if metric {
+        m
+    } else if survey_ft {
+        dq.unit
+    } else {
+        ft
+    };
     let q = |v: f64| Q { value: v, unit: m };
     // Meters to the distance's own unit, for the text.
     let conv = |v: f64| Q { value: v, unit: m }.to(u);
@@ -1031,6 +1041,8 @@ fn run_alta(ctx: &mut Ctx) -> Result<Json, ToolError> {
             "Allowable RPP",
             if metric {
                 "2 cm + distance term"
+            } else if survey_ft {
+                "0.07 ftUS + distance term"
             } else {
                 "0.07 ft + distance term"
             },

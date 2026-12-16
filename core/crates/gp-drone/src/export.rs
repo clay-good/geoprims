@@ -321,6 +321,12 @@ fn run_export(ctx: &mut Ctx) -> Result<Json, ToolError> {
                             "KML has no above-takeoff mode: give the takeoff's elevation above sea level, like 312 m, and the heights are written as absolute.",
                         ));
                     };
+                    if !(-500.0..=9_000.0).contains(&e) {
+                        return Err(ToolError::invalid(
+                            "/takeoff_elevation",
+                            "A takeoff elevation must be from -500 to 9,000 m above sea level, like 312 m.",
+                        ));
+                    }
                     ("absolute", e)
                 }
                 _ => {
@@ -330,6 +336,12 @@ fn run_export(ctx: &mut Ctx) -> Result<Json, ToolError> {
                             "KML heights are above sea level, not the ellipsoid: give the geoid height N at the site, like -33.9 m (the geoid tool finds it).",
                         ));
                     };
+                    if !(-120.0..=100.0).contains(&n) {
+                        return Err(ToolError::invalid(
+                            "/geoid_height",
+                            "A geoid height N must be from -120 to 100 m, like -33.9 m; Earth's runs from about -107 to 86 m.",
+                        ));
+                    }
                     ("absolute", -n)
                 }
             };

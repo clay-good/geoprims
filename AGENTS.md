@@ -57,7 +57,7 @@ Within a change, work its `tasks.md` top to bottom and tick boxes only when the 
 | `packages/runtime/` | Internal Wasm loader and asset providers (unpublished) |
 | `apps/web/` | Astro static site and PWA |
 | `mcp/` | Zero-dependency MCP server; release tags include `mcp/dist/` |
-| `worker/` | The single Cloudflare Worker (static assets + `/api/reports*`), D1 migrations |
+| `worker/` | The problem-report Worker (`/api/reports*` only) and its D1 migrations; the site is static assets served from `apps/web` |
 | `data/` | Citations, sources ledger, reference data, glossary, SEO lists |
 | `verify/` | Differential test harness against reference implementations |
 

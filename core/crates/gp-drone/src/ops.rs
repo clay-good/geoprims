@@ -648,6 +648,20 @@ fn altitude(ctx: &mut Ctx) -> Result<Json, ToolError> {
         }
     };
     if let Some(g) = ctx.quantity("ground_elevation")? {
+        if !(-500.0..=9_000.0).contains(&g.base()) {
+            return Err(ToolError::invalid(
+                "/ground_elevation",
+                "A ground elevation must be from -500 to 9,000 m above sea level, like 1,200 ft.",
+            ));
+        }
+        if let Some(n) = ctx.quantity("geoid_height")?
+            && !(-120.0..=100.0).contains(&n.base())
+        {
+            return Err(ToolError::invalid(
+                "/geoid_height",
+                "A geoid height N must be from -120 to 100 m, like -33.9 m; Earth's runs from about -107 to 86 m.",
+            ));
+        }
         let msl = g.to(ft) + max;
         o.push(("max_msl", ctx.out("max_msl", q(msl, QT::Length, "ft"))));
         let fmt = ctx.options.format;

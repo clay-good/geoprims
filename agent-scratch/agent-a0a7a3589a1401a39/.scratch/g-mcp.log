@@ -1,0 +1,5 @@
+
+> build:mcp
+> node tools/mcp/build-dist.mjs
+
+wrote /Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/mcp/dist

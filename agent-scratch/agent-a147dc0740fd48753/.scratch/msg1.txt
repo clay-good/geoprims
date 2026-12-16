@@ -1,0 +1,18 @@
+fix(indexing): accept a numeric tile size such as 512
+
+What was wrong: indexing.tile.from-point rejected {"tile_size": 512} with
+"Tile size must be a string." The field is a choice of "256" or "512", and
+choice inputs accepted only JSON strings, so a caller passing the natural
+number form got an error.
+
+Evidence: invoking the tool with tile_size 512 returned INVALID_INPUT at
+/tile_size; with "512" it returned 12/1137/1544 at 14.5425 m/px.
+
+Fix: a choice input now also accepts a JSON number whose ECMAScript text
+equals one of its options (512 -> "512"). A number that matches no option
+gets the usual "must be one of" error. This applies to every choice field
+with numeric options (tile size, grid-reference precision, GNSS 95).
+Regression vector indexing.tile.from-point v026 passes the number 512 and
+fails on the old code. Tool version 1.0.1; changelog entry "fixed".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

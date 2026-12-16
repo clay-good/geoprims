@@ -1,0 +1,13 @@
+drone.power.battery-energy {"capacity":"5870 mAh","voltage":"15.4 V","depth_of_discharge":80,"reserve":20,"power":"150.6 W"}
+drone.power.endurance {"energy":"54.24 Wh","power":"150.6 W"}
+drone.power.battery-energy {"capacity":"5870 mAh","cells":4}
+drone.ops.part107-altitude {"structure_distance":"200 ft","structure_height":"300 ft"}
+drone.ops.part107-altitude {}
+drone.ops.part107-altitude {"ground_elevation":"5280 ft","geoid_height":"-17 m"}
+drone.ops.part107-altitude {"structure_distance":"500 ft","structure_height":"300 ft"}
+drone.ops.part107-altitude {"structure_distance":"200 ft","structure_height":"300 ft","ground_elevation":"5280 ft"}
+drone.sensors.vlos {"characteristic_dimension":"0.35 m","farthest_distance":"400 m"}
+drone.sensors.vlos {"characteristic_dimension":"0.35 m","farthest_distance":"400 m","ground_visibility":"1 km"}
+drone.sensors.vlos {"characteristic_dimension":"0.25 m"}
+drone.sensors.vlos {"characteristic_dimension":"1.2 m","aircraft_type":"fixed-wing"}
+drone.sensors.vlos {"characteristic_dimension":"0.35 m","ground_visibility":"5 km"}

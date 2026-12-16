@@ -1,0 +1,34 @@
+feat(learn): six drone and indexing explainers; indexing and units hub intros
+
+Explainers (every number from running the tools):
+- drone-flight-time: mAh x V to Wh, usable share, landing reserve, cold
+  derating, hover power; shows the two reserve conventions side by side
+  (endurance: share of usable energy, 23.1 min; battery-energy: share of
+  the whole pack, 21.6 min).
+- part-107-altitude-limit: 107.51(b) as in the current eCFR, the
+  structure exception, AGL vs MSL vs HAE, height above takeoff, 107.41
+  and LAANC, 107.205 waivers, Part 108 labeled Proposed.
+- visual-line-of-sight: 107.31 requirements, EASA ALOS/DLOS method,
+  sizes vs distance, the model's limits.
+- h3-resolution: resolution table from the chooser, real cell-area
+  spread, pentagons, approximate containment, k-ring counts.
+- map-tiles-and-quadkeys: XYZ vs TMS vs quadkey, 85.0511 degree limit,
+  ground resolution by zoom and latitude, tile counts, family.
+- geohash-explained: bit interleaving, cell size by length, neighbors,
+  edge effects at 0,0, when to use H3 or S2, cross-index sizes.
+
+Hub intros: every indexing group, a new "indexing" domain entry, a new
+"units" domain entry, and an intro-only entry for each of the 21 units
+groups.
+
+Sources read: eCFR versioner API text of 14 CFR 107.31, 107.41,
+107.51, 107.205 (2026-09-18 version); Federal Register search for the
+Part 108 BVLOS NPRM (still proposed, no Part 108 in eCFR); FAA LAANC
+and Part 107 waiver pages; EASA open/specific guidelines Issue 03
+(VLOS section); h3geo.org overview, restable, hierarchy, traversal,
+geohash comparison; s2geometry.io cell hierarchy; OSM slippy map
+tilenames; Microsoft Bing Maps Tile System; OSGeo TMS specification;
+archived geohash.org tips; arXiv 2109.04741 and the Leishman DOI
+(landing pages only).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -1,0 +1,4 @@
+geodesy.geoid.geoid-height {"lat":39.7392,"lon":-104.9903}
+drone.power.endurance {"energy":"90.4 Wh","power":"169.3 W","usable":80}
+drone.power.endurance {"energy":"90.4 Wh","power":"150.6 W","usable":80,"reserve":20,"groundspeed":"10 m/s"}
+drone.sensors.vlos {"characteristic_dimension":"0.35 m","ground_visibility":"3 mi","farthest_distance":"400 m"}

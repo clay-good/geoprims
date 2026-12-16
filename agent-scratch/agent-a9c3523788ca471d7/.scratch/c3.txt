@@ -1,0 +1,9 @@
+indexing.h3.resolution-chooser {"target_area":"1 km2"}
+indexing.h3.resolution-chooser {"target_edge":"150 m"}
+indexing.h3.lat-lng-to-cell {"lat":40.446111,"lon":-79.982222,"resolution":9}
+indexing.h3.grid-disk {"cell":"85080003fffffff","k":1}
+indexing.h3.grid-disk {"cell":"892a8471487ffff","k":1}
+indexing.h3.grid-disk {"cell":"892a8471487ffff","k":2}
+indexing.h3.cell-info {"cell":"892a8471487ffff"}
+indexing.h3.parent {"cell":"892a8471487ffff","resolution":5}
+indexing.h3.children {"cell":"892a8471487ffff","resolution":10}

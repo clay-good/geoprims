@@ -1,0 +1,15 @@
+units.slope.convert {"from":"percent","value":100}
+units.time.convert {"to":"min","value":"1.5 h"}
+units.quantity.normalize {"quantity":"volume","value":"10 gal"}
+units.quantity.normalize {"value":"5 ton"}
+units.fuel.convert {"fuel":"avgas-100ll","volume":"50 galUS"}
+units.temperature-difference.convert {"value":"10 degC","to":"degF"}
+units.temperature.convert {"value":"10 degC","to":"degF"}
+units.volume.convert {"value":"1 galUS","to":"L"}
+units.volume.convert {"value":"1 galUK","to":"L"}
+units.length.ftus-to-ft {"value":1000}
+units.length.convert {"value":"1000000 ftUS","to":"ft"}
+units.pressure.convert {"value":"29.92 inHg","to":"hPa"}
+units.power.convert {"value":"1 hp","to":"W"}
+units.charge.convert {"value":"5000 mAh"}
+units.data-rate.convert {"value":"100 Mbit/s","to":"kbit/s"}

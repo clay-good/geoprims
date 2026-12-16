@@ -1,0 +1,33 @@
+
+> build
+> npm run build:wasm && npm run build:catalog
+
+
+> build:wasm
+> node tools/wasm/build.mjs
+
+rustc: rustc 1.98.0 (88d9e12ae 2026-08-18)
+wasm-opt: wasm-opt version 132
+   Compiling gp-navigation v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a147dc0740fd48753/core/crates/gp-navigation)
+    Finished `release` profile [optimized] target(s) in 1.09s
+┌─────────┬──────────────┬────────┬────────┬────────┐
+│ (index) │ module       │ bytes  │ brotli │ budget │
+├─────────┼──────────────┼────────┼────────┼────────┤
+│ 0       │ 'aviation'   │ 731855 │ 258496 │ 409600 │
+│ 1       │ 'drone'      │ 600605 │ 223277 │ 409600 │
+│ 2       │ 'geodesy'    │ 716005 │ 252886 │ 409600 │
+│ 3       │ 'geometry'   │ 546023 │ 205258 │ 409600 │
+│ 4       │ 'indexing'   │ 629833 │ 233188 │ 409600 │
+│ 5       │ 'link'       │ 244336 │ 105300 │ 409600 │
+│ 6       │ 'navigation' │ 578245 │ 210462 │ 409600 │
+│ 7       │ 'raster'     │ 327961 │ 135098 │ 409600 │
+│ 8       │ 'search'     │ 301725 │ 127788 │ 409600 │
+│ 9       │ 'survey'     │ 624024 │ 233939 │ 409600 │
+│ 10      │ 'time'       │ 619583 │ 205691 │ 409600 │
+│ 11      │ 'base'       │ 296142 │ 121230 │ 122880 │
+└─────────┴──────────────┴────────┴────────┴────────┘
+
+> build:catalog
+> node tools/codegen/catalog.mjs
+
+{"stable":{"operations":178,"endpoints":213},"experimental":{"operations":110,"endpoints":110},"all":{"operations":288,"endpoints":323}}

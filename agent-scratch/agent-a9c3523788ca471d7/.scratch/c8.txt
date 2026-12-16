@@ -1,0 +1,9 @@
+drone.sensors.vlos {"characteristic_dimension":"0.35 m","ground_visibility":"10 km"}
+drone.sensors.vlos {"characteristic_dimension":"0.35 m","ground_visibility":"0.3 km"}
+drone.sensors.vlos {"characteristic_dimension":"0.9 m","ground_visibility":"3 km"}
+drone.sensors.vlos {"characteristic_dimension":"0.35 m","ground_visibility":"3 mi"}
+drone.sensors.vlos {"characteristic_dimension":"0.2 m"}
+drone.sensors.vlos {"characteristic_dimension":"0.5 m"}
+drone.sensors.vlos {"characteristic_dimension":"0.9 m"}
+drone.sensors.vlos {"characteristic_dimension":"2 m","aircraft_type":"fixed-wing"}
+drone.sensors.vlos {"characteristic_dimension":"0.35 m","farthest_distance":"120 m"}

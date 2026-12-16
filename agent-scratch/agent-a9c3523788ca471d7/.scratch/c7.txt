@@ -1,0 +1,9 @@
+indexing.h3.lat-lng-to-cell {"lat":0,"lon":0,"resolution":9}
+indexing.h3.lat-lng-to-cell {"lat":64,"lon":10,"resolution":9}
+indexing.h3.lat-lng-to-cell {"lat":-33.87,"lon":151.21,"resolution":9}
+indexing.h3.lat-lng-to-cell {"lat":40.446111,"lon":-79.982222,"resolution":8}
+indexing.h3.lat-lng-to-cell {"lat":40.446111,"lon":-79.982222,"resolution":5}
+indexing.convert.cross-index {"lat":40.6892,"lon":-74.0445,"target_size":"150 m"}
+indexing.convert.cross-index {"lat":40.446111,"lon":-79.982222,"target_size":"150 m"}
+indexing.h3.cell-info {"cell":"85080003fffffff"}
+indexing.h3.grid-disk {"cell":"892a8471487ffff","k":3}

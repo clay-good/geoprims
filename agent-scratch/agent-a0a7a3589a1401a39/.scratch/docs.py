@@ -1,0 +1,7 @@
+exec(open('.scratch/fixed.py').read().split("sub('core")[0])
+D = 'docs/derivations/'
+sub(D + 'aviation.weather.metar-decode.md', 'altimeter in inHg or hPa as reported.', 'altimeter in inHg or hPa as reported. An inHg altimeter setting is shown to hundredths, trailing zero kept (A2980 reads 29.80 inHg), as the setting is coded (FAA-H-8083-28B section 24.4.3.11).')
+sub(D + 'aviation.weather.fb-winds-decode.md', '''- DD from 51 to 86: subtract 50 from DD and add 100 kt to the speed.''', '''- DD from 51 to 86: subtract 50 from DD and add 100 kt to the speed.
+- A coded 199 kt (like 7799) means 199 kt or greater: forecasts of 200 kt and more are coded as 199 kt (FAA-H-8083-28B section 27.2.1.1.1). The row says "or greater", carries `speed_bound: "at-least"`, and the result has SPEED_AT_LEAST.''')
+sub(D + 'time.scale.utc-offset.md', 'The result gives the Zulu time, both timestamps, the zone abbreviation, and any change of date.', 'The result gives the answer in the direction asked (the Zulu time for local to UTC; the local clock time and zone for UTC to local), the Zulu time, both timestamps, the zone abbreviation, and any change of date.')
+sub(D + 'time.sun.events.md', 'and no-…-twilight-begin, no-…-twilight-end, or no-…-twilight for the twilights.', 'and no-…-twilight-begin, no-…-twilight-end, or no-…-twilight for the twilights. These codes stay in the result for machines; the page and the summary show them in plain words, like "None: the sun does not get low enough for civil twilight to begin".')

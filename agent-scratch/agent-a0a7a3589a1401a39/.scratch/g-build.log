@@ -1,0 +1,46 @@
+
+> build
+> npm run build:wasm && npm run build:catalog
+
+
+> build:wasm
+> node tools/wasm/build.mjs
+
+rustc: rustc 1.98.0 (88d9e12ae 2026-08-18)
+wasm-opt: wasm-opt version 132
+   Compiling gp-base v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-base)
+   Compiling gp-geo v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-geo)
+   Compiling gp-raster v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-raster)
+   Compiling gp-search v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-search)
+   Compiling gp-link v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-link)
+   Compiling gp-units v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-units)
+   Compiling gp-geometry v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-geometry)
+   Compiling gp-navigation v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-navigation)
+   Compiling gp-aviation v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-aviation)
+   Compiling gp-geodesy v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-geodesy)
+   Compiling gp-indexing v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-indexing)
+   Compiling gp-survey v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-survey)
+   Compiling gp-drone v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-drone)
+   Compiling gp-time v0.1.0 (/Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a0a7a3589a1401a39/core/crates/gp-time)
+    Finished `release` profile [optimized] target(s) in 5.62s
+┌─────────┬──────────────┬────────┬────────┬────────┐
+│ (index) │ module       │ bytes  │ brotli │ budget │
+├─────────┼──────────────┼────────┼────────┼────────┤
+│ 0       │ 'aviation'   │ 733798 │ 258781 │ 409600 │
+│ 1       │ 'drone'      │ 601282 │ 223062 │ 409600 │
+│ 2       │ 'geodesy'    │ 716442 │ 252673 │ 409600 │
+│ 3       │ 'geometry'   │ 546386 │ 205415 │ 409600 │
+│ 4       │ 'indexing'   │ 630479 │ 232710 │ 409600 │
+│ 5       │ 'link'       │ 244674 │ 105529 │ 409600 │
+│ 6       │ 'navigation' │ 578896 │ 210484 │ 409600 │
+│ 7       │ 'raster'     │ 328298 │ 135084 │ 409600 │
+│ 8       │ 'search'     │ 301995 │ 127916 │ 409600 │
+│ 9       │ 'survey'     │ 624997 │ 234076 │ 409600 │
+│ 10      │ 'time'       │ 622420 │ 206483 │ 409600 │
+│ 11      │ 'base'       │ 296862 │ 121242 │ 122880 │
+└─────────┴──────────────┴────────┴────────┴────────┘
+
+> build:catalog
+> node tools/codegen/catalog.mjs
+
+{"stable":{"operations":178,"endpoints":213},"experimental":{"operations":110,"endpoints":110},"all":{"operations":288,"endpoints":323}}

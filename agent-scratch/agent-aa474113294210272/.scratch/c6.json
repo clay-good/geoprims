@@ -1,0 +1,21 @@
+[
+ ["navigation.geodesic.inverse", {"lat1":40.6413,"lat2":51.47,"lon1":-73.7781,"lon2":-0.4543}, "JFK-LHR"],
+ ["navigation.geodesic.haversine", {"lat1":40.6413,"lat2":51.47,"lon1":-73.7781,"lon2":-0.4543}, "JFK-LHR"],
+ ["navigation.rhumb.inverse", {"lat1":40.6413,"lat2":51.47,"lon1":-73.7781,"lon2":-0.4543}, "JFK-LHR"],
+ ["navigation.geodesic.vincenty-inverse", {"lat1":40.6413,"lat2":51.47,"lon1":-73.7781,"lon2":-0.4543}, "JFK-LHR"],
+ ["navigation.geodesic.spherical-inverse", {"lat1":40.6413,"lat2":51.47,"lon1":-73.7781,"lon2":-0.4543}, "JFK-LHR"],
+ ["navigation.geodesic.haversine", {"lat1":33.9416,"lon1":-118.4085,"lat2":37.6213,"lon2":-122.379}, "LAX-SFO"],
+ ["navigation.geodesic.haversine", {"lat1":60.3172,"lon1":24.9633,"lat2":-33.9715,"lon2":18.6021}, "HEL-CPT"],
+ ["navigation.geodesic.haversine", {"lat1":1.3644,"lon1":103.9915,"lat2":-0.1292,"lon2":-78.3575}, "SIN-UIO"],
+ ["navigation.geodesic.haversine", {"lat1":-33.9461,"lon1":151.1772,"lat2":33.9416,"lon2":-118.4085}, "SYD-LAX"],
+ ["navigation.geodesic.haversine", {"lat1":0,"lon1":0,"lat2":0,"lon2":90}, "equator 90"],
+ ["navigation.geodesic.haversine", {"lat1":0,"lon1":0,"lat2":45,"lon2":0}, "meridian 0-45"],
+ ["navigation.geodesic.haversine", {"lat1":64.8378,"lon1":-147.7164,"lat2":71.2906,"lon2":-156.7886}, "FAI-BRW"],
+ ["navigation.geodesic.vincenty-inverse", {"lat1":0,"lon1":0,"lat2":0.5,"lon2":179.5}, "near antipodal"],
+ ["navigation.geodesic.inverse", {"lat1":0,"lon1":0,"lat2":0.5,"lon2":179.5}, "near antipodal"],
+ ["navigation.geodesic.vincenty-inverse", {"lat1":0,"lon1":0,"lat2":0.5,"lon2":179.7}, "near antipodal 179.7"],
+ ["navigation.rhumb.inverse", {"lat1":60.3172,"lon1":24.9633,"lat2":-33.9715,"lon2":18.6021}, "HEL-CPT rhumb"],
+ ["navigation.rhumb.inverse", {"lat1":-33.9461,"lon1":151.1772,"lat2":33.9416,"lon2":-118.4085}, "SYD-LAX rhumb"],
+ ["navigation.rhumb.inverse", {"lat1":61.1743,"lon1":-149.9962,"lat2":55.9726,"lon2":37.4146}, "ANC-SVO rhumb"],
+ ["navigation.geodesic.inverse", {"lat1":61.1743,"lon1":-149.9962,"lat2":55.9726,"lon2":37.4146}, "ANC-SVO"]
+]

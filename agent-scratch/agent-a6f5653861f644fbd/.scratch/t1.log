@@ -1,0 +1,85 @@
+✔ one page per catalog endpoint (37.241167ms)
+✔ every tool page carries the worked example answer in its HTML (18.8665ms)
+✔ generated endpoints canonicalize to their parent; experimental pages are noindex (3.809375ms)
+✔ no third-party scripts, styles, or fonts (43.183291ms)
+✔ ships the Wasm modules and the catalog at their contract routes (0.135541ms)
+✔ every tool page has one report button, the footer has one, and no bot-check script loads (15.28ms)
+✔ the known-issues page is published (0.097291ms)
+✔ structured data: only allowlisted JSON-LD types, valid, with < escaped (36.394125ms)
+✔ every tool page shows the answer its own example gives an agent (166.582166ms)
+✔ discovery files come from the build (0.635542ms)
+✔ sitemaps list only indexable, self-canonical pages (11.010208ms)
+✔ sources and methodology pages, and per-tool vector downloads (9.173042ms)
+✔ every aviation, drone, and navigation tool shows the safety notice in its header (8.887584ms)
+✔ any count the README states is the count the build has (0.22875ms)
+✔ every hub page for an operational domain carries the safety notice too (1.783583ms)
+✔ every aviation page dates the rules it relies on (3.238083ms)
+✔ the home page explains the product, then searches, then browses (0.563625ms)
+✔ the catalog page lists every operation once (1.602416ms)
+✔ the instrument panel shows real answers, before any script runs (0.649625ms)
+✔ a status output reads as a judgment with a mark and its source, not as another value (0.32375ms)
+✔ the answer card frames the answer against a rule of thumb where the tool has one (0.182875ms)
+✔ the site serves byte-identical Wasm modules, not a stale copy (4.0365ms)
+✔ the search works with JavaScript off (0.280041ms)
+✔ llms.txt and mcp.json agree with the catalog and the MCP surface, number for number (0.37175ms)
+✔ public claims match the build (451.151916ms)
+✔ an overclaim is caught and quoted (0.315625ms)
+✔ sign-off records are valid, and unreviewed domains say so on their pages (0.563959ms)
+✔ a sign-off is honored, then expires after 12 months (0.246042ms)
+✖ every built page has a title and description within the caps, unique, and plain (6.626ms)
+✔ the title cap drops the qualifier before shortening the name (0.382417ms)
+✔ capTitle holds a title a template composed itself (0.201958ms)
+✔ a description is cut at a sentence, then at a word (0.252458ms)
+✔ the lint rejects a page that promises more than the build can prove (0.28675ms)
+✔ the lint catches two pages sharing a title, and a head over the caps (0.135417ms)
+✔ every group lists each of its tools under exactly one task (6.953375ms)
+✔ every tool a hub names exists, including guide steps elsewhere (0.526917ms)
+✔ group index: /aviation/airspeed lists every airspeed tool with its summary and the IAS → CAS → EAS → TAS → Mach guide (0.201ms)
+✔ every domain and group hub carries a CollectionPage of exactly its tools, breadcrumbs, and working links (14.760084ms)
+✔ hub intros are a short paragraph of plain prose (0.485667ms)
+✔ at least 1 explainers are published (0.320708ms)
+✔ every explainer is a cited, dated Article with a live example (2.675667ms)
+✔ every explainer is linked from /learn/ and from each tool it names (4.957875ms)
+✔ every page has one page header with exactly one h1 (44.611334ms)
+✔ lists of more than eight tools have a filter; topic pages have jump chips (0.295625ms)
+✔ the filter matches every word, in any order and case (0.05275ms)
+✔ tools with an inverse link to it from the header, and related reasons read as words (0.171083ms)
+✔ unknown URLs get a not-found page with search and popular tools (0.080583ms)
+✔ home offers example questions that fill the search (0.129583ms)
+✔ the site header holds the mark and title, search, the night toggle, the sound control once audio is on, and nothing else (32.561417ms)
+✔ the footer carries the site links (33.9665ms)
+✔ no word runs straight into a link or emphasis (62.123667ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 50
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 525.253041
+
+✖ failing tests:
+
+test at test/head.test.mjs:32:1
+✖ every built page has a title and description within the caps, unique, and plain (6.626ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '/learn/true-vs-magnetic-north/index.html: description is 164 characters (at most 155)',
+  +   '/learn/true-vs-magnetic-north/index.html: the description says "best"'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///Users/user/Documents/development/public/geoprims/.claude/worktrees/agent-a6f5653861f644fbd/apps/web/test/head.test.mjs:34:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '/learn/true-vs-magnetic-north/index.html: description is 164 characters (at most 155)', '/learn/true-vs-magnetic-north/index.html: the description says "best"' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

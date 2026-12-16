@@ -1,0 +1,9 @@
+[
+ ["geodesy.height.convert", {"height":"500 m","lat":38.5,"lon":-98}, "Kansas"],
+ ["navigation.geodesic.inverse", {"lat1":40.446111,"lon1":-79.982221999,"lat2":40.446108545,"lon2":-79.982231602}, "wrong foot"],
+ ["navigation.geodesic.inverse", {"lat1":0,"lon1":0,"lat2":0.5,"lon2":179.7}, "antipodal 179.7 karney"],
+ ["navigation.geodesic.haversine", {"lat1":0,"lon1":0,"lat2":0.5,"lon2":179.7}, "antipodal 179.7 hav"],
+ ["geodesy.utm.forward", {"lat":40.446111,"lon":-78.0001}, "near zone edge"],
+ ["geodesy.grid-ref.mgrs-forward", {"lat":-33.8688,"lon":151.2093}, "Sydney mgrs"],
+ ["geodesy.spcs.zone-lookup", {"query":"Pennsylvania"}, "PA"]
+]

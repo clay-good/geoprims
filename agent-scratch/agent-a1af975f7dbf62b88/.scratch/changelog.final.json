@@ -1,0 +1,808 @@
+{
+  "note": "User-facing changes, newest first. kind is result-change (a published result moved: every superseded golden vector must be listed here), added, fixed, or changed. A result change beyond tolerance also bumps the tool version. Rendered at /changelog/ and checked by tools/trust/changelog.test.mjs.",
+  "entries": [
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "drone.photogrammetry.trigger"
+      ],
+      "vectors": [
+        "drone.photogrammetry.trigger v010"
+      ],
+      "summary": "The forest overlap preset (version 1.1.0) is now 85% front and 85% side. It used 85% front and 70% side, but Pix4D's page recommends at least 85% frontal and side overlap for forest and dense vegetation; 85/70 is its advice for snow and sand. With the preset, flight lines are now closer together: 22.5 m instead of 45 m for a 1-inch camera at 100 m. The superseded vector pinned the old line spacing."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
+        "drone.sensors.vlos"
+      ],
+      "vectors": [],
+      "summary": "Visual line of sight (version 1.2.0) now warns when the ground visibility is below 5 km, the least EASA's guidelines recommend. It gave no warning at 1 km or 0.3 km. Above 5 km it still counts only 5 km, but it now credits that cap to the LBA guidance EASA points to, and cites it; it wrongly called 5 km the most the EASA procedure assumes. No distance changes."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
+        "drone.power.battery-energy",
+        "drone.links.link-budget",
+        "drone.sensors.dataset-size",
+        "drone.sensors.lidar-plan",
+        "aviation.atmosphere.humidity",
+        "aviation.performance.specific-range",
+        "aviation.weather.taf-decode",
+        "geodesy.magnetic.declination",
+        "time.sun.events"
+      ],
+      "vectors": [],
+      "summary": "Plain-number results in a fixed unit now show that unit: the battery current reads 9.7 A where it read 9.7, and decibels, gigabytes, pulses per square meter, grams per kilogram, nautical miles per gallon, hours, nanoteslas, and minutes now carry their units too. The numbers themselves do not change. Each tool's patch version went up."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
+        "survey.curves.unequal-vertical-curve"
+      ],
+      "vectors": [],
+      "summary": "The unequal-tangent vertical curve's sentence said the curve passed, for example, \"96.25 ft under the PVI\", when 96.25 ft is the curve's elevation at the PVI station and the curve is 3.75 ft below the PVI. It now says \"At the PVI station it is at 96.25 ft, and the PVI is at 100 ft\". Version 1.0.1; no numbers change."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
+        "survey.cogo.angular-closure",
+        "survey.cogo.intersection",
+        "survey.cogo.least-squares-2d",
+        "survey.cogo.offset-shot",
+        "survey.cogo.resection",
+        "survey.cogo.station-offset",
+        "survey.curves.curve-layout",
+        "survey.curves.sight-distance",
+        "survey.curves.spiral",
+        "survey.curves.unequal-vertical-curve",
+        "survey.earthwork.borrow-pit",
+        "survey.earthwork.section-area",
+        "survey.earthwork.slope-stake",
+        "survey.earthwork.stockpile",
+        "survey.gnss.localization",
+        "survey.reduction.curvature-refraction",
+        "survey.reduction.inaccessible-height",
+        "survey.reduction.level-run",
+        "survey.reduction.slope",
+        "survey.reduction.stadia"
+      ],
+      "vectors": [],
+      "summary": "Survey tools cite Ghilani and Wolf's Elementary Surveying, 16th edition (2021), but their method notes said \"Ghilani & Wolf 2018\". The notes now give 2021, the edition cited. No results change."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
+        "drone.photogrammetry.image-count",
+        "drone.mission.survey-grid"
+      ],
+      "vectors": [],
+      "summary": "The worked example was titled a 600 m by 150 m field, but its corners are 602 m apart along the lines, which is why it gives 22 photos a line and 104 in all. The title now says 602 m by 150 m. No results change."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "drone.photogrammetry.image-count",
+        "drone.mission.survey-grid"
+      ],
+      "vectors": [
+        "drone.photogrammetry.image-count v001",
+        "drone.photogrammetry.image-count v002",
+        "drone.photogrammetry.image-count v003",
+        "drone.photogrammetry.image-count v004",
+        "drone.photogrammetry.image-count v005",
+        "drone.mission.survey-grid v001",
+        "drone.mission.survey-grid v002",
+        "drone.mission.survey-grid v003",
+        "drone.mission.survey-grid v004",
+        "drone.mission.survey-grid v005"
+      ],
+      "summary": "Image count and the survey grid (version 1.1.0) now count the way published flight planning does (Penn State GEOG 892): ⌈width / spacing⌉ + 1 lines with the outer lines on the edges, and ⌈length / photo spacing⌉ + 1 photos per line plus extra photos past each end, 2 by default (a new input; 0 leaves them out). Most areas gain a line. The Penn State block now gives its published 10 lines and 430 photos, where 1.0.0 gave 9 and 342. The superseded vectors pinned the old line counts."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "fixed",
+      "tools": [
+        "aviation.ifr.hold-entry"
+      ],
+      "vectors": [],
+      "summary": "A left-turn hold flown exactly on the reciprocal of the inbound course got the parallel entry, while the mirror-image right-turn hold got the teardrop. Both entries are acceptable on that line, and the tool still says so, but it now names the teardrop for either turn direction, so a left hold mirrors a right one exactly. Every other heading is unchanged. The worked-out steps now show an arrival along the inbound course as 0 degrees rather than 360. The page diagram also drew each sector label on the wrong side of the fix, as a heading instead of where you arrive from, and drew the pattern to the east of the fix whatever the inbound course; both now match the AIM figure. The tool is now version 1.1.0 and stable."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "changed",
+      "tools": [
+        "drone.power.endurance"
+      ],
+      "vectors": [],
+      "summary": "Drone flight time is stable. It reproduces the endurance step of Bauersfeld and Scaramuzza's DJI Mavic 3 example (IEEE Robotics and Automation Letters, 2022): 4.89 Ah at 4 × 3.7 V and 89.5 W is 2,909 s, and 4.88 Ah at 107.0 W is 2,429 s, both within the rounding of the printed capacity. The derating field's help now asks for a percent, like 15, where it used to suggest 0.85, which the tool would have read as 0.85%. The reserve's help now says it is a share of the usable energy, which is what the tool has always computed. Results are unchanged."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "drone.photogrammetry.terrain-overlap"
+      ],
+      "vectors": [
+        "drone.photogrammetry.terrain-overlap v001",
+        "drone.photogrammetry.terrain-overlap v003",
+        "drone.photogrammetry.terrain-overlap v004",
+        "drone.photogrammetry.terrain-overlap v005",
+        "drone.photogrammetry.terrain-overlap v007",
+        "drone.photogrammetry.terrain-overlap v010",
+        "drone.photogrammetry.terrain-overlap v011",
+        "drone.photogrammetry.terrain-overlap v012"
+      ],
+      "summary": "Promoting this tool to stable removed EXPERIMENTAL_TOOL from its warnings, which moved OVERLAP_BELOW_TARGET from index 1 to index 0 and broke eight vectors that pinned the index. Nothing computed changed. v001, v003, v004, v005, v007, v010, v011, and v012 are superseded by v015 to v022, which name the warning with the meta.warnings.*.code form."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "aviation.altimetry.pressure-altitude",
+        "aviation.altimetry.density-altitude",
+        "aviation.altimetry.q-codes",
+        "aviation.altimetry.flight-level"
+      ],
+      "vectors": [
+        "aviation.altimetry.pressure-altitude v001",
+        "aviation.altimetry.pressure-altitude v004",
+        "aviation.altimetry.pressure-altitude v005",
+        "aviation.altimetry.pressure-altitude v006",
+        "aviation.altimetry.pressure-altitude v007",
+        "aviation.altimetry.pressure-altitude v008",
+        "aviation.altimetry.pressure-altitude v009",
+        "aviation.altimetry.pressure-altitude v010",
+        "aviation.altimetry.pressure-altitude v011",
+        "aviation.altimetry.pressure-altitude v012",
+        "aviation.altimetry.pressure-altitude v013",
+        "aviation.altimetry.pressure-altitude v014",
+        "aviation.altimetry.pressure-altitude v015",
+        "aviation.altimetry.pressure-altitude v016",
+        "aviation.altimetry.pressure-altitude v018",
+        "aviation.altimetry.pressure-altitude v019",
+        "aviation.altimetry.density-altitude v001",
+        "aviation.altimetry.density-altitude v002",
+        "aviation.altimetry.density-altitude v004",
+        "aviation.altimetry.density-altitude v005",
+        "aviation.altimetry.density-altitude v006",
+        "aviation.altimetry.density-altitude v007",
+        "aviation.altimetry.density-altitude v008",
+        "aviation.altimetry.density-altitude v010",
+        "aviation.altimetry.density-altitude v011",
+        "aviation.altimetry.density-altitude v012",
+        "aviation.altimetry.density-altitude v013",
+        "aviation.altimetry.density-altitude v014",
+        "aviation.altimetry.density-altitude v015",
+        "aviation.altimetry.density-altitude v016",
+        "aviation.altimetry.density-altitude v017",
+        "aviation.altimetry.density-altitude v018",
+        "aviation.altimetry.density-altitude v019",
+        "aviation.altimetry.density-altitude v020",
+        "aviation.altimetry.q-codes v001",
+        "aviation.altimetry.q-codes v002",
+        "aviation.altimetry.q-codes v004",
+        "aviation.altimetry.q-codes v005",
+        "aviation.altimetry.q-codes v006",
+        "aviation.altimetry.q-codes v007",
+        "aviation.altimetry.flight-level v001",
+        "aviation.altimetry.flight-level v002",
+        "aviation.altimetry.flight-level v003",
+        "aviation.altimetry.flight-level v004",
+        "aviation.altimetry.flight-level v005",
+        "aviation.altimetry.flight-level v006"
+      ],
+      "summary": "Station pressure now comes from the altimeter-setting relation instead of a sea-level ratio shortcut. The worked example moved from 5,108 to 5,112 ft pressure altitude and 7,932 to 7,937 ft density altitude; at an 8,000 ft field with 28.20 inHg the old answer was 90 ft low."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "navigation.route.range-rings"
+      ],
+      "vectors": [
+        "navigation.route.range-rings v008"
+      ],
+      "summary": "Promoting this tool to stable removed EXPERIMENTAL_TOOL from its warnings, which moved POLE_ENCLOSED from index 1 to index 0 and broke v008, which pinned the index. Nothing computed changed. v008 is superseded by v018, which names the warning by its code with the meta.warnings.*.code form the runner supports, so no warning sorting above it can shift it again -- the same fix time.scale.gps-week v007 took."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "time.scale.gps-week"
+      ],
+      "vectors": [
+        "time.scale.gps-week v007"
+      ],
+      "summary": "Promoting this tool to stable removed EXPERIMENTAL_TOOL from its warnings, which moved LEAP_SECOND_TABLE_EXPIRED from index 1 to index 0 and broke v007, which pinned the index. Nothing computed changed. v007 is superseded by v025, which names the warning by its code with the meta.warnings.*.code form the runner supports, so no warning sorting above it can shift it again -- the same fix units.fuel.convert v001 took."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "units.fuel.convert",
+        "units.quantity.normalize"
+      ],
+      "vectors": [
+        "units.fuel.convert v001",
+        "units.quantity.normalize v002"
+      ],
+      "summary": "Promoting these two tools to stable removed EXPERIMENTAL_TOOL from their warnings, which moved NOMINAL_VALUE_USED and UNIT_ASSUMED from index 1 to index 0 and broke the two vectors that pinned the index. Nothing computed changed. v001 is superseded by v021 and v002 by v025, both naming the warning by its code with the meta.warnings.*.code form the runner supports, so no warning sorting above them can shift them again -- the same fix geometry.validity.make-valid v001 took for the same reason."
+    },
+    {
+      "date": "2026-09-23",
+      "kind": "result-change",
+      "tools": [
+        "geometry.validity.make-valid"
+      ],
+      "vectors": [
+        "geometry.validity.make-valid v001"
+      ],
+      "summary": "Promoting this tool to stable removed EXPERIMENTAL_TOOL from its warnings, which moved GEOMETRY_INVALID from index 1 to index 0 and broke v001, which pinned the index. Nothing computed changed. v001 is superseded by v022, which names the warning by its code with the meta.warnings.*.code form the runner supports, so no warning sorting above it can shift it again -- the same fix geometry.area.polygon v030 took for the same reason."
+    },
+    {
+      "date": "2026-09-22",
+      "kind": "result-change",
+      "tools": [
+        "geometry.area.polygon"
+      ],
+      "vectors": [
+        "geometry.area.polygon v030"
+      ],
+      "summary": "The planar-area vector now names the warning it expects by its code rather than by its place in the list, using the meta.warnings.*.code form the runner already supports. Nothing computed changed. v029 had pinned index 1 and broke when promotion removed EXPERIMENTAL_TOOL from the list; v030 pinned index 0, which would have broken again the next time a warning sorted above this one. v031 cannot be shifted by either."
+    },
+    {
+      "date": "2026-09-22",
+      "kind": "result-change",
+      "tools": [
+        "geometry.area.polygon"
+      ],
+      "vectors": [
+        "geometry.area.polygon v029"
+      ],
+      "summary": "Promotion to stable removed the EXPERIMENTAL_TOOL warning from the envelope, and the warnings are ordered by severity, so PLANAR_ON_GEOGRAPHIC moved from index 1 to index 0. The area, the perimeter, and every other value are unchanged; what moved is where the warning sits in the list. v029 is superseded by v030, which pins the same warning at its new index."
+    },
+    {
+      "date": "2026-09-22",
+      "kind": "result-change",
+      "tools": [
+        "indexing.convert.cross-index"
+      ],
+      "vectors": [
+        "indexing.convert.cross-index v001",
+        "indexing.convert.cross-index v002",
+        "indexing.convert.cross-index v003",
+        "indexing.convert.cross-index v004",
+        "indexing.convert.cross-index v005"
+      ],
+      "summary": "The cross-index tool now includes S2, which sits between Maidenhead and MGRS in its list, so the rows after it shift by one. The cell each system reports is unchanged; only the positions in the list moved, and the golden vectors that addressed rows by position were superseded."
+    },
+    {
+      "date": "2026-09-22",
+      "kind": "changed",
+      "tools": [
+        "navigation.geodesic.inverse",
+        "navigation.geodesic.direct"
+      ],
+      "vectors": [],
+      "summary": "Geodesic distance and destination now work on strongly flattened ellipsoids (|f| from 0.02 up to 0.5) by the exact method, where they used to refuse. On 480 geodesics at six flattenings they match GeographicLib's GeodesicExact to rounding. Results on WGS 84 and other catalog ellipsoids are unchanged."
+    },
+    {
+      "date": "2026-09-22",
+      "kind": "changed",
+      "tools": [
+        "survey.cogo.traverse-closure"
+      ],
+      "vectors": [],
+      "summary": "Traverse closure now offers the Crandall rule: it holds every measured bearing and puts the whole correction into the distances. Existing compass and transit results are unchanged."
+    },
+    {
+      "date": "2026-09-22",
+      "kind": "result-change",
+      "tools": [
+        "aviation.loading.fuel-plan"
+      ],
+      "vectors": [
+        "aviation.loading.fuel-plan v001"
+      ],
+      "summary": "The reserve basis now links 14 CFR 91.151 and 91.167 where eCFR files them, in subpart B; the first release pointed at subpart C, which does not hold them. The fuel figures are unchanged. Tool version 1.1.0."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "navigation.los.horizon"
+      ],
+      "vectors": [],
+      "summary": "Distance to the horizon is stable. Its rule-of-thumb figure reproduces all 126 heights of Bowditch's printed Distance of the Horizon table (NGA Pub. 9, Volume II, 2024 edition), in both the nautical and statute columns, to the tenth of a mile the table shows. One row is a misprint: the table gives 29.5 nautical miles at 640 feet where 1.17 times the square root of 640 is 29.6, and that row's own statute figure follows the rule. The tool gives 29.6, and a test pins the difference. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "navigation.route.time-speed-distance"
+      ],
+      "vectors": [],
+      "summary": "Time, speed, and distance is stable. It reproduces every one of the 4,800 cells of Bowditch's printed Speed, Time, and Distance table (NGA Pub. 9, Volume II, 2024 edition) to the tenth of a mile the table shows, with one exception: the table prints 6.8 nautical miles for 38 minutes at 10.5 knots, where the arithmetic gives 6.65 and every neighboring cell follows speed times time. The tool gives 6.65, and a test pins the difference. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [],
+      "vectors": [],
+      "summary": "The site has a simpler shell. The header now carries only the site title, a one-line description, and a light/dark control; Units, All tools, Agents, Settings, and Source moved to the footer. The display modes are down to two, paper and ink: sunlight, night, and high contrast are gone, and a saved choice of any of them now opens in its closest replacement. The home page explains what the site does, then offers one search field and the topic categories, and a new page at /tools/ lists every calculator by category."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "navigation.route.cross-track"
+      ],
+      "vectors": [],
+      "summary": "Cross-track distance is stable. Its spherical method reproduces the Aviation Formulary's LAX to JFK example (7.4512 nm off course, 99.588 nm along it) once the formulary's minute-of-arc radius is accounted for, and the ellipsoidal foot point matches a brute-force search along the geodesic within a millimeter. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "navigation.rhumb.inverse",
+        "navigation.rhumb.direct"
+      ],
+      "vectors": [],
+      "summary": "The rhumb-line tools are stable. They reproduce Bowditch's Mercator sailing examples (NGA Pub. 9, 2024 edition) to within its 1 minute = 1 nautical mile convention, and match GeographicLib's RhumbSolve within 0.4 \u00b5m on 2,000 pairs run through the tools, including nearly east-west, nearly meridional, and near-pole lines. The Bowditch citation is now the 2024 edition, verified at NGA. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "geodesy.grid-ref.gars-forward",
+        "geodesy.grid-ref.gars-inverse",
+        "geodesy.grid-ref.georef-forward",
+        "geodesy.grid-ref.georef-inverse",
+        "geodesy.grid-ref.maidenhead-forward",
+        "geodesy.grid-ref.maidenhead-inverse",
+        "geodesy.grid-ref.usng-forward",
+        "geodesy.grid-ref.usng-inverse"
+      ],
+      "vectors": [],
+      "summary": "The GARS, GEOREF, Maidenhead, and USNG tools are stable, both directions. They reproduce NGA's GARS band definitions, the Wikipedia GEOREF (NAS Patuxent River) and Maidenhead (W1AW) examples, and the FGDC USNG Washington Monument, and match GeographicLib, pygeodesy, an exact Maidenhead reference, and NGA GEOTRANS on thousands of points. Results are unchanged apart from the fix below."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "geodesy.grid-ref.maidenhead-forward"
+      ],
+      "vectors": [],
+      "summary": "A longitude or latitude typed on a Maidenhead grid line in decimal degrees (like 145.83333333333334 for 145\u00b050\u2032) could land in the cell on either side of the line, depending on floating-point rounding. It now always falls in the cell east or north of the line. The tool is now version 1.1.0."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "geodesy.frame.geodetic-to-ecef",
+        "geodesy.frame.ecef-to-geodetic",
+        "geodesy.frame.to-local",
+        "geodesy.frame.from-local"
+      ],
+      "vectors": [],
+      "summary": "The four frame conversions are stable: geodetic to ECEF and back, and to and from a local east-north-up frame. They reproduce the IOGP Guidance Note 7-2 worked examples and agree with GeographicLib's CartConvert within 15 nm on 1,000 ECEF points (poles to beyond geostationary orbit) and 500 local targets. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "indexing.geohash.decode",
+        "indexing.geohash.neighbors",
+        "indexing.plus-code.encode",
+        "indexing.plus-code.decode",
+        "indexing.plus-code.shorten",
+        "indexing.tile.ground-resolution",
+        "indexing.h3.resolution-chooser",
+        "indexing.h3.polygon-to-cells"
+      ],
+      "vectors": [],
+      "summary": "Every indexing tool is now stable. Geohash decode and neighbors match pygeohash on 1,000 and 500 cases; the Plus Code tools pass every row of the Open Location Code test data; tile ground resolution matches the Bing Maps table; the H3 resolution chooser matches H3's resolution table; and H3 polygon fill gives H3 C's own test counts (1,253 cells, 1,214 with a hole). Results are unchanged apart from the fix below."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "indexing.plus-code.shorten"
+      ],
+      "vectors": [],
+      "summary": "Shortening an 8-digit Plus Code next to its own center returned a bare \"+\", which is not a valid code. It now keeps the last pair (for example 8F+), so the short code always recovers. The tool is now version 1.1.0."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "indexing.h3.cell-info",
+        "indexing.h3.grid-ring",
+        "indexing.h3.grid-path",
+        "indexing.h3.parent",
+        "indexing.h3.children",
+        "indexing.h3.compact",
+        "indexing.h3.uncompact",
+        "indexing.h3.edges"
+      ],
+      "vectors": [],
+      "summary": "Eight more H3 tools are stable: the cell inspector, grid ring, grid path, parent, children, compact, uncompact, and edges. On 300 cells at every resolution, one in eight a pentagon, they match H3 C exactly, including every path H3 C refuses; cell areas agree to 2e-8 relative even at resolution 15. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "added",
+      "tools": [],
+      "vectors": [],
+      "summary": "Every tool page now explains its abbreviations under \"Terms on this page\": 92 plain-language definitions (METAR, GSD, HAE, PLSS, and more), each with its expansion and a cited source. A build gate stops any new label from using an undefined abbreviation. Two labels were reworded to plain language (motor and speed-controller efficiency; the station part of the daily file name)."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "drone.sensors.vlos"
+      ],
+      "vectors": [],
+      "summary": "VLOS guidance now takes ground visibility as at most 5 km, as EASA's procedure and the German LBA guidance assume, so VLOS never exceeds 1,500 m. Without a visibility it used only the aircraft's size, so a 10 m multirotor showed 3,290 m. It is now stable, matching the LBA's worked table, and cites EASA's guidelines at Issue 03 (17 July 2025). Tool version 1.1.0."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "survey.land.deed-plot"
+      ],
+      "vectors": [],
+      "summary": "The deed plotter now reports in the unit the calls use. It converted every call to US survey feet, so a deed in meters came back in US survey square feet, international feet were shifted by 2 parts per million, and each result carried the legacy-unit warning three times. Mixing US survey and international feet is now refused, as in the traverse tool. Tool version 1.1.0. It is now stable, matching the University of Memphis worked traverse (0.182 ft misclosure, 36,320 sq ft)."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "geodesy.parse.coordinates"
+      ],
+      "vectors": [],
+      "summary": "The coordinate reader had three defects, found by 1,500 independently written strings in ten notations and now fixed: spaced DMS with a one- or two-digit longitude (like 30 34 14.3 N 1 25 23.9 E) was misread as packed aviation notation, so 1\u00b025\u2032 became 125\u00b0; signed DMS with degree signs and no hemisphere letters crashed; and one-digit decimal degrees with a hemisphere letter could fail. Tool version 1.1.0. It is now stable."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "drone.power.battery-energy"
+      ],
+      "vectors": [],
+      "summary": "Battery energy (mAh to Wh) is now stable. It matches the FAA PackSafe worked example (12 V and 8 Ah is 96 Wh) and 19 vectors from a separate implementation. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "indexing.h3.polygon-to-cells"
+      ],
+      "vectors": [],
+      "summary": "Large H3 polygon fills run about four times faster on the web and in the MCP server (a 250,000-cell county-sized fill: 12.5 s to about 3 s), because the H3 code is now compiled for speed instead of size. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "aviation.weather.taf-decode"
+      ],
+      "vectors": [],
+      "summary": "The TAF decoder now reads the ICAO TX and TN maximum and minimum temperature groups (they were listed as not decoded) and flags a change group that falls outside the forecast's valid period instead of placing it silently (found in a live Geneva TAF). Tool version 1.2.0. It is now stable, agreeing with pytaf on 588 live TAFs and with the FAA Aviation Weather Handbook's example."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "result-change",
+      "tools": [
+        "aviation.weather.metar-decode",
+        "aviation.weather.taf-decode"
+      ],
+      "vectors": [
+        "aviation.weather.metar-decode v004"
+      ],
+      "summary": "Present weather now reads as the FAA Aviation Weather Handbook does, with intensity on the precipitation: +TSRA is \"thunderstorm with heavy rain\" (was \"heavy thunderstorm rain\"), +SHRA is \"heavy rain showers\", and VCSH is \"showers in the vicinity\". Tool versions 1.1.0. The METAR and winds-aloft decoders are now stable."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "aviation.weather.metar-decode",
+        "aviation.weather.fb-winds-decode"
+      ],
+      "vectors": [],
+      "summary": "A differential against python-metar on 612 live reports found three METAR defects, now fixed: cloud layers with /// (type not determined by an automated station) were dropped, BECMG and TEMPO trend groups were applied to the current observation (a forecast wind could replace the observed one), and 9999NDV visibility was not read. The winds-aloft decoder now accepts a whole pasted FB product and takes its levels from the FT header."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [],
+      "vectors": [],
+      "summary": "The Aviation Weather Handbook is now cited at its current edition, FAA-H-8083-28A (2024), which cancels and supersedes FAA-H-8083-28 (2022). Its altimetry, flight-category, METAR, and FB rules used here are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "aviation.performance.top-of-descent",
+        "aviation.performance.vdp"
+      ],
+      "vectors": [],
+      "summary": "Top of descent and the visual descent point are now stable. Both match the FAA Instrument Procedures Handbook examples (FL 310 to 6,000 ft is 75 NM by the 3-to-1 rule; 300 ft per NM on a three-degree path) and 18 to 19 vectors each from a separate implementation. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "result-change",
+      "tools": [
+        "survey.curves.circular-curve",
+        "survey.curves.vertical-curve",
+        "survey.cogo.area-by-coordinates"
+      ],
+      "vectors": [
+        "survey.cogo.area-by-coordinates v006"
+      ],
+      "summary": "The horizontal curve, vertical curve, and area by coordinates are now stable, so their results no longer carry the EXPERIMENTAL_TOOL warning; the legacy-unit warning on area moved to the first position. They match FM 5-233 (Army Construction Surveying), the Indiana Design Manual vertical-curve example, and Wikipedia's shoelace example. No numbers changed."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "survey.curves.circular-curve"
+      ],
+      "vectors": [],
+      "summary": "The circular curve now solves from any two elements in every case: external with middle ordinate failed (the formulas lost all precision near zero), and a tangent with a middle ordinate, which fit two different curves, could fail or pick one silently. It now returns the flatter curve and names the other with AMBIGUOUS_INPUT. A chord-definition degree of curve (degree_chord) is accepted as an input, as the survey spec requires."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "time.sun.aviation-nights",
+        "time.scale.utc-offset"
+      ],
+      "vectors": [],
+      "summary": "The four aviation nights and local time to Zulu are now stable. The nights match 491 regulatory windows built from US Naval Observatory times at 100 places; Zulu matches Python zoneinfo on 2,388 instants and the Python documentation's Los Angeles examples. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "time.scale.utc-offset",
+        "time.sun.events",
+        "time.sun.aviation-nights",
+        "time.sun.mapping-window"
+      ],
+      "vectors": [],
+      "summary": "Short and legacy tzdb zone names such as CET, EET, and EST5EDT are now accepted wherever a time zone is asked for; before, they were refused as malformed UTC offsets."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "time.sun.events"
+      ],
+      "vectors": [],
+      "summary": "Sunrise, sunset, and twilight is now stable, checked against 1,200 US Naval Observatory events at 300 places and dates (all within a minute, 94% to the same minute)."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "time.sun.events",
+        "time.sun.aviation-nights",
+        "time.sun.mapping-window"
+      ],
+      "vectors": [],
+      "summary": "Sun event times now use the NREL SPA geometric sun instead of the low-precision NOAA series, and each side of the day is decided on its own. A twilight that grazes its altitude is now placed correctly: at 67.19\u00b0S on February 1, 2026, evening civil twilight ends at 23:59 local (matching USNO) instead of never. Across 1,200 USNO events every time is within a minute; published vectors are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "aviation.loading.weight-balance"
+      ],
+      "vectors": [],
+      "summary": "Weight and balance is now stable. It matches three worked examples in the FAA Aircraft Weight and Balance Handbook (FAA-H-8083-1B): a weighed airplane, a loaded light twin inside its CG range, and a CG in percent of MAC. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "geodesy.grid-ref.mgrs-forward",
+        "geodesy.grid-ref.mgrs-inverse"
+      ],
+      "vectors": [],
+      "summary": "MGRS encode and decode are now stable. They match the Washington Monument example in the FGDC US National Grid standard and 2,000 references from NGA GEOTRANS; where GEOTRANS's own projection is 1.5 cm off near the poles and in Svalbard, PROJ confirms geoprims. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [],
+      "vectors": [],
+      "summary": "Stable tools no longer list the EXPERIMENTAL_TOOL warning in geoprims_describe and the catalog; they never emit it. The stable-promotion gate now checks this."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "result-change",
+      "tools": [
+        "survey.cogo.traverse-closure",
+        "survey.reduction.combined-factor"
+      ],
+      "vectors": [
+        "survey.cogo.traverse-closure v006",
+        "survey.reduction.combined-factor v006"
+      ],
+      "summary": "Traverse closure and the combined grid-to-ground factor are now stable, so their results no longer carry the EXPERIMENTAL_TOOL warning; the perfect-closure and elevation-as-ellipsoid-height warnings moved to the first position. Both match published worked examples (University of Memphis traverse notes and NOAA Manual NOS NGS 5) to every printed digit. No numbers changed."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "drone.photogrammetry.gsd",
+        "drone.photogrammetry.altitude-for-gsd"
+      ],
+      "vectors": [],
+      "summary": "Ground sampling distance and height for a target GSD are now stable. Both match a published worked example (a 1-inch camera at 120 m gives 3.13 cm per pixel) and 20 vectors each from a separate implementation. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "result-change",
+      "tools": [
+        "indexing.geohash.encode",
+        "indexing.tile.from-point",
+        "indexing.tile.bounds",
+        "indexing.h3.grid-disk",
+        "navigation.geodesic.haversine"
+      ],
+      "vectors": [
+        "indexing.tile.from-point v006",
+        "indexing.h3.grid-disk v007"
+      ],
+      "summary": "The geohash encoder, map tile for a point, tile bounds, H3 grid disk, and haversine distance are now stable, so their results no longer carry the EXPERIMENTAL_TOOL warning; the Web Mercator clamp and pentagon warnings moved to the first position. Each matches published worked examples (Wikipedia, the mercantile README, the Bing Maps Tile System, H3 C, and Rosetta Code) and agrees with a separately written library on 250 to 1,000 cases. No numbers changed."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "aviation.altimetry.pressure-altitude",
+        "aviation.altimetry.density-altitude",
+        "aviation.wind.runway-components",
+        "aviation.wind.heading-groundspeed"
+      ],
+      "vectors": [],
+      "summary": "Pressure altitude, density altitude, runway crosswind and headwind, and the wind triangle are now stable. Each matches the worked examples in the FAA Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C) and at least 20 vectors from a separate implementation. Results are unchanged."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "fixed",
+      "tools": [
+        "survey.curves.circular-curve"
+      ],
+      "vectors": [],
+      "summary": "An input so small that it rounds to zero in meters (like 5e-324 ft) is now refused as out of range for every tool, instead of being treated as zero; bounds fuzzing found it through the circular-curve tool. A non-positive curve element is now reported on the field that holds it."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "added",
+      "tools": [
+        "navigation.rhumb.inverse",
+        "navigation.rhumb.direct",
+        "navigation.route.cross-track",
+        "navigation.route.fly-by",
+        "navigation.route.time-speed-distance",
+        "navigation.route.cpa",
+        "navigation.route.legs",
+        "geometry.area.polygon"
+      ],
+      "vectors": [],
+      "summary": "New navigation tools: rhumb lines, cross-track and along-track distance, fly-by turn anticipation, time-speed-distance with arrival times, closest point of approach, and route legs with true and magnetic courses; and the first geometry tool, polygon area on the ellipsoid."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "changed",
+      "tools": [
+        "navigation.geodesic.inverse",
+        "navigation.geodesic.direct",
+        "geodesy.utm.forward",
+        "geodesy.utm.inverse",
+        "aviation.atmosphere.isa"
+      ],
+      "vectors": [],
+      "summary": "Five more tools passed the stable verification bar: geodesic distance and destination (checked against GeographicLib's GeodTest), UTM forward and inverse (checked against exact transverse Mercator values), and the standard atmosphere (checked against a separately written implementation)."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "result-change",
+      "tools": [
+        "geodesy.utm.forward"
+      ],
+      "vectors": [
+        "geodesy.utm.forward v009"
+      ],
+      "summary": "UTM forward is now stable, so its results no longer carry the EXPERIMENTAL_TOOL warning. The nonstandard-zone warning moved to the first position; no numbers changed."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "result-change",
+      "tools": [
+        "geodesy.spcs.spcs83-forward"
+      ],
+      "vectors": [],
+      "summary": "State plane convergence and scale factor in the Hotine oblique Mercator zone (Alaska zone 1) are now computed with Richardson-extrapolated differences. They moved by up to 0.0000001\u00b0, well inside the published tolerance, and now agree between the forward and inverse tools."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "result-change",
+      "tools": [
+        "time.sun.position"
+      ],
+      "vectors": [
+        "time.sun.position v028"
+      ],
+      "summary": "Sun position is now stable, so its results no longer carry the EXPERIMENTAL_TOOL warning. The UT1 warning moved to the first position; no numbers changed."
+    },
+    {
+      "date": "2026-09-19",
+      "kind": "added",
+      "tools": [],
+      "vectors": [],
+      "summary": "The site installs as an app and works offline after the first visit, has a command palette (press / or Ctrl+K), and ships a strict Content Security Policy."
+    },
+    {
+      "date": "2026-09-18",
+      "kind": "changed",
+      "tools": [
+        "geodesy.magnetic.declination",
+        "geodesy.spcs.spcs83-forward",
+        "geodesy.spcs.spcs83-inverse",
+        "geodesy.geoid.geoid-height",
+        "indexing.h3.lat-lng-to-cell",
+        "time.sun.position"
+      ],
+      "vectors": [],
+      "summary": "The first six tools passed the stable verification bar: a derivation, an independent worked example, invariant and differential tests, and at least 20 golden vectors each."
+    },
+    {
+      "date": "2026-09-18",
+      "kind": "result-change",
+      "tools": [
+        "time.scale.utc-offset",
+        "time.sun.events"
+      ],
+      "vectors": [
+        "time.scale.utc-offset v006",
+        "time.sun.events v007"
+      ],
+      "summary": "Named IANA time zones like America/Denver are supported, so inputs that returned UNSUPPORTED now resolve to local times."
+    },
+    {
+      "date": "2026-09-18",
+      "kind": "result-change",
+      "tools": [
+        "time.sun.position"
+      ],
+      "vectors": [
+        "time.sun.position v001",
+        "time.sun.position v002",
+        "time.sun.position v003",
+        "time.sun.position v004",
+        "time.sun.position v005",
+        "time.sun.position v006",
+        "time.sun.position v007"
+      ],
+      "summary": "Sun position uses the NREL Solar Position Algorithm (\u00b10.0003\u00b0) instead of the NOAA equations (about \u00b10.01\u00b0). Elevation and azimuth changed by up to a few hundredths of a degree."
+    },
+    {
+      "date": "2026-09-18",
+      "kind": "fixed",
+      "tools": [],
+      "vectors": [],
+      "summary": "Bounds fuzzing found 16 inputs that produced non-finite numbers, a trap, or a hang. Each now returns a clear error and is pinned as a regression test."
+    }
+  ]
+}

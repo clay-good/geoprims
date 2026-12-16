@@ -1,0 +1,26 @@
+fix(geodesy): say "below" for a negative geoid height; replace the underground drone example
+
+What was wrong:
+- geodesy.geoid.geoid-height and geodesy.height.convert rendered a negative
+  undulation as "The geoid is -28.074 m above the ellipsoid here." The same
+  template pattern made height.convert say "-152.461 m above the ground".
+- height.convert's second worked example, "A drone reporting 120 m above
+  the ellipsoid over 250 m terrain" (Sydney), puts the drone 152 m
+  underground with BELOW_TERRAIN. It demonstrated nothing a reader would do.
+
+Evidence: at 40, -105 the tool said "The geoid is -17.21 m above the
+ellipsoid here."; the drone example returned agl -152.461 m.
+
+Fix: both sentences now print the magnitude with "below" or "above"
+({abs(x)} {if x < 0}below{else}above{/if}), for the geoid and for the
+height above ground; the separate "Below the terrain given." clause is
+dropped because the ground clause now says it (BELOW_TERRAIN stays in
+meta.warnings). The example is replaced by a new id, drone-agl: 180 m
+above the ellipsoid over 40 m terrain, 157.539 m above sea level and
+117.539 m above the ground (N = 22.461 m). No vector used the old example,
+and the spec's BELOW_TERRAIN scenario tests are kept. New vectors
+geodesy.geoid.geoid-height v022 and geodesy.height.convert v027-v028 pin
+the sentences and fail on the old code. Both tools version 1.0.1;
+changelog entry "fixed".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

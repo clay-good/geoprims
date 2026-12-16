@@ -1,0 +1,5 @@
+[
+ ["geodesy.utm.zone", {"lat":78,"lon":22}, "34?"],
+ ["geodesy.utm.zone", {"lat":78,"lon":34}, "36?"],
+ ["geodesy.utm.zone", {"lat":78,"lon":42.5}, "38"]
+]

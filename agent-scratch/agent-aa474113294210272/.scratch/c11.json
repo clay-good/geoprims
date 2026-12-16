@@ -1,0 +1,5 @@
+[
+ ["geodesy.ellipsoid.parameters", {"ellipsoid":"wgs84"}, "wgs84"],
+ ["navigation.geodesic.haversine", {"lat1":40.6413,"lat2":51.47,"lon1":-73.7781,"lon2":-0.4543,"radius":"6378137 m"}, "JFK-LHR a"],
+ ["navigation.geodesic.haversine", {"lat1":0,"lon1":0,"lat2":0,"lon2":90,"radius":"6378137 m"}, "eq a"]
+]

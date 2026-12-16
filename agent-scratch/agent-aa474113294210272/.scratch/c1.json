@@ -1,0 +1,13 @@
+[
+ ["geodesy.geoid.geoid-height", {"lat":16.776,"lon":-3.009}, "Timbuktu"],
+ ["geodesy.geoid.geoid-height", {"lat":38.5,"lon":-98}, "Kansas"],
+ ["geodesy.geoid.geoid-height", {"lat":39.7392,"lon":-104.9903}, "Denver"],
+ ["geodesy.geoid.geoid-height", {"lat":5,"lon":78}, "Indian Ocean low"],
+ ["geodesy.geoid.geoid-height", {"lat":-5,"lon":145}, "New Guinea"],
+ ["geodesy.geoid.geoid-height", {"lat":40.6413,"lon":-73.7781}, "JFK"],
+ ["geodesy.geoid.geoid-height", {"lat":16.776,"lon":-3.009,"interpolation":"bilinear"}, "Timbuktu bilinear"],
+ ["geodesy.height.convert", {"height":"100 m","lat":16.776,"lon":-3.009}, "ex1"],
+ ["geodesy.height.convert", {"height":"71.292 m","lat":16.776,"lon":-3.009,"from":"orthometric"}, "back"],
+ ["geodesy.height.convert", {"height":"120 m","lat":-33.8688,"lon":151.2093,"terrain":"250 m"}, "ex2"],
+ ["geodesy.height.convert", {"height":"1600 m","lat":39.7392,"lon":-104.9903}, "Denver HAE"]
+]

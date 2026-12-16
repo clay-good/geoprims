@@ -1,0 +1,10 @@
+[
+ ["geodesy.datum.nad83", {"epoch":"2026.7","from":"WGS84(G2296)","height":500,"lat":38.5,"lon":-98,"to":"NAD83(2011)"}, "ex"],
+ ["geodesy.datum.nad83", {"epoch":"2010.0","from":"WGS84(G2296)","height":500,"lat":38.5,"lon":-98,"to":"NAD83(2011)"}, "2010"],
+ ["geodesy.datum.nad83", {"epoch":"2026.7","from":"WGS84(G2296)","height":0,"lat":37.77,"lon":-122.42,"to":"NAD83(2011)"}, "SF"],
+ ["geodesy.datum.nad83", {"epoch":"2026.7","from":"WGS84(G2296)","height":0,"lat":40.7128,"lon":-74.006,"to":"NAD83(2011)"}, "NYC"],
+ ["geodesy.datum.nadcon5", {"lat":39.224,"lon":-98.542}, "nadcon5 ex"],
+ ["geodesy.datum.plate-motion", {"from_epoch":"2010.0","height":500,"lat":38.5,"lon":-98,"plate":"NOAM","to_epoch":"2026.7"}, "pm ex"],
+ ["geodesy.datum.itrf", {"epoch":"2026.72","from":"ITRF2020","height":300,"lat":40.446111,"lon":-79.982222,"to":"ITRF2014"}, "itrf ex"],
+ ["geodesy.datum.legacy", {"datum":"ED50","lat":48.8566,"lon":2.3522}, "legacy ex"]
+]

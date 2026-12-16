@@ -1,0 +1,13 @@
+indexing.tile.from-point {"lat":40.446111,"lon":-79.982222,"zoom":12}
+indexing.tile.from-point {"lat":40.446111,"lon":-79.982222,"zoom":12,"tile_size":512}
+indexing.tile.from-point {"lat":86,"lon":0,"zoom":2}
+indexing.tile.bounds {"convention":"detect","tile":"12/1137/2551"}
+indexing.tile.bounds {"tile":"12/1137/1544"}
+indexing.tile.bounds {"tile":"0/0/0"}
+indexing.tile.cover {"east":-79.98,"north":40.45,"south":40.43,"west":-80.02,"zoom":14}
+indexing.tile.ground-resolution {"lat":40.446111,"zoom":12}
+indexing.tile.ground-resolution {"lat":0,"zoom":0}
+indexing.tile.ground-resolution {"lat":0,"zoom":12}
+indexing.tile.ground-resolution {"lat":60,"zoom":12}
+indexing.tile.ground-resolution {"lat":40.446111,"zoom":18}
+indexing.tile.family {"tile":"12/1137/1544"}

@@ -1,0 +1,8 @@
+indexing.tile.from-point {"lat":40.446111,"lon":-79.982222,"zoom":12,"tile_size":"512"}
+indexing.tile.ground-resolution {"lat":40.446111,"zoom":12,"tile_size":"512"}
+indexing.tile.ground-resolution {"lat":40.446111,"zoom":0}
+indexing.tile.ground-resolution {"lat":40.446111,"zoom":6}
+indexing.tile.ground-resolution {"lat":40.446111,"zoom":10}
+indexing.tile.ground-resolution {"lat":40.446111,"zoom":15}
+indexing.tile.ground-resolution {"lat":40.446111,"zoom":20}
+indexing.tile.cover {"east":-79.98,"north":40.45,"south":40.43,"west":-80.02,"zoom":16}

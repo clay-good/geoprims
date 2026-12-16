@@ -1,0 +1,14 @@
+[
+ ["geodesy.spcs.spcs83-forward", {"lat":40.446111,"lon":-79.982222,"zone":"3702"}, "ex"],
+ ["geodesy.spcs.spcs83-forward", {"lat":40.446111,"lon":-79.982222,"zone":"3702","unit":"m"}, "ex m"],
+ ["geodesy.spcs.spcs83-forward", {"lat":40.446111,"lon":-79.982222,"zone":"3702","unit":"ft"}, "ex ift"],
+ ["geodesy.spcs.spcs83-forward", {"lat":40.446111,"lon":-79.982222,"zone":"3702","unit":"ftUS"}, "ex ftUS"],
+ ["geodesy.spcs.spcs83-inverse", {"easting":"1347294.025 ftUS","northing":"413222.374 ftUS","zone":"3702"}, "inv"],
+ ["geodesy.spcs.spcs83-inverse", {"easting":"1347294.025 ft","northing":"413222.374 ft","zone":"3702"}, "inv wrong foot"],
+ ["geodesy.spcs.zone-lookup", {"query":"Colorado"}, "CO"],
+ ["geodesy.spcs.zone-lookup", {"lat":40.446111,"lon":-79.982222}, "Pitt point"],
+ ["geodesy.spcs.zone-lookup", {"query":"Alaska"}, "AK"],
+ ["geodesy.spcs.zone-lookup", {"query":"Florida"}, "FL"],
+ ["geodesy.spcs.zone-lookup", {"query":"New York"}, "NY"],
+ ["geodesy.spcs.zone-lookup", {"query":"Montana"}, "MT"]
+]

@@ -1,0 +1,16 @@
+indexing.geohash.encode {"lat":40.446111,"lon":-79.982222,"precision":9}
+indexing.geohash.encode {"lat":40.446111,"lon":-79.982222,"precision":1}
+indexing.geohash.encode {"lat":40.446111,"lon":-79.982222,"precision":3}
+indexing.geohash.encode {"lat":40.446111,"lon":-79.982222,"precision":5}
+indexing.geohash.encode {"lat":40.446111,"lon":-79.982222,"precision":6}
+indexing.geohash.encode {"lat":40.446111,"lon":-79.982222,"precision":7}
+indexing.geohash.encode {"lat":40.446111,"lon":-79.982222,"precision":8}
+indexing.geohash.encode {"lat":40.446111,"lon":-79.982222,"precision":12}
+indexing.geohash.decode {"geohash":"dppn5fyxx"}
+indexing.geohash.neighbors {"geohash":"dppn5fyxx"}
+indexing.geohash.encode {"lat":0.0001,"lon":0.0001,"precision":6}
+indexing.geohash.encode {"lat":-0.0001,"lon":-0.0001,"precision":6}
+indexing.geohash.encode {"lat":0.0001,"lon":-0.0001,"precision":6}
+indexing.geohash.neighbors {"geohash":"s00000"}
+indexing.geohash.encode {"lat":60,"lon":10,"precision":6}
+indexing.geohash.encode {"lat":0,"lon":10,"precision":6}

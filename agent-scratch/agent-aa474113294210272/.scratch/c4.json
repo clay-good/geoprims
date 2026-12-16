@@ -1,0 +1,8 @@
+[
+ ["geodesy.utm.zone", {"lat":78,"lon":10}, "Svalbard 10E"],
+ ["geodesy.utm.zone", {"lat":78,"lon":8}, "Svalbard 8E"],
+ ["geodesy.utm.zone", {"lat":55,"lon":5}, "North Sea 55,5"],
+ ["geodesy.utm.forward", {"lat":60,"lon":5}, "fwd Norway"],
+ ["geodesy.utm.forward", {"lat":0,"lon":-84}, "equator west edge"],
+ ["geodesy.spcs.zone-lookup", {}, "empty"]
+]

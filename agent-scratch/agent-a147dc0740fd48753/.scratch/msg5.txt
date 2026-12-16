@@ -1,0 +1,27 @@
+fix(geodesy): cite the NADCON 5.0 report (NOAA TR NOS NGS 63) for NADCON5
+
+What was wrong: geodesy.datum.nadcon5 cited "NADCON5: a new transformation
+tool ..., NOAA Technical Memorandum NOS NGS 84" and linked
+NOAA_TM_NOS_NGS_0084.pdf. That PDF is Dru Smith's "Biquadratic
+Interpolation" (NOAA TM NOS NGS 84, released 2020-09-02, revised
+2022-01-25), not the NADCON5 report. The sources-ledger row carried the
+same wrong edition.
+
+Evidence (checked 2026-09-23): NOAA_TM_NOS_NGS_0084.pdf on geodesy.noaa.gov
+opens with "NOAA Technical Memorandum NOS NGS 84 / Biquadratic
+Interpolation / Dru Smith / January 2022". NOAA_TR_NOS_NGS_0063.pdf
+(HTTP 200, application/pdf, 14.5 MB, last modified 2020-09-01) is "NADCON
+5.0: Geometric Transformation Tool for Points in the National Spatial
+Reference System", Smith and Bilich, NOAA Technical Report NOS NGS 63,
+2017, revised August 31, 2020.
+
+Fix: the tool genuinely uses the biquadratic interpolation TM 84
+documents (a port of NGS's qterp via PROJ gridshift), so it now cites
+both: TR 63 for NADCON 5.0 and its grids, and TM 84 for the interpolation.
+The nadcon5 ledger row now names TR 63 at its revised edition, and a new
+row, ngs-biquadratic, covers TM 84. The derivation note and the gp-geo
+module comment name both. Results are unchanged. Regression vector
+geodesy.datum.nadcon5 v036 pins both citations' editions and fails on the
+old code. Tool version 1.0.1; changelog entry "fixed".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

@@ -1,0 +1,839 @@
+No. 176
+
+Vol. xxm
+
+SURVEY REVIEW
+April, 1975
+
+Published by the
+
+Directorate of Overseas Surveys
+of the
+
+Ministry of Overseas Development
+Kingston Road. Tolworth, Surrey
+
+Annual Subscription £4- post free
+
+Single copies £ I post free
+
+Survey Revie\\ XXJl. 176, April 1975
+
+DIRECT AND INVERSE SOLUTIONS OF
+GEODESICS 0 THE ELLIPSOID WLTH APPLICATION
+OF ESTED EQUATIO S
+T. Vinccnty
+
+DMAAC Geodetic Survey Squadron,
+F. E. Warrell AFB, Wyoming 82001
+ABSTRACT
+This paper gives compact formulae for the direct and inverse solutions of geodesics of any
+length. Existing formulae bave been recast for efficient programming to conserve space and reduce
+execution time. The main feature of the new formulae is the use of nested equations for elliptic
+terms. Both solutions are iterative.
+
+I. r. TRODUCTION
+
+In selecting a formula for the solution of geodesics it is of primary importance
+to consider the length of the prograJn. that is the amount of core which jt will
+occupy in the computer along with trigonOlnetric and other required functions.
+It is advantageous to have on the computer system only one direct and one inverse
+subroutine, both of which should give complete accuracy over lines of any length,
+from a few centimetres to nearly 20 000 km.
+Experiments have shown that noniterative solutions, such as Bowring's inverse
+[2] for lines up to about 1500 km, Sodano's direct and inverse [5], or McCaw's
+direct as given by Rainsford [3], consume nl0re space than th.e iterative solutions
+described in tllis paper and that some may even be slower in execution.
+The reconlffi_ended direct and inverse solution
+inverse formula [3].
+
+were developed from Rainsford's
+
+The direct solution was obtained by reversing the inverse,
+
+using the approach of Rapp [4].
+
+Rainsford's terms in f4 have been omitted as
+
+negligibJe but the most significant terms in uB have been retained.
+
+Certain closed
+
+equations were taken from [5].
+The compactness of the recomnlended solutions is due to the usc of nested
+equations to com_pute elliptic terms and of only three trigonometric functions:
+sine, cosine, and arc tangent.
+storage
+
+esting reduces the number of operations involving
+
+and retrieval of intermediate results
+
+(particularly when programming
+
+in assembly language), reduces the length of the program and the time of execution,
+and Jninimizes the possibility of underflow.
+
+2. NOTATION
+
+a. b, tnajor and Ininor semiaxes of the ellipsoid.
+f, flattening
+
+=
+
+(a-b)/a.
+
+<1>, geodetic latitude, positive north of the equator.
+L, difference in longitude, positive east.
+s,
+
+length of the geodesic.
+
+all a2, azimuths of the geodesic, clockwise from north; a2
+produced.
+88
+
+III
+
+the djrection PI P2
+
+T. V,:-:CE:-"'TY
+
+�,
+
+az.imuth of the geodesic at the equator.
+
+II' = cos' a(a'-b')/b'.
+
+V, reduced latitude, defined by tan V
+
+=
+
+(I-f) tall </>.
+
+A, difference in longilude on an auxiliary sphere.
+a, angular distance P, P2� on the sphere.
+ai' angular distance on the sphere from the equator to Pl'
+
+am. angular distance on the sphere from the equator to the midpoint of the !.ine.
+3. DIRECT FORMULA
+
+A = I +
+
+B =
+
+tan a,
+
+=
+
+tan U,/cos a,.
+
+(I)
+
+sina
+
+=
+
+cos V, sina,.
+
+(2)
+
+u2
+
+16384
+u2
+
+1024
+
+{4096 + II' [ -768 +II' (320 - I 7511')]).
+.,
+
+.,
+
+{256+II'[-128+,r(74-4711-)]}.
+2am = 2a, +a.
+
+(3)
+
+(4)
+(5)
+
+I!.cr = B si n a{cos 2crm+tB [cos cr( - I +2 cos' 2crm)
+
+-liB cos 2crm( -3 +4 sin' u)(-3 +4 cos' 2um)]}.
+s
+
+cr=-+M.
+
+bA
+
+(6)
+(7)
+
+Eq. (5), (6), and (7) are iterated until there is a negligible change in cr. The fiISt
+approximation of a is the first term of (7).
+
+tan cjJ ,
+
+_
+
+sinU, cosa+cosUI sin a cos (X,
+
+(I
+
+_
+
+/)[sin' a +(sin V, sin cr-cos V1 cos cr cos "I)']t .
+
+sin a sin (XI
+tan t. = ----='-'-="'-'--cos UI cos a-sin U 1 sin a COSCiI
+e=
+
+� cos' "[4+/(4-3 cos' all.
+
+(8)
+
+(9)
+
+(10)
+
+L = ).- (1-e)/ sin a{cr+e sin cr[cos 2crm+e cos u(-I +2 cos' 2crm)]}· (J I)
+
+tan '" =
+
+sin Ci
+.
+.
+- Sill V I Sin a +COS V1 cos a COS ('j, J
+
+(12)
+
+If the terms in uS and B3 are omitted, Ila will give a maximum error of less than
+0·00005". Therefore the following simplified equations may be used for lesser
+accuracy:
+A = 1+
+
+/12
+
+256
+
+[64+11'( -12+511')].
+
+(3a)
+
+89
+
+4
+
+DIRECT AND INVERSE SOLUTIO:-'S OF GEODESICS O� TliE ELLIPSOID
+
+/;u
+
+=
+
+II'
+'
+B = ill [128+11'(-64+3711 )].
+
+(4a)
+
+B sin u[cos 2um+tB cosu(- I +2 cos' 2um)J.
+
+(6a)
+
+4. INVERSE FORMULA
+
+i. = L (first approximation).
+
+(13)
+
+sin'u= (cosV,sin).)'+(cosV, sinV,-sinV,cosV,cosi.)'.
+
+(14)
+
+cosu = sinV,sinV,+cosV,cosV,cos)..
+
+sin"
+
+(15)
+
+tall u= sinu/cosu.
+
+(16)
+
+cos V, cos U, sin )./sinu.
+
+( 17)
+
+=
+
+cos 2u",= cos u-2
+
+in V,sinV,/cos' rt.
+
+(18)
+
+i. is obtained by eqn. (10) and (II). This procedure is iterated starting with eqn. (14)
+until the change in 2 is negligible.
+s = bA(u-M),
+
+(19)
+
+where /;u comes fro111 eqn. (3), (4), and (6).
+tan a I =
+
+COSU2 sin ),
+---'=
+--=:...:.
+="--
+
+-- ­
+
+----
+
+casUI sinU2-sin V 1 casU2 cos),
+
+cosUI sin )
+,
+tan rt,= ----==-=-'-'=--=-----sin U, cos V, +cos U,sin U, cos).
+
+(20)
+
+(21)
+
+As in the direct solution, the simplified equations (3a), (4a), and (6a) may be used
+when a maximum error of less than I· 5 mm is acceptable.
+The inverse formula may give no solution over a line between two nearly
+antipodal points.
+
+This will occur when )., as computed by eqn. (II), is greater
+
+than 'It in absolute value.
+
+5. ACCURACI' CHECKS
+Elliptic terms have their maximum effect on angular and geodesic distances
+over north-south lines.
+
+Indcpendent checks 011 distances were obtained by using
+
+the direct formula to compute the latitudes of forepoints in azimuths of 0', and
+eqn. (I) and (2 ) of [7] (quoted from [1]) to compute meridional arcs corresponding
+to the same lines. The latitudes of standpoints were from 0° to 80° in increments
+of 10' and the distances were in multiples of 2 000 km up to 18 000 km, which gave
+81 test lines. The maximum disagreement was 0·01 mm.
+Rainsford's eqn. (II) gives coefficients Ao, A" A., and A6, to include terms in
+
+f', for computation of ().-L) by an equation corresponding to eqn. (II) of this
+paper.
+
+]f the latter equation is rewritten in conventional form, we obtain the
+
+following approximate coefficients:
+90
+
+)
+
+T. VI'lCEXTY
+
+Ao' = I-C.
+
+A' = C ( I- C) .
+
+(22)
+
+A; = C'(I- C)j2.
+A"
+
+=
+
+O.
+
+The maximum errors in (),- L) due to omission of terms in /3 in the A'
+coeflicients are then given by
+00 = (Ao' -Ao)! sin �rr.
+
+0, = (A,'-A,)! sin�.
+0, = (A;- A.l/ sin a.
+o. = (A"-A.)! sin a.
+
+1
+
+(23)
+
+These errors were computed for lines in equatorial azimuths of 2.50 to 87·5 ,
+in increments of 2·5°. do attained a maxinwm of +3 in the 6th decimal of a second.
+The maximum value of ()2 was - I in the 6th decimal. The remaining errors were
+at most in the 8th decimal.
+The values do and d2 are given in Table J; ()o was computed for a = 3·1 radians;
+O2 applies to lines over which sin a cos 2u",
+I.
+The recommended direct and reverse solutions duplicate each other perfectly
+if the values obtained from the previous computation are used without rounding.
+This was to be expected, since one formula was obtained by reversing the other.
+They were tested independenLly on five examples (a) to (e) given by Rainsford
+[3], using direct and inverse subroutines prepared in FORTRAN IV by this writer
+and the IBM 7094 (Model I) computer of DMAAC Geodetic Survey Squadron. The
+programs iterate until the change in a in the cUrect or;" in the inverse computation
+diminishes in absolute value to 10-12 radians or less. The first ex.ample is on the.:::
+Bessel Ellipsoid and the remaining ones are on the International. The parameters
+are
+a = 6377397· I 55 111, 1//= ,. = 299· 1528128
+Bessel:
+=
+
+lnternational: a = 6378388·000 m, 1//= r = 297.
+The results are listed in Table II. Columns A and B show Rainsford's published
+(1955) data. Column C gives the amounts (in tbe 5th decimal of a second) by which
+the results of the direct subroutine differed from those in column B when the
+inputs were those of column A. The last column 0 lists the differences in azimuths
+and distances (the latter in millimetres) from the published (1955) results when the
+inverse routine was lIsed with 4>1' �2' and L as dala from the published results.
+The disagreements shown in columns C and D can be explained. Rainsford
+states that in his example (c) there is a residual error in longitude of 3 in the fifth
+decimal and that in example (e) the disagreements in latitude and azimuth are 2 and
+I in the fifth decimal respectively. Distances obtained from the inverse solution
+and rounded offto the millimetre may be in error by lip to O·5 111m, which represents
+
+TABLE I-MAXIMUM ERRORS IN (�-L)·
+•
+
+10°
+
+200
+
+30°
+
+40°
+
+50°
+
+GO°
+
+8.
+Ii,
+
+0·4
+-0·1
+
+0·8
+-0·2
+
+1·4
+
+2·2
+
+-0·4
+
+-0·6
+
+2·9
+-0·9
+
+2·9
+-0·9
+
+70°
+1·9
+-0· 6
+
+80°
+0·6
+-0·2
+
+• In the sixth decimal of a second.
+91
+
+'"
+
+I)IRECT ANI'> INVl:RSE SOLUTIONS OF G€OOESICS ON THe I:.LLII'SCID
+
+TAULE II-Rt:sULTS Of SOLUTIONS
+
+A
+</>,
+
+Lint>
+
+x,
+
+B
+¢,
+L
+
+C
+o¢,
+oL
+
+s
+
+"
+
+OXl
+
+JX1
+(�j'
+-0,4
+
+-33 26' 00·00000'
+
+-I<?
+
+08·79960
+
+108 13 00·00000
+
++0'7
+
+-0'5
+
+14110526'170;11
+
+137 52 22·01454
+
+-1'2
+
+-0,4
+
+19 54·95.167
+
+26 07 42·83946
+
+55045' 00·0000'
+
+(a)
+
+96 36
+37
+
+(b)
+
+95 27 59·63089
+
+41 28 35'50729
+
+-0,7
+
+-0,2
+
++ 1·1
+
+-0,1
+-0'4
+
+05 58·96161
+
++0'5
+
+II·24862
+
+67 22 14· 77638
+
+-2,0
+
+15 44 23·74850
+
+117 47 28·31435
+
++ 2·9
+
+144
+
+4085966'70.1
+35 16
+
+(el
+
+D
+0"
+
+118
+
+-0,2
++0,]
+
+55 39·92147
+
++3'0
+
+-0'7
+
+00·00000
+
+-0 59 53'83076
+
+-0,2
+
+-102,9
+
+89 00 OO·onooo
+
+179 17 48'02997
+
+8084823·839
+I 00
+
+(d)
+
+19960000' 000
+
+I 00 00·00000
+4 59 59·99995
+
+(e)
+
+19780006·558
+
+0·000015" in the direction of the line.
+
+91 00 06'11733
+I 01 15·18952
+
++0·6
+
++ 102'6
+
+-0'.1
+
+-0,2
+
++2, 5
+
++0'4
+
+179 46
+
+17·84244
+
+-0,2
+
+-0'8
+
+174 59 59·88481
+
+-0'.1
+
++0·8
+
+Another source of discrepancy in azimuths
+
+is the lise in the inverse solution of rounded co-ordinates which were computed
+in the direct solution with more precision.
+
+This will now be investigated.
+
+After Rapp (41 and other sources we have 011 a sphere
+da,
+
+(sin aI/tan a) dU, - (sin ,,/sin a)dU, +(cos U, cos a, /sin (J)d)..
+
+=
+
+(24)
+
+We may w rite similarly
+da,
+
+(sin a, isin a) dU, - (sin a,ilan a) dU, + (cos V, cos , ,isin a) cU.
+
+=
+
+(25)
+
+We note that the displacement of the forepoint (in arc measure) in the d irect ion at
+right angle to the direction of the line is given by
+(26)
+which, when divided by si.n a, gives the corresponding change in Cl]. This cbange is
+precisely the same for a short line of angular length a as for a line ofsupplemcntary
+length a'
+rr-a. At aboul 10 000 km a small change in U, does nol affecl lhe
+=
+
+azimuth at the standpoint, as tan a becomes infinite.
+Errors in co mputed azimuths due to rounding of co-ordinates are large for
+s ho rt lines and decrease progressively up to about [0 000 kJTI. after which they
+Very large errors can be expected over lines between nearly
+start increasing.
+antipodal points. Conversely, the error in position of the forepoint due to an error
+in azimuth attains its maximum value of 0·3 111m per unil of the 5th decimal of a
+second at a distance of about 10 000 km. The assumptions dV
+
+=
+
+d<l> and dl.
+
+�
+
+dL
+
+are not quite correct but they give us an idea about the magnitudes of changes in
+azimuths due to changes in co-ordinates.
+The change in distance is given by the well-known equation
+ds
+
+=
+
+- M,
+
+cosO', d<l>, +M, cos�, d<l>, +N, cos <1>, sin" dL,
+
+(27)
+
+in which M and N denote radii of curvature in the meridian and in the prime
+vertical respectively. This equation applies to lines of any length. A mean radius of
+the Earth may be used instead of M and N for approximate results. See [6J, p. 55.
+The disagreement or 0·001" in azimuth over Rainsford's line (d) is justified
+92
+
+I. VINCLNTY
+TAUU· 111�OIANGf:S IN IN\ FRS'" R..sULTS J)Ul. TO CtIAj\;(i!:S IN CO-ORDINATES OF J Hf FORI:POINI
+LiuC'
+
+d".tl/d9z
+
+Ib)
+Ie)
+
+-0-60
+-58J-
+
+lei)
+(e)
+
+(/21 'd¢l
+
+(/21 'tIL
+
+-0-84
+- 1-47
+
+io)
+
+-1-90
+
+d'J.! IdL
+
+dS/(/(>2*
+
+d!) /elL"
+
+-0-78
+
++0-51
+
+-0-08
+
+-0-2J
+
++0-17
+
+-0-71
+-0-3]
+
+-1-18
+
+-O-IJ
+
+-0-14
+
++0- 25
+
++0-82
+
+-0-25
+
++0-07
+
+-0-18
+
++ 583-
+
+-10-]
+-21'8
+
++1-89
+
++ 10· 2
+
+-0-01
+
++0-]1
+
++21·8
+
+-0-31
+
++0-0]
+
+.. In min per 0·0000' ... .
+
+by the fact that this linc is very sensitive to a change in latitude.
+
+The errors in
+
+distances and azimuths due to errors in cpz and L are given in Table III. They were
+obtained from inverse cornpulations after changing the co-ordinates of the forepoints by small amounts.
+The direct and inverse subroutines, as now written. require I wo to four iterarions
+ill 1110st cases.
+
+Lincs connecting nearly antipodal points may need considerably
+
+morc repetitions in the inverse case. Rainsford's line (e) converged in the direct
+SOIUlioll after four iterations but it needed 18 iterations in the inverse so l ution.
+
+6. PROGRAMMING SUGGI:STIONS
+A useful FORTRAN IV function to evaluate arc tangent in double precision is
+OATAN 2(v, x) which accepts the numerator and the denominator as arguments
+
+and gives the result between
+
+-1[
+
+and + It.
+
+This function may be used with seven
+
+equations of the above formulae.
+Eqn. (I) and (18) become indeterminate over equatorial lines but this will not
+cause trouble, provided that division by 0 is excluded. In this case it is unimportant
+what values are computed by these equ ations . since B = C = O. so that !3.a, L, and
+i will be computed correctly_
+Nested equations are designed for programming from right to left.
+
+I dentic:.i1
+
+e�pressions, such as Ihose found in (8) and (12) or (14) and (20), should be compu ted once, stored, and used as needed.
+
+Trigonometric identities may be used to
+
+obtain c.os U and sin U from tan U and cosz a from sin Ct.
+If reverse azimuth is desired (i.e. the azimuth at P2 La P.) in stead or (X2, the
+signs oflhe numerators and denominators should be reversed in eqn . (12) and (21).
+
+ACKNOWLEDGMENTS
+
+The author is graterul to Mr. Hume F. Rainsford for scrupulous checking of
+equations
+
+and numerical data given here: to Professor Richard H.
+
+Rapp for
+
+providing several test examples; and to both ror helpful suggestions.
+
+Re/erel1ces
+I. Adams. O. S. Lalililde developlllellls COI/IIN·led with geodes)" al/d cartography. US Coast ilnd
+Geodetic Survey Special Publication No. 67,1949.
+
+2. Bowring, B. R. The furthcrextcnsion of the Gauss inverse problem, Survey Reviell". No. 151.1969.
+3. Raillsford, I-\, F. Long geodesics on the ellipsoid, BII/I. Giad., No. 37, 1955.
+4. Rapp. R. H. Geomelric geodt,sy 1I01es, The Ohio State Univ., 1969.
+S. Sodano. E. M. General non-ilerative solution of the inverse and direct geodetic problems, BIIII.
+Gear!.. No. 75. 1965.
+
+6. Tobey. W. M. Geodesy, Geodetic Surveyor Canada Publication No. II, 1928.
+
+7. Vincenty, T. The meridional distance problem for desk computers, SI/I"l'ey Reriel1", No. 161.
+1971.
+9.1
+
+

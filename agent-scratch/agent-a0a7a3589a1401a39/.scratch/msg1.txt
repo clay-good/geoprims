@@ -1,0 +1,38 @@
+fix(aviation): zero wind components, altimeter hundredths, and FB 199 kt
+
+What was wrong, with the evidence:
+- Runway wind components: runway 27 with the wind 360° at 10 kt said
+  "0 kt tailwind"; the headwind was -1.8e-15 kt of float noise, and the
+  sentence tested headwind < 0. A wind straight down the runway (090° on 27)
+  said "0 kt crosswind from the none".
+- Wind triangle: course 090°, wind 090° said "a wind correction of 0° to
+  the right".
+- METAR decoder: A2980 displayed "29.8 inHg". FAA-H-8083-28B 24.4.3.11 codes
+  the setting to hundredths (A2992 is 29.92 inHg). The Q-codes QNH output and
+  the pressure-altitude work shown had the same trim. The TAF decoder leaves
+  QNH...INS undecoded and the flight-level tool shows no setting, so neither
+  had it.
+- FB winds: 7799 decoded as "270° true at 199 kt". FAA-H-8083-28B 27.2.1.1.1:
+  200 kt or more is coded as 199 kt, and 7799 is "270° at 199 kt or greater".
+
+The fix:
+- Components under 1e-9 kt snap to exactly zero (matching the existing
+  "none" side threshold), and both sentences branch at the display rounding
+  (0.05): "no headwind or tailwind", "No crosswind", "with no wind correction".
+- A new display precision, Precision::Fixed(n), keeps trailing zeros in the
+  field's declared unit and reads like Decimals in any other unit, so Q1013
+  still shows 1,013 hPa. The manifest writes it as
+  {"decimals": n, "trailingZeros": true}. The METAR altimeter, the Q-codes QNH
+  outputs, and the QNH in the shown work use it.
+- A coded 199 kt now reads "199 kt or greater", the row carries
+  speed_bound "at-least", and the result gets a new SPEED_AT_LEAST warning
+  (registered in data/codes.json), which the sentence also states.
+
+No pinned vector changed. New regression vectors, each failing on the old
+code: runway-components v022-v023, heading-groundspeed v022, metar-decode
+v023 (v024 pins Q groups staying whole hPa), q-codes v016, fb-winds-decode
+v024. Versions: runway-components and heading-groundspeed 1.0.1,
+metar-decode and q-codes 1.1.1, fb-winds-decode 1.1.0. Changelog "fixed"
+entries added.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

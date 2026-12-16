@@ -1,0 +1,391 @@
+APPENDIX C | CURVES
+                                                     C
+                                            CURVES
+
+
+
+
+C-i |   MD T Su rve y Ma n u a l – APPEN D IX C
+The f ormulas f or computing the various curves used by MDT are presented in this appendix.
+
+
+
+
+Table of Contents
+
+APPENDIX C | Curves ................................................................................................................C-i
+   Circular Curve............................................................................................................................. C-1
+      General Formulas f or Arc Def inition.......................................................................................... C-2
+      Locating the P.C and P.T. ........................................................................................................ C-2
+   Simple Curve Computation by Def lection Angle ............................................................................ C-3
+   Spiral Curve Transitions .............................................................................................................. C-4
+      Spiral Curve Formulas ............................................................................................................. C-4
+      To Calculate Tangent Distances of a Simple Curve with Equal Spirals ........................................ C-4
+      To Calculate Tangent Distances of a Simple Curve with Unequal Spirals .................................... C-5
+      For Def lection Angles to Intermediate Points on Spiral ............................................................... C-5
+   Compound Curve Computations .................................................................................................. C-6
+   Three-Center Curves................................................................................................................... C-7
+      Curv e Formula ........................................................................................................................ C-7
+   Symmetrical Vertical Curves ........................................................................................................ C-8
+      Algebraic Calculations ............................................................................................................. C-8
+      Calculating High or Low Point on Curve .................................................................................... C-8
+   Unsymmetrical Vertical Curves .................................................................................................... C-9
+      Elevations of VPC and VPI....................................................................................................... C-9
+      For Elevation of Any Point “X” on the Vertical Curve .................................................................. C-9
+      Calculating High or Low Point on Curve ...................................................................................C-10
+
+
+
+
+C-ii |       MD T Su rve y Ma n u a l – APPEN D IX C
+                                          Circular Curve
+
+
+
+
+SYMBOL               DEFINITION                  SYMBOL                  DEFINITION
+  P.I.            Point of intersection            R              Radius of the circular curve
+ P.C.              Point of curvature              M                    Middle ordinate
+ P.T.              Point of tangency              L. C.   Long chord (Distance between P.C. and P.T.)
+   Δ     Deflection angle between the tangents     C               Midpoint of the long chord
+   T               Tangent distance                D                 Degree of curvature
+   E               External distance
+
+
+
+
+                                                           MD T Su rve y Ma n u a l – APPEN D IX C      |   C-1
+                                     General Formulas for Arc Definition
+                                     Δ
+                    •   T = R tan
+                                     2
+                              5729.578
+                    •   D =
+                                 R
+                                          Δ
+                    •   L. C. = 2 R sin
+                                          2
+                                     Δ                    Δ              Δ
+                    •   E = T tan or E = R exsec              or E = R sec − R
+                                     4                    2              2
+                                     Δ                        Δ
+                    •   M = E cos or M = R (1 − cos )
+                                     2                        2
+                                                100Δ
+                    •   Length of curve, L, =          when Δ and D are in minutes
+                                                  D
+
+                                              Locating the P.C and P.T.
+                    •   Station of P.C. = Station of P.I. – T
+                    •   Station of P.T. = Station of P.C + L
+
+
+
+
+C-2 |   MD T Su rve y Ma n u a l – APPEN D IX C
+Simple Curve Computation by Deflection Angle
+
+
+
+
+                                                                   TOTAL DEFLECTION
+
+
+
+
+                                                                          FULL STATION
+
+
+
+
+                                                                                      P.T.
+
+
+
+
+•   Get the P.C. and P.T. stations and the value of D in decimals of a degree, by
+    using the general f ormulas f or circular curves, f rom the plans, or computer run.
+•   The chord f or any arc length: 2 R sin (def lection angle).
+                                                                              D
+•   The def lection angles in degrees, f or f ull station arc length equals       .
+                                                                              2
+•   The def lection angle, in decimal degrees, f or any arc length: 0.005 D (arc
+    length).
+•   A running total of station-to-station def lections gives the total def lection angle
+    f rom the P.C.
+                                                                                      Δ
+•   Computation Check: The total def lection angle to the P.T. must equal .
+                                                                                      2
+
+
+
+
+                                                       MD T Su rve y Ma n u a l – APPEN D IX C   |   C-3
+                                            Spiral Curve Transitions
+
+
+
+
+          SYMBOL                          DEFINITION                SYMBOL                       DEFINITION
+             LS                          Length of spiral                X             Spiral coordinate (Abscissa)
+                        Degree of curvature of the circular curve
+              D                                                          Y             Spiral coordinate (Ordinate)
+
+                                                                                        Simple curve coordinate
+             TS                       Tangent distance                   Q
+                                                                                              (Abscissa)
+                                                                                        Simple curve coordinate
+              Δ         Deflection angle between the tangents            P
+                                                                                              (Ordinate)
+             ΔS                           Spiral angle                   Δ         Deflection angle of spiral curve
+             ΔC         Central angle between the S.C. and C.S.          K        Constant of increasing curvature
+             ES                       External distance                 T.S.                Tangent to spiral
+             CS                            Long chord                   S.C.                    Spiral to curve
+              U                           Long tangent                  C.S.                 Curve to spiral
+              V                           Short tangent                 S.T.                Spiral to tangent
+
+
+                                                     Spiral Curve Formulas
+                    •   ΔS =
+                               DL S
+                                                 •       D = KLS    •     ΔS =
+                                                                                 KLs2
+                               200                                               200
+
+              To Calculate Tangent Distances of a Simple Curve with Equal Spirals
+                                                 Δ                                                      Δ
+                    •   Ts = (R + P ) tan + Q                            •     Ts = (R + P ) exsec + P
+                                                 2                                                      2
+                                                     Δ                                      𝑃
+                    •   Ts = T + Q + P tan                               •     ES = E +         Δ
+                                                     2                                     cos
+                                                                                                2
+                               ( R+P)
+                    •   ES =         Δ   −R                              •     ΔC = Δ − 2ΔS
+                               cos
+                                     2
+
+
+
+
+C-4 |   MD T Su rve y Ma n u a l – APPEN D IX C
+   To Calculate Tangent Distances of a Simple Curve with Unequal
+                              Spirals
+                  ( R+P)2
+      •   TS1 =             − (R + P )1cotΔ + Q1
+                    sin Δ
+                  ( R+P)1
+      •   TS2 =             − (R + P )cotΔ
+                                      2    + Q2
+                   sin Δ
+
+          For Deflection Angles to Intermediate Points on Spiral
+A (in minutes) = 10 K S 2, where S = distance in stations to point. This value may have to
+be adjusted downward. Note that the one-tenth minutes of the tabulated def lection angles
+f orm a wave-like pattern (equivalent to the above f ormula) until they f all of f near the
+bottom of the table. Adjustments f or intermediate points may be interpolated.
+
+To set stakes with the instrument, set up at a point on the spiral to take advantage of the
+f act that the spiral is laid out on a system of coordinates. First, set the instrument plate at
+zero parallel to the tangent of the spiral. This is accomplished by sighting back on the
+T.S. with A f or the instrument set-up point on the plates, or by bringing the instrument
+tangent to the curve with Δ S f or the instrument set-up point on the plates. Then the
+dif f erence between coordinates of points to be set and the instrument is the def lection
+angle.
+
+
+                                                             y1 − y0
+                                 Deflection angle = tan −1
+                                                             x1 − x0
+
+
+
+
+                                                                MD T Su rve y Ma n u a l – APPEN D IX C   |   C-5
+                               Compound Curve Computations
+
+
+
+
+                    •   Given Δ, R1, R2, L1, L2                Δ = Δ1 + Δ2
+                                                                        Δ
+                    •   Distance to A f rom P.C.               R 2 tan 2
+                                                                        2
+                    •   Distance to B f rom P.T.               R1 tan
+                    •   Curve is laid out as two adjacent simple curves: one having a radius R2 with its
+                        P.I. at A and the other having a radius of R1 with its P.I. at B.
+
+
+
+
+C-6 |   MD T Su rve y Ma n u a l – APPEN D IX C
+                              Three-Center Curves
+
+
+
+
+                                         Curve Formula
+                                Δ
+      •   T1 = ( R 2 + p) tan
+                               2
+                     −1 R 1−R2−p
+      •   Δ1 = cos     [             ]
+                           R 1−R 2
+
+      •   T = T1 + (R1 − R 2 ) sin Δ1
+      •   T2 = T1 − R2 sin Δ1
+                R 2+p
+      •   E=             − R2
+               cos( Δ∕2)
+
+      •   𝑀 = R 2 − [ R 2 cos(Δ ∕ 2 − Δ1 )]
+      •   y = (R 2 + p) − R 2 cos Δ1
+
+
+Note: “p” is the offset location between the interior curve (extended) to a point where it
+becomes parallel with the tangent line.
+
+
+
+
+                                                            MD T Su rve y Ma n u a l – APPEN D IX C   |   C-7
+                                        Symmetrical Vertical Curves
+
+
+
+
+                        SYMBOL                                               DEFINITION
+                          m                                               Mid-ordinate, in feet
+                           Z                                        Any tangent offset, in feet
+                           L                              Horizontal length of vertical curve, in stations
+                           X             Horizontal distance from P.C. or P.T. to any ordinate Z, in stations
+                        G1 & G2               Rates of grade, expressed algebraically, as a percentage
+
+
+                                                          Algebraic Calculations
+              All expressions are to be calculated algebraically.
+                                                                                     L
+                    •    Elevation of P.I. = Elevation of P.C. + G 1
+                                                                                     2
+                                                                                              L
+                    •    Elevation of P.T. = Elevation of P.C. + (G 1 + G2)
+                                                                                              2
+                                ( G 2−G1) L       1 Elev.of P.C.+Elev.of P.T.
+                    •    m=                   =       (                            − Elev.of P. I. )
+                                    8             2                 2
+
+                    •    For of f set Z at distance X f rom P.C. or P.T.:
+                                          2
+                                     X                     X2 ( G2−G 1)
+                         Z = m (L ) or Z =
+                                     ⁄2                        2L
+
+                    •    For slope S of a line tangent to any point on the vertical curve at an X distance
+                         measure f rom the P.C.:
+                                              G1 − G2
+                         S = G1 − [X (                )]
+                                                 L
+
+                                     Calculating High or Low Point on Curve
+                                  LG
+                    •    xT =             Where X T equals the horizontal distance in stations, f rom the P.C.
+                                G 1−G 2
+                         to the high or low point on the curve.
+                                                                                                             1   LG21
+                    •    Elevation of high or low point on curve equals: Elevation of P.C. − (                          )
+                                                                                                             2 G 2−G 1
+
+
+
+C-8 |   MD T Su rve y Ma n u a l – APPEN D IX C
+                       Unsymmetrical Vertical Curves
+
+                                                                       VPI
+
+
+
+
+  VPC
+
+
+
+
+                                                     L
+
+
+
+
+            SYMBOL                                   DEFINITION
+                  M             Offset from the VPI to the curve (external distance), m
+                  Z                              Any tangent offset, m
+                  L                      Horizontal length of vertical curve, m
+                  L1                   Horizontal distance from VPC to VPI, m
+                  L2                    Horizontal distance from VPI to VPT, m
+                  X            Horizontal distance from VPC or VPT to any ordinate Z, m
+             G1 & G2               Rates of grade, expressed algebraically, percent
+
+Note: All expressions to be calculated algebraically. (Use algebraic signs of grade;
+grades in percent.)
+
+                                  Elevations of VPC and VPI
+                                                    L1
+        •     ELEV. of VPC = ELEV. VPI - G1(             )
+                                                   100
+                                                    L2
+        •     ELEV. of VPT = ELEV. VPI + G 2(             )
+                                                    100
+
+                  For Elevation of Any Point “X” on the Vertical Curve
+CURVE ELEV. = TAN.ELEV. + Z
+
+Where:
+
+Left of VPI (X1 measured from VPC)                            Right of VPI (X2 measured from VPT)
+                                       𝑋1                                                     𝑋2
+TAN.ELEV. = VPC ELEV.+ G2(                  )                 TAN.ELEV. = VPT ELEV.- G2(           )
+                                      100                                                    100
+             L2   G 2 − G1                                              L1 G 2 − G 1
+Z1 = x12 (      )(         )                                  Z2 = x22 ( ) (         )
+             L1    200L                                                 L2   200L
+
+
+
+
+                                                                       MD T Su rve y Ma n u a l – APPEN D IX C   |   C-9
+                                  Calculating High or Low Point on Curve
+             Note: Two answers will be determined by solving the equations below. Only one answer
+             is correct. The incorrect answer is where X T > L1 on the left side of the VPI or where X T >
+             L2 on the right side of the VPI.
+                 a.   Assume high or low point occurs lef t of VPI to determine the distance, X T, f rom
+                      VPC:
+                             L1    G1 L
+                      xT =      [         ]
+                             L2 (G1 − G2 )
+                      Note: Is X T > L1? If yes, this answer is incorrect, and the high or low point is on
+                      the right side of the VPI. (Go to step d. to solve for the high or low point
+                      elevation.) If no, then this answer is the correct answer. Proceed with steps b.
+                      and c. below.
+                 b. To determine high or low point stationing where X T < L1:
+                      STA HIGH OR LOW POINT = VPC STA. + X T
+                 c.   To determine high or low point elevation on vertical curve where X T < L1:
+                                                                L1      LG21
+                      ELEV HIGH OR LOW POINT = ELEV.VPC −          [             ]
+                                                                L 2 (G 2−G1) 200
+
+                 d. If XT > L1 f rom step a., the high or low point occurs right of the VPI. Determine the
+                    distance X T f rom the VPT:
+                             L2   G2 L
+                      xT =      [          ]
+                             L1 (G2 − G1 )
+                 e.   To determine high or low point stationing
+                      STA HIGH OR LOW POINT = VPT STA. - XT
+                 f.   To determine high or low point elevation on vertical curve:
+                                                               L2            LG21
+                      ELEV HIGH OR LOW POINT = ELEV.VPT −            [(              ]
+                                                               L1         G2−G 1) 200
+
+
+
+
+C-10 |   MD T Su rve y Ma n u a l – APPEN D IX C
+

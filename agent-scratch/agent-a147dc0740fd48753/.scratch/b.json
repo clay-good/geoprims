@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "result": {
+  "tile": "12/853/1550",
+  "x": 853,
+  "y": 1550,
+  "tms_y": 2545,
+  "quadkey": "023101012321",
+  "ground_resolution": {
+   "value": 14.638540191596851,
+   "unit": "m"
+  }
+ },
+ "summary": "The tile is 12/853/1550, quadkey 023101012321.",
+ "display": {
+  "tile": "12/853/1550",
+  "x": "853",
+  "y": "1550",
+  "tms_y": "2545",
+  "quadkey": "023101012321",
+  "ground_resolution": "14.64 m"
+ },
+ "meta": {
+  "tool": "indexing.tile.from-point",
+  "toolVersion": "1.0.0",
+  "coreVersion": "0.1.0",
+  "assets": [],
+  "model": "Spherical Web Mercator (EPSG:3857) tile grid",
+  "accuracy": "Exact tile; resolution on the Web Mercator sphere",
+  "warnings": [],
+  "references": [
+   {
+    "issuer": "OpenStreetMap Wiki",
+    "title": "Slippy map tilenames",
+    "edition": "Current wiki page",
+    "locator": "Lon./lat. to tile numbers, tile numbers to lon./lat., resolution and scale"
+   },
+   {
+    "issuer": "Microsoft",
+    "title": "Bing Maps Tile System",
+    "edition": "Online documentation",
+    "locator": "Tile coordinates and quadkeys; ground resolution = cos(lat) × 2π × 6,378,137 / (256 × 2^level)"
+   }
+  ]
+ }
+}

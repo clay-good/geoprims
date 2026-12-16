@@ -1,0 +1,10 @@
+[
+ ["navigation.geodesic.inverse", {"lat1":0,"lon1":0,"lat2":0,"lon2":1}, "1 deg lon equator"],
+ ["navigation.geodesic.inverse", {"lat1":60,"lon1":0,"lat2":60,"lon2":1}, "1 deg lon 60"],
+ ["geodesy.utm.forward", {"lat":0,"lon":-79.4}, "eq 1.6"],
+ ["geodesy.utm.forward", {"lat":0,"lon":-79.38}, "eq 1.62"],
+ ["geodesy.utm.forward", {"lat":0,"lon":-79.36}, "eq 1.64"],
+ ["geodesy.utm.forward", {"lat":40.446111,"lon":-78.9}, "40 2.1"],
+ ["geodesy.utm.forward", {"lat":40.446111,"lon":-78.88}, "40 2.12"],
+ ["geodesy.utm.forward", {"lat":40.446111,"lon":-78.86}, "40 2.14"]
+]

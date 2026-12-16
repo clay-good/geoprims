@@ -1,0 +1,30 @@
+fix(geodesy): show EPSG codes and decimal years without grouping; LEGACY_UNIT once
+
+What was wrong:
+- geodesy.spcs.spcs83-forward displayed the EPSG code as "32,129", and
+  geodesy.spcs.zone-lookup's table did the same, because the field used
+  grouped decimals. An identifier is not a quantity.
+- geodesy.magnetic.declination displayed the decimal year as "2,026.71".
+- spcs83-forward in US survey feet returned LEGACY_UNIT twice, once for
+  /easting and once for /northing. Ctx::emit pushed the warning for every
+  ftUS output; the units spec asks for the warning on the result.
+
+Evidence: Kentucky North in ftUS returned display.epsg "2,205" and two
+LEGACY_UNIT warnings; Pennsylvania South returned "32,129"; the magnetic
+model on 2026-09-17 returned decimal_year "2,026.71".
+
+Fix: EPSG (both tools) and decimal year now use Precision::Plain, the
+existing ungrouped precision for identifiers (GPS week, Julian date). A
+sweep of every tool's numeric outputs and every vector's summary and
+display found no other identifier with grouping that can reach 1,000
+(UTM/UPS zones, H3 resolutions and base cells, S2 levels and faces, day of
+year stay below it; GPS weeks, JD, years and tile x/y were already
+ungrouped). Ctx::emit now adds LEGACY_UNIT once per result, at the first
+ftUS output; this applies to every tool with several ftUS outputs.
+
+Regression: geodesy.spcs.spcs83-forward v026 pins display.epsg "32129";
+geodesy.magnetic.declination v029 pins "2026.71"; the Pennsylvania South
+test in tests/spcs.rs asserts exactly one LEGACY_UNIT. All fail on the old
+code. Tools version 1.0.1; changelog entry "fixed".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

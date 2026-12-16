@@ -1,0 +1,30 @@
+fix(navigation): keep significant digits in short distances
+
+What was wrong: navigation.geodesic.inverse showed a 0.859 m distance as
+"0.001 km". Distances in kilometers were displayed with a fixed three
+decimals (to the meter), so anything under about 100 m lost most or all of
+its digits. The same precision was shared by the other navigation tools
+that report distances in kilometers.
+
+Evidence: lat 40, lon -105 to lat 40.0000077364 gave distance
+0.000859008 km and the sentence "The shortest distance is 0.001 km".
+
+Fix: a new display precision, DecimalsMinSig(d, s): d decimals, but a
+small value keeps up to s significant digits, with at most s extra
+decimals, so rounding noise near zero still reads 0. The navigation
+distance precision is now DecimalsMinSig(3, 3): 5,554.909 km is unchanged,
+0.859 m reads 0.000859 km, and anything under a millimeter reads 0. It
+applies to the km distance outputs of the geodesic, spherical, rhumb,
+waypoint, range-ring, and route tools (closest-point's along/off-route
+distances and route length included). The rhumb line's extra distance is a
+difference, not a distance, and keeps fixed decimals. The manifest writes
+the new precision as {"decimals": 3, "minSignificant": 3}, and the web
+table formatter (rows.js) follows the same rule. Machine values are not
+changed; no pinned vector moved.
+
+Regression vectors navigation.geodesic.inverse v031 and
+navigation.rhumb.inverse v024 pin "0.000859 km" and fail on the old code;
+unit tests cover the display rule in Rust and in rows.js. The 14 tools are
+version 1.0.1; changelog entry "fixed".
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

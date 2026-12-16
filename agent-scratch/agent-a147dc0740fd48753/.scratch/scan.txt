@@ -1,0 +1,266 @@
+aviation.airspace.tfr-area | rings[].part | Part | 0 | {"decimals":0} | 
+aviation.airspeed.cas-to-tas | mach | Mach | TAS / speed of sound | {"decimals":4} | 
+aviation.airspeed.tas-to-cas | mach | Mach | TAS / speed of sound | {"decimals":4} | 
+aviation.altimetry.flight-level | lowest_usable_fl | Lowest usable flight level | In the US, from the 14 CFR 91.121(b) table | {"decimals":0} | 
+aviation.altimetry.flight-level | fl_of_altitude | Flight level of the altitude | Pressure altitude ÷ 100 | {"decimals":1} | 
+aviation.atmosphere.humidity | relative_humidity | Relative humidity | Percent: vapor pressure ÷ saturation vapor pressure | {"decimals":1} | 
+aviation.atmosphere.humidity | mixing_ratio | Mixing ratio | Grams of water vapor per kilogram of dry air | {"decimals":2} | 
+aviation.atmosphere.isa | theta | Temperature ratio θ | T / T0 | {"significant":6} | 
+aviation.atmosphere.isa | delta | Pressure ratio δ | p / p0 | {"significant":6} | 
+aviation.atmosphere.isa | sigma | Density ratio σ | ρ / ρ0 | {"significant":6} | 
+aviation.loading.fuel-plan | legs[].leg | Leg | In the order given | {"decimals":0} | 
+aviation.loading.table-interpolate | value | Answer | After every correction | {"significant":8} | 1,336.5
+aviation.loading.table-interpolate | table_value | From the table | Interpolated, before corrections | {"significant":8} | 1,485
+aviation.loading.table-interpolate | cells[].a | First variable | Of the cell | {"significant":8} | 
+aviation.loading.table-interpolate | cells[].b | Second variable | Of the cell | {"significant":8} | 
+aviation.loading.table-interpolate | cells[].c | Third variable | Of the cell | {"significant":8} | 
+aviation.loading.table-interpolate | cells[].value | Value | In the table | {"significant":8} | 
+aviation.loading.table-interpolate | cells[].weight | Weight | Its share of the answer | {"decimals":4} | 
+aviation.loading.table-interpolate | steps[].value | Value | After this step | {"significant":8} | 
+aviation.loading.weight-balance | total_moment | Takeoff moment | Sum of weight × arm, in the moment unit | {"decimals":1} | 189,680
+aviation.loading.weight-balance | cg_mac | Takeoff CG, % MAC | (CG − LEMAC) / MAC × 100 | {"decimals":1} | 
+aviation.loading.weight-balance | landing_cg_mac | Landing CG, % MAC | (CG − LEMAC) / MAC × 100 | {"decimals":1} | 
+aviation.performance.glide | rings[].part | Ring | 0 for the outline |  | 
+aviation.performance.specific-range | air_range | Air distance per gallon | TAS ÷ fuel flow, NM per US gallon | {"decimals":2} | 
+aviation.performance.specific-range | ground_range | Ground distance per gallon | Groundspeed ÷ fuel flow, NM per US gallon | {"decimals":2} | 
+aviation.performance.turn | load_factor | Load factor | 1 / cos φ | {"decimals":2} | 
+aviation.weather.metar-decode | not_decoded[].position | Position | Its place in the report, counting from 1 | {"decimals":0} | 
+aviation.weather.taf-decode | valid_hours | Valid for | Hours | {"decimals":0} | 
+aviation.weather.taf-decode | periods[].start_hour | Start | Hours after the forecast starts | {"decimals":1} | 
+aviation.weather.taf-decode | count | Periods | Number of periods | {"decimals":0} | 
+aviation.wind.best-runway | beyond_limits | Runways beyond your limits | How many runway ends exceed a limit you gave | {"decimals":0} | 
+drone.links.link-budget | fspl | Free-space path loss | 20 log d(km) + 20 log f(MHz) + 32.44 | {"decimals":1} | 
+drone.links.link-budget | rx_power | Received power | Transmit + gains − losses − path loss | {"decimals":1} | 
+drone.links.link-budget | fade_margin | Fade margin | Received power − sensitivity | {"decimals":1} | 
+drone.links.link-budget | eirp | EIRP | Transmit power + antenna gain − transmit-side loss | {"decimals":1} | 
+drone.mission.corridor | line_count | Lines | ⌈width / spacing⌉ | {"decimals":0} | 
+drone.mission.export | waypoint_count | Waypoints | Written to the file | {"decimals":0} | 
+drone.mission.facade | passes | Passes | Level passes up the wall | {"decimals":0} | 
+drone.mission.facade | photos_per_pass | Photos per pass | Along the wall | {"decimals":0} | 
+drone.mission.facade | photos | Photos | In all | {"decimals":0} | 
+drone.mission.geofence | outside_count | Waypoints outside | Past the geofence | {"decimals":0} | 
+drone.mission.geofence | warning_count | Waypoints in the warning zone | Past the warning fence, inside the geofence | {"decimals":0} | 
+drone.mission.geofence | flagged[].waypoint | Waypoint | Its number in the list, from 1 | {"decimals":0} | 
+drone.mission.geofence | fence[].part | Part | 0, 1, … when a fence is in pieces | {"decimals":0} | 
+drone.mission.geofence | fence[].ring | Ring | 0 for the outline, 1, 2, … for holes | {"decimals":0} | 
+drone.mission.survey-grid | lines | Flight lines | Number of lines | {"decimals":0} | 
+drone.mission.survey-grid | photos | Photos | One at each line end, no farther apart than the photo spacin | {"decimals":0} | 
+drone.mission.survey-grid | turns | Turns | Changes of direction | {"decimals":0} | 
+drone.mission.survey-grid | photo_points[].photo | Photo | Its number in flight order | {"decimals":0} | 
+drone.photogrammetry.image-count | photos | Photos | Every line’s photos, with the extras past each end | {"decimals":0} | 
+drone.photogrammetry.image-count | lines | Flight lines | Number of lines | {"decimals":0} | 
+drone.photogrammetry.motion-blur | blur | Motion blur | Pixels of smear during the exposure | {"significant":3} | 
+drone.photogrammetry.terrain-overlap | front_overlap_worst | Front overlap there | Percent; below zero means gaps between photos | {"decimals":1} | 
+drone.photogrammetry.terrain-overlap | side_overlap_worst | Side overlap there | Percent; below zero means gaps between lines | {"decimals":1} | 
+drone.power.battery-energy | current | Current (A) | Power / nominal voltage | {"decimals":1} | 
+drone.power.battery-energy | c_rate | C-rate | Current / capacity in Ah | {"decimals":2} | 
+drone.power.calibrate-hover | fm_eta | Figure of merit × efficiency | Ideal power / measured lift power; the defaults give 0.51 | {"decimals":3} | 
+drone.power.calibrate-hover | figure_of_merit | Figure of merit | At the entered or default efficiency | {"decimals":3} | 
+drone.power.endurance | derating_applied | Derating applied (%) | Cold or user derating | {"decimals":0} | 
+drone.power.endurance | peukert_factor | Peukert factor at hover | (rated power / hover power)^(k − 1); only when an exponent i | {"decimals":3} | 
+drone.power.hover-power | density_factor | Power factor vs sea level | √(ρ0/ρ) | {"decimals":3} | 
+drone.power.payload-impact | power_increase_percent | Power added (%) | Power added / power without | {"decimals":1} | 
+drone.sensors.dataset-size | ortho_gb | Orthomosaic, uncompressed | Area ÷ GSD² × bands × bits ÷ 8 | {"decimals":2} | 
+drone.sensors.dataset-size | ortho_low_gb | Orthomosaic at the least compression | Uncompressed ÷ the least ratio | {"decimals":2} | 
+drone.sensors.dataset-size | ortho_high_gb | Orthomosaic at the most compression | Uncompressed ÷ the most ratio | {"decimals":2} | 
+drone.sensors.dataset-size | raw_gb | Raw images | Images × size each | {"decimals":2} | 
+drone.sensors.dataset-size | las_gb | Point cloud as LAS | 375-byte header + points × record size | {"decimals":2} | 
+drone.sensors.dataset-size | laz_gb | Point cloud as LAZ | LAS ÷ the assumed ratio | {"decimals":2} | 
+drone.sensors.lidar-plan | pulse_density | Pulse density, one line | Pulse rate ÷ (speed × swath) | {"decimals":1} | 
+drone.sensors.lidar-plan | aggregate_density | Aggregate pulse density | Pulse rate ÷ (speed × line spacing), all lines together | {"decimals":1} | 
+drone.sensors.lidar-plan | point_density | Point density | Aggregate pulses × returns per pulse | {"decimals":1} | 
+geodesy.ellipsoid.parameters | flattening | Flattening f | (a − b)/a | {"significant":12} | 
+geodesy.ellipsoid.parameters | inverse_flattening | Inverse flattening 1/f | Absent for a sphere | {"significant":12} | 
+geodesy.ellipsoid.parameters | e2 | First eccentricity squared e² | f(2 − f) | {"significant":12} | 
+geodesy.ellipsoid.parameters | ep2 | Second eccentricity squared e′² | e²/(1 − e²) | {"significant":12} | 
+geodesy.ellipsoid.parameters | n | Third flattening n | (a − b)/(a + b) | {"significant":12} | 
+geodesy.frame.to-local | rotation[].x | X | ECEF X component | {"decimals":12} | 
+geodesy.frame.to-local | rotation[].y | Y | ECEF Y component | {"decimals":12} | 
+geodesy.frame.to-local | rotation[].z | Z | ECEF Z component | {"decimals":12} | 
+geodesy.magnetic.declination | horizontal_intensity | Horizontal intensity H (nT) | √(X² + Y²) | {"decimals":1} | 2,164.3
+geodesy.magnetic.declination | north | North component X (nT) | Toward true north | {"decimals":1} | 1,876
+geodesy.magnetic.declination | east | East component Y (nT) | Toward east | {"decimals":1} | -1,079.3
+geodesy.magnetic.declination | down | Down component Z (nT) | Toward the center of the Earth | {"decimals":1} | 55,623
+geodesy.magnetic.declination | total_intensity | Total intensity F (nT) | √(H² + Z²) | {"decimals":1} | 55,665.1
+geodesy.magnetic.declination | inclination_rate | Inclination rate (°/year) | Secular variation of I | {"decimals":2} | 
+geodesy.magnetic.declination | horizontal_rate | H rate (nT/year) | Secular variation of H | {"decimals":2} | 
+geodesy.magnetic.declination | north_rate | X rate (nT/year) | Secular variation of X | {"decimals":2} | 
+geodesy.magnetic.declination | east_rate | Y rate (nT/year) | Secular variation of Y | {"decimals":2} | 
+geodesy.magnetic.declination | down_rate | Z rate (nT/year) | Secular variation of Z | {"decimals":2} | 
+geodesy.magnetic.declination | total_rate | F rate (nT/year) | Secular variation of F | {"decimals":2} | 
+geodesy.magnetic.declination | decimal_year | Decimal year | The date the model was evaluated at | {"decimals":3} | 2,025
+geodesy.spcs.spcs83-forward | epsg | EPSG code | The meter version of the zone | {"decimals":0} | 32,129
+geodesy.spcs.spcs83-forward | scale_factor | Point scale factor | Grid distance / ellipsoid distance | {"decimals":8} | 
+geodesy.spcs.spcs83-inverse | scale_factor | Point scale factor | Grid distance / ellipsoid distance | {"decimals":8} | 
+geodesy.spcs.zone-lookup | zones[].epsg | EPSG | Meter version | {"decimals":0} | 
+geodesy.spcs.zone-lookup | count | Count | Number of zones | {"decimals":0} | 
+geodesy.ups.forward | zone | Zone | UTM zone number | {"decimals":0} | 
+geodesy.ups.forward | scale | Point scale factor | Grid distance over ellipsoid distance here | {"decimals":9} | 
+geodesy.utm.forward | zone | Zone | UTM zone number | {"decimals":0} | 
+geodesy.utm.forward | scale | Point scale factor | Grid distance over ellipsoid distance here | {"decimals":9} | 
+geodesy.utm.inverse | scale | Point scale factor | Grid distance over ellipsoid distance here | {"decimals":9} | 
+geodesy.utm.zone | zone | Zone | UTM zone number, or 0 for UPS | {"decimals":0} | 
+geometry.area.polygon | holes | Holes | Rings subtracted from the outline | {"decimals":0} | 
+geometry.buffer.geodesic | parts | Parts | Separate pieces; 0 when the buffer collapsed | {"decimals":0} | 
+geometry.buffer.geodesic | vertex_count | Vertices | In the boundary | {"decimals":0} | 
+geometry.buffer.geodesic | boundary[].part | Part | 0, 1, … when the buffer is in pieces | {"decimals":0} | 
+geometry.buffer.geodesic | boundary[].ring | Ring | 0 for a part's outline, 1, 2, … for its holes | {"decimals":0} | 
+geometry.distance.tracks | frechet_a | Tightest at first-track point | From 1 | {"decimals":0} | 
+geometry.distance.tracks | frechet_b | and second-track point | From 1 | {"decimals":0} | 
+geometry.mesh.delaunay | triangle_count | Triangles | How many | {"decimals":0} | 
+geometry.mesh.delaunay | triangles[].a | First | Point number | {"decimals":0} | 
+geometry.mesh.delaunay | triangles[].b | Second | Point number | {"decimals":0} | 
+geometry.mesh.delaunay | triangles[].c | Third | Point number | {"decimals":0} | 
+geometry.mesh.voronoi | cell_count | Cells | One per point | {"decimals":0} | 
+geometry.mesh.voronoi | cells[].point | Point | Whose cell | {"decimals":0} | 
+geometry.overlay.boolean | parts | Parts | Separate polygons in the result; 0 when it is empty | {"decimals":0} | 
+geometry.overlay.boolean | result[].part | Part | 0, 1, … for separate polygons | {"decimals":0} | 
+geometry.overlay.boolean | result[].ring | Ring | 0 for a part's outline, 1, 2, … for its holes | {"decimals":0} | 
+geometry.predicate.point-in-polygon | inside_count | Points inside | By the winding rule, or on the boundary | {"decimals":0} | 
+geometry.predicate.point-in-polygon | results[].point | Point | Its number in the list, from 1 | {"decimals":0} | 
+geometry.predicate.point-in-polygon | results[].winding | Winding number | Times the outline wraps the point, signed; not meaningful on | {"decimals":0} | 
+geometry.shape.densify | vertices_out | Vertices now | After densifying | {"decimals":0} | 
+geometry.shape.densify | vertices_in | Vertices given | Before densifying | {"decimals":0} | 
+geometry.shape.enclosing | hull_count | Hull corners | Points on the convex hull | {"decimals":0} | 
+geometry.shape.enclosing | outlines[].part | Part | 0 hull, 1 rectangle, 2 circle | {"decimals":0} | 
+geometry.simplify.rdp | vertices_out | Vertices kept | After simplification | {"decimals":0} | 
+geometry.simplify.rdp | vertices_in | Vertices given | Before simplification | {"decimals":0} | 
+geometry.simplify.rdp | restored | Vertices put back | To keep edges from crossing | {"decimals":0} | 
+geometry.simplify.visvalingam | vertices_out | Vertices kept | After simplification | {"decimals":0} | 
+geometry.simplify.visvalingam | vertices_in | Vertices given | Before simplification | {"decimals":0} | 
+geometry.simplify.visvalingam | restored | Vertices put back | To keep edges from crossing | {"decimals":0} | 
+geometry.validity.make-valid | problem_count | Problems | Found, not counting orientation notes | {"decimals":0} | 
+geometry.validity.make-valid | problems[].ring | Ring | 0 for the outline, 1, 2, … for holes | {"decimals":0} | 
+geometry.validity.make-valid | problems[].corner | Corner or edge | From 1; edge n runs from corner n to the next | {"decimals":0} | 
+geometry.validity.make-valid | parts | Repaired parts | Separate polygons after repair | {"decimals":0} | 
+geometry.validity.make-valid | repaired[].part | Part | 0, 1, … for separate polygons | {"decimals":0} | 
+geometry.validity.make-valid | repaired[].ring | Ring | 0 for a part's outline, 1, 2, … for its holes | {"decimals":0} | 
+indexing.geohash.cover | count | Geohashes | How many | {"decimals":0,"grouping":false} | 
+indexing.h3.cell-info | resolution | Resolution | 0 to 15 | {"decimals":0} | 
+indexing.h3.cell-info | base_cell | Base cell | 0 to 121 | {"decimals":0} | 
+indexing.h3.cell-to-local-ij | i | I | Along the first grid axis | {"decimals":0} | 
+indexing.h3.cell-to-local-ij | j | J | Along the second grid axis | {"decimals":0} | 2,470
+indexing.h3.cells-to-polygon | polygon_count | Pieces | Separate polygons in the outline | {"decimals":0} | 
+indexing.h3.cells-to-polygon | hole_count | Holes | Holes across every piece | {"decimals":0} | 
+indexing.h3.cells-to-polygon | point_count | Points | Points over every ring | {"decimals":0} | 
+indexing.h3.cells-to-polygon | rings[].part | Part | 0, 1, … when the set is in separate pieces | {"decimals":0} | 
+indexing.h3.cells-to-polygon | rings[].ring | Ring | 0 for the outer ring of a part, 1, 2, … for its holes | {"decimals":0} | 
+indexing.h3.children | count | Children | Number of children at that resolution | {"decimals":0} | 
+indexing.h3.compact | count | Cells after | Compacted count | {"decimals":0} | 
+indexing.h3.edges | edge_count | Edges | 6, or 5 for a pentagon | {"decimals":0} | 
+indexing.h3.grid-disk | count | Cells | Number of cells | {"decimals":0} | 
+indexing.h3.grid-path | distance | Grid distance | Steps between the cells | {"decimals":0} | 
+indexing.h3.grid-ring | count | Cells | Number of cells | {"decimals":0} | 
+indexing.h3.parent | child_position | Child position | Index among the parent's children | {"decimals":0} | 
+indexing.h3.polygon-to-cells | count | Cells | Number of cells | {"decimals":0} | 
+indexing.h3.polygon-to-cells | estimate | Estimate | Bounding-box estimate made before filling | {"decimals":0} | 
+indexing.h3.polygon-to-cells | compacted_count | Compacted cells | After compaction | {"decimals":0} | 
+indexing.h3.resolution-chooser | resolution | Recommended resolution | Closest average size (log scale) | {"decimals":0} | 
+indexing.h3.resolution-chooser | coarser | Next coarser | One resolution up | {"decimals":0} | 
+indexing.h3.resolution-chooser | table[].resolution | Resolution | 0 to 15 | {"decimals":0} | 
+indexing.h3.resolution-chooser | table[].cells | Cells on Earth | Including 12 pentagons | {"decimals":0} | 
+indexing.h3.uncompact | count | Cells after | Expanded count | {"decimals":0} | 
+indexing.s2.cell-info | level | Level | 0 (a face) to 30 (about a centimeter) | {"decimals":0} | 
+indexing.s2.cell-info | face | Face | Which of the six cube faces, 0 to 5 | {"decimals":0} | 
+indexing.s2.covering | count | Cells | How many the covering has | {"decimals":0} | 
+indexing.s2.covering | cells[].level | Level | 0 to 30 | {"decimals":0} | 
+indexing.s2.covering | finest_level | Finest level | The deepest cell used | {"decimals":0} | 
+indexing.s2.covering | coarsest_level | Coarsest level | The shallowest cell used | {"decimals":0} | 
+indexing.s2.lat-lng-to-cell | level | Level | 0 (a face) to 30 (about a centimeter) | {"decimals":0} | 
+indexing.s2.lat-lng-to-cell | face | Face | Which of the six cube faces, 0 to 5 | {"decimals":0} | 
+indexing.s2.neighbors | level | Level | 0 (a face) to 30 (about a centimeter) | {"decimals":0} | 
+indexing.s2.neighbors | across_a_face_edge | On another face | How many of the four lie on a different cube face | {"decimals":0} | 
+indexing.tile.cover | count | Tiles | How many | {"decimals":0,"grouping":false} | 
+indexing.tile.from-point | x | x | Column from the west | {"decimals":0,"grouping":false} | 
+indexing.tile.from-point | y | y (XYZ) | Row from the north | {"decimals":0,"grouping":false} | 
+indexing.tile.from-point | tms_y | y (TMS) | Row from the south: 2^z − 1 − y | {"decimals":0,"grouping":false} | 
+indexing.tile.ground-resolution | scale | Scale at 96 dpi | Map scale denominator (1 : N) on a 96 dpi screen | {"significant":4} | 109,900
+navigation.geodesic.haversine | difference_percent | Difference (percent) | Relative to the ellipsoidal distance | {"decimals":2} | 
+navigation.geodesic.inverse | scale12 | Geodesic scale M12 | Dimensionless | {"significant":10} | 
+navigation.geodesic.inverse | scale21 | Geodesic scale M21 | Dimensionless | {"significant":10} | 
+navigation.geodesic.waypoints | count | Points | Including both ends for intervals and spacing | {"decimals":0} | 
+navigation.geodesic.waypoints | points[].n | Point | 1 is the start | {"decimals":0} | 
+navigation.rhumb.inverse | extra_percent | Extra over the geodesic (%) | Rhumb minus geodesic, as a share of the geodesic | {"decimals":2} | 
+navigation.route.closest-point | leg | Leg | 1 is the first leg | {"decimals":0} | 
+navigation.route.legs | legs_count | Legs | Number of legs | {"decimals":0} | 
+navigation.route.range-rings | ring_count | Rings | One per radius | {"decimals":0} | 
+navigation.route.range-rings | rings[].part | Ring | 0 for the first radius, 1 for the next, … | {"decimals":0} | 
+navigation.vector.operations | magnitude | Resultant magnitude | |Σ vectors| | {"decimals":6} | 
+navigation.vector.operations | x | Resultant x | Σ x | {"decimals":6} | 
+navigation.vector.operations | y | Resultant y | Σ y | {"decimals":6} | 
+navigation.vector.operations | z | Resultant z | Σ z, for 3D | {"decimals":6} | 
+navigation.vector.operations | dot | Dot product | a·b, for two vectors | {"decimals":6} | 
+navigation.vector.operations | projection | Projection of the first on the second | a·b / |b|, signed | {"decimals":6} | 
+navigation.vector.polar-cartesian | magnitude | Magnitude | √(x² + y² + z²) | {"decimals":6} | 
+navigation.vector.polar-cartesian | x | x component | Toward east | {"decimals":6} | 
+navigation.vector.polar-cartesian | y | y component | Toward north | {"decimals":6} | 
+navigation.vector.polar-cartesian | z | z component | Up, for 3D | {"decimals":6} | 
+raster.index.band-math | value | Value | What the expression comes to | {"decimals":6} | 
+raster.index.band-math | nodes | Expression size | Nodes in the parsed expression, capped at 1,000 | {"decimals":0} | 
+raster.index.dnbr | dnbr | dNBR | Pre-fire NBR minus post-fire NBR | {"decimals":4} | 
+raster.index.evi | evi | EVI | 2.5 (NIR - Red) / (NIR + 6 Red - 7.5 Blue + 1) | {"decimals":4} | 
+raster.index.evi2 | evi2 | EVI2 | 2.5 (NIR - Red) / (NIR + 2.4 Red + 1) | {"decimals":4} | 
+raster.index.mndwi | mndwi | MNDWI | (Green - SWIR1) / (Green + SWIR1) | {"decimals":4} | 
+raster.index.nbr | nbr | NBR | (NIR - SWIR2) / (NIR + SWIR2) | {"decimals":4} | 
+raster.index.ndbi | ndbi | NDBI | (SWIR1 - NIR) / (SWIR1 + NIR) | {"decimals":4} | 
+raster.index.ndvi | ndvi | NDVI | (NIR - Red) / (NIR + Red) | {"decimals":4} | 
+raster.index.ndwi-gao | ndwi | NDWI | (NIR - SWIR1) / (NIR + SWIR1) | {"decimals":4} | 
+raster.index.ndwi-mcfeeters | ndwi | NDWI | (Green - NIR) / (Green + NIR) | {"decimals":4} | 
+raster.index.savi | savi | SAVI | (1 + L)(NIR - Red) / (NIR + Red + L) | {"decimals":4} | 
+raster.scale.reflectance | reflectance | Reflectance | Surface reflectance, normally 0 to 1 | {"decimals":4} | 
+raster.terrain.slope-aspect | slope_percent | Slope, percent | Rise over run as a percentage | {"decimals":2} | 
+raster.terrain.slope-aspect | hillshade | Hillshade | 0 to 255, as gdaldem computes it | {"decimals":0} | 
+survey.cogo.intersection | count | Number of solutions | 0, 1, or 2 | {"decimals":0} | 
+survey.cogo.least-squares-2d | reference_variance | Reference variance | Σ weighted residual² / degrees of freedom; about 1 when the  | {"decimals":4} | 
+survey.cogo.least-squares-2d | degrees_of_freedom | Degrees of freedom | Observations − unknowns | {"decimals":0} | 
+survey.cogo.least-squares-2d | chi_square | Chi-square | Σ weighted residual², against its 95% bounds | {"decimals":3} | 
+survey.cogo.least-squares-2d | iterations | Iterations | Until corrections fell below a micrometer | {"decimals":0} | 
+survey.cogo.least-squares-2d | residuals[].standardized | Standardized residual | Residual / its own standard error | {"decimals":2} | 
+survey.cogo.resection | danger_ratio | Distance from the danger circle | |distance to the circle's center − its radius| ÷ radius; nea | {"decimals":4} | 
+survey.cogo.traverse-closure | precision_ratio | Precision ratio | Total length / misclosure (absent when the closure is perfec | {"decimals":0} | 11,525
+survey.cogo.traverse-closure | adjusted[].point | Point | 1 is the start | {"decimals":0} | 
+survey.curves.sight-distance | k | K for that length | L / A | {"decimals":1} | 
+survey.curves.unequal-vertical-curve | cvc_grade | Grade under the PVI | (L1 g1 + L2 g2) / (L1 + L2), percent | {"decimals":4} | 
+survey.curves.vertical-curve | k | K value | L / |g2 − g1|, with grades in percent | {"significant":4} | 
+survey.earthwork.grade | percent | Percent grade | Rise over run × 100 | {"decimals":3} | 
+survey.earthwork.grade | per_mille | Per mille | Rise over run × 1,000 | {"decimals":2} | 
+survey.earthwork.profile-grades | segments[].grade | Grade | Rise over run, in percent | {"decimals":2} | 
+survey.earthwork.profile-grades | max_grade | Steepest grade | The largest grade either way, in percent, with its sign | {"decimals":2} | 
+survey.earthwork.profile-grades | average_grade | Average grade | Net rise over total run, in percent | {"decimals":2} | 
+survey.earthwork.profile-grades | flagged | Segments over the limit | How many | {"decimals":0} | 
+survey.earthwork.shrink-swell | loads | Truck loads | Rounded up | {"decimals":0} | 
+survey.earthwork.stockpile | triangles | Triangles | In the TIN inside the base | {"decimals":0} | 
+survey.gnss.localization | scale | Scale | Grid distance / local distance | {"decimals":9} | 
+survey.gnss.localization | scale_ppm | Scale offset | (scale − 1) in parts per million | {"decimals":1} | 
+survey.gnss.localization | a | a | E = a·e + b·n + shift (affine: E from local e) | {"decimals":12} | 
+survey.gnss.localization | b | b | E = a·e + b·n + shift (affine: E from local n) | {"decimals":12} | 
+survey.gnss.localization | c | c | N = c·e + d·n + shift (affine: N from local e) | {"decimals":12} | 
+survey.gnss.localization | d | d | N = c·e + d·n + shift (affine: N from local n) | {"decimals":12} | 
+survey.gnss.opus-plan | day_of_year | Day of year | UTC | {"decimals":0} | 
+survey.land.deed-parse | count | Calls | Number of calls | {"decimals":0} | 
+survey.land.deed-plot | points[].point | Point | 1 is the point of beginning | {"decimals":0} | 
+survey.land.plss-parse | section | Section | 1 to 36 | {"decimals":0} | 
+survey.reduction.combined-factor | combined_factor | Combined factor | Grid factor × elevation factor | {"decimals":8} | 
+survey.reduction.combined-factor | elevation_factor | Elevation factor | R / (R + h) | {"decimals":8} | 
+survey.reduction.curvature-refraction | coefficient | Coefficient | (1 − k) / 2R, in meters per square kilometer | {"decimals":4} | 
+survey.reduction.edm-correction | ppm | Atmospheric correction | In ppm, positive lengthens | {"decimals":2} | 
+survey.reduction.edm-correction | refractivity | Refractivity of the air | N in ppm, from the IAG 1999 formula | {"decimals":2} | 
+time.scale.block-time | hours | Decimal hours | Hours as a decimal | {"decimals":2} | 
+time.scale.block-time | minutes | Minutes | Total minutes | {"decimals":0} | 
+time.scale.decimal-hours | hours | Decimal hours | Hours as a decimal | {"decimals":2} | 
+time.scale.decimal-hours | minutes | Minutes | Total minutes | {"decimals":0} | 
+time.scale.gps-to-utc | gps_week | GPS week | Full week number | {"decimals":0,"grouping":false} | 
+time.scale.gps-week | gps_week | GPS week | Full week number since 1980-01-06 | {"decimals":0,"grouping":false} | 
+time.scale.gps-week | seconds_of_week | Seconds of week | From Sunday 00:00 GPS time | {"decimals":3,"grouping":false} | 
+time.scale.gps-week | week_10bit | 10-bit week | As broadcast in the legacy navigation message (0 to 1023) | {"decimals":0,"grouping":false} | 
+time.scale.gps-week | rollover_era | Rollover era | Number of 1,024-week rollovers | {"decimals":0,"grouping":false} | 
+time.scale.julian-date | jd | Julian date | Days since noon, 4713 BC January 1 (Julian calendar) | {"decimals":5,"grouping":false} | 
+time.scale.julian-date | mjd | Modified Julian date | JD − 2400000.5 | {"decimals":5,"grouping":false} | 
+time.scale.julian-date | day_of_year | Day of year | 1 to 366 | {"decimals":0,"grouping":false} | 
+time.scale.julian-date | year | Year | Calendar year | {"decimals":0,"grouping":false} | 
+time.scale.utc-offset | day_shift | UTC day shift | UTC date minus local date, in days (−1, 0, or 1) | {"decimals":0} | 
+time.sun.aviation-nights | landing_state | Landing check | 1 if loggable and counts, 2 if loggable only, 3 if neither | {"decimals":0} | 
+time.sun.events | day_minutes | Day length (minutes) | Sunrise to sunset | {"decimals":0} | 
+time.sun.night-currency | state | Currency state | 1 if current on that date, 2 if not | {"decimals":0} | 
+time.sun.night-currency | aircraft[].takeoffs | Qualifying takeoffs in 90 days | Counted | {"decimals":0} | 
+time.sun.night-currency | aircraft[].landings | Qualifying landings in 90 days | Counted | {"decimals":0} | 

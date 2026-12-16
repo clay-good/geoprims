@@ -1,0 +1,38 @@
+fix(time): answer UTC-to-local in local time; show sun codes as words
+
+What was wrong, with the evidence:
+- time.scale.utc-offset: 2026-07-01T23:00Z in America/Anchorage, direction
+  utc-to-local, summarized "That is 2300Z." (the time entered) instead of
+  the answer, 15:00 AKDT. The sentence always rendered {zulu}, and a date
+  change always named the UTC date.
+- time.sun.events: Anchorage on June 21 showed "no-civil-twilight-begin" and
+  the like on the page (display), and at Utqiagvik the summary read
+  "Sunrise is polar-day and sunset is polar-day."
+
+The fix:
+- utc-offset gains three outputs: answer (HHMMZ for local-to-utc; local clock
+  time and zone, like "15:00 AKDT", or "(UTC-03:00)" for a fixed or numeric
+  zone, for utc-to-local), to_local (1 or 0, for the sentence), and
+  local_date_change. The sentence is "That is {answer}." and names the local
+  date for utc-to-local. Local-to-UTC reads exactly as before.
+- ToolDef gains `words`, a table of plain words for coded text outputs:
+  the result keeps the documented codes (openspec solar-and-twilight spec),
+  while display and the sentence show words, like "None: the sun does not
+  get low enough for civil twilight to begin". The sun-events sentence now
+  says "The sun stays up (down) all day, so there is no sunrise or sunset."
+  on polar days, keyed on day_minutes, which a normal day now keeps within
+  1 to 1,439 so 0 and 1,440 always mean polar night and day.
+
+Not a defect: time.sun.night-currency. 14 CFR 61.57(b)(1) requires the
+events "within the preceding 90 days". For a flight on July 30, the 90 days
+preceding it are May 1 through July 29, so May 1 landings do keep currency
+through July 30 (landing day + 90), which is what the tool computes. No
+FAA Chief Counsel interpretation or AC 61-98E text counts it differently
+(checked the Kortokrax 2006 and Collins 2012 interpretations and AC 61-98E;
+none addresses day counting). Left unchanged.
+
+No pinned vector changed. New regression vectors, each failing on the old
+code: utc-offset v024-v025, sun-events v023-v024. Versions: utc-offset
+1.1.0, sun-events 1.0.1. Changelog "fixed" entries added.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

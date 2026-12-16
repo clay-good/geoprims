@@ -1,0 +1,717 @@
+NOAA Technical Report NOS NGS 65
+
+The National Adjustment of 2011
+Alignment of Passive GNSS Control with the Three Frames of the North American
+Datum of 1983 at Epoch 2010.00: NAD83 (2011), NAD83 (PA11), and NAD83 (MA11).
+
+Michael L. Dennis
+July 29, 2020
+
+National Oceanic and Atmospheric Administration
+
+National Geodetic Survey
+
+Document version log
+Document available at geodesy.noaa.gov/library/pdfs/NOAA_TR_NOS_NGS_0065.pdf
+Ver. Date
+
+Changes
+
+1
+
+Original release
+
+07/29/2020
+
+i
+
+The National Adjustment of 2011: Executive Summary
+
+Executive Summary
+Background
+Briefly stated, the mission of NOAA’s National Geodetic Survey (NGS) is to define, maintain,
+and provide access to the National Spatial Reference System (NSRS). The NSRS is the official
+reference system for latitude, longitude, height, scale, gravity, and orientation throughout the
+United States and its territories. The NSRS is the foundation for the nation's transportation,
+mapping, and charting infrastructure. It supports a multitude of scientific and engineering
+applications.
+As part of continuing efforts to improve the NSRS, on June 30, 2012, NGS completed the
+computational and database loading phases of the National Adjustment of 2011 (NA2011)
+Project. The NA2011 Project concludes with the publication of this report. The project
+consisted of a nationwide adjustment of over 80,000 NGS passive control marks (physical
+marks, such as brass bench mark discs that can be occupied with survey equipment) positioned
+using Global Navigation Satellite System (GNSS) technology. The adjustment was constrained
+to current North American Datum of 1983 (NAD 83) latitude, longitude, and ellipsoid heights of
+NGS Continuously Operating Reference Stations (CORSs). The NOAA CORS Network is an
+active control system consisting of permanently mounted GNSS antennas, and the network is the
+geometric foundation of the NSRS. Constraining the adjustment to the CORSs optimally aligned
+the GNSS passive control with the active control, providing a unified reference frame to serve
+the nation’s geometric positioning needs.
+All available CORSs data collected from January 1, 1994, through April 16, 2011, were
+re-processed in the NGS initial Multi-Year CORS Solution (MYCS1) project, completed in
+September 2011. NAD 83 coordinates were determined for 2064 of the MYCS1 CORSs, and
+these coordinates constituted a new realization of the three NAD 83 reference frames, referred to
+as NAD 83 (2011) epoch 2010.00, NAD 83 (PA11) epoch 2010.00, and NAD 83 (MA11) epoch
+2010.00. The realization names have two parts: the datum tag in parentheses following
+“NAD 83,” and the epoch in decimal years. The datum tag refers to the year the realization was
+completed (2011) and the tectonic plate to which the coordinates are referenced (2011 refers to
+the North America plate, PA11 to the Pacific plate, and MA11 to the Mariana plate). The
+2010.00 epoch is a date indicating the location of the control marks on January 1, 2010—an
+important consideration in tectonically active areas (such as the western United States).
+Although the marks are referenced to three different tectonic plates, all refer to a common
+2010.00 epoch. In this way, the CORS coordinates (and thus the passive marks constrained to
+the CORSs) are consistent across both space and time.
+
+Summary of results
+To compute passive control coordinates, 4267 individual GNSS survey projects stored in the
+NGS Integrated Data Base were combined to create networks suitable for least squares
+adjustment. Combining the projects resulted in 81,055 marks interconnected by 424,721
+differential vectors computed from GNSS observations made between April 1983 and December
+2011, as shown in Figure ES.1. Of these vectors, 21,603 (5.1%) were rejected (disabled) as part
+ii
+
+The National Adjustment of 2011: Executive Summary
+of the network analyses and thus did not contribute to the final computed coordinates. A total of
+1195 of the marks in the networks were CORSs with coordinates determined in the MYCS1
+realization of the three NAD 83 frames. By constraining the adjustments to the MYCS1 results
+for these CORSs, all passive marks with NGS-published NAD 83 epoch 2010.00 coordinates are
+consistent with the NOAA CORS Network and results obtained using the NGS Online
+Positioning User Service (OPUS).
+
+Figure ES.1. GNSS networks and marks in the National Adjustment of 2011 (NA2011) Project.
+
+Because of a lack of vector connections between the conterminous United States (CONUS),
+Alaska, and the Pacific, these three regions were each adjusted separately, with marks in the
+Caribbean being both connected to and adjusted with those in CONUS. Marks in CONUS,
+Alaska, and the Caribbean were referenced to the North America tectonic plate. Pacific marks
+were referenced to either the Pacific or Mariana tectonic plate, depending on location. Marks in
+the central Pacific, including Hawaii, American Samoa, and the Marshall Islands, were
+referenced to the Pacific plate. Western Pacific marks, including those on Guam and the
+Commonwealth of the Northern Mariana Islands (CNMI), were referenced to the Mariana plate.
+The number of marks and vectors for each region is given in Table ES.1, with CONUS split into
+a Primary and Secondary network. The split was done for the reasons given later in this
+
+iii
+
+The National Adjustment of 2011: Executive Summary
+summary and was based mainly on the age of the observations, with the Secondary network
+consisting primarily of vectors observed before 1994. Connection between the Primary and
+Secondary networks was provided by 5321 marks (including 45 CORSs) that had vectors in both
+networks. As a consequence of these marks in common, the number in each network is larger
+than that shown in Table ES.1, with 62,364 marks (including 1097 CORSs) in the Primary
+network, and 22,503 marks (including only 45 CORSs) in the Secondary network. The large size
+of the two CONUS networks required using a Helmert blocking strategy for the adjustments.
+Helmert blocking breaks a large network into separate (but connected) smaller sub-network
+“blocks” to reduce computation time. The blocks are then each adjusted individually and
+combined to provide results identical to what would be obtained if the entire adjustment were
+performed simultaneously.
+Table ES.1. Number of projects, marks, and vectors in NA2011 Project.
+
+Network
+Overall
+
+Number
+of
+projects
+4267
+
+Number of marks
+Total CORSs
+81,055
+
+1195
+
+GNSS vectors
+
+Passive
+Total
+
+Published
+
+79,860
+
+74,893
+
+Total
+
+Rejected
+
+Percent
+rejected
+
+424,721
+
+21,603
+
+5.09%
+
+Referenced to North America tectonic plate (includes marks in the Caribbean)
+CONUS overall
+
+4086
+
+79,546
+
+1113
+
+78,433
+
+73,512
+
+420,023
+
+21,231
+
+5.05%
+
+Primary*
+
+3472
+
+62,172
+
+1096
+
+61,076
+
+56,777
+
+335,530
+
+10,279
+
+3.06%
+
+Secondary*
+
+614
+
+17,374
+
+17
+
+17,357
+
+16,735
+
+84,493
+
+10,952
+
+12.96%
+
+142
+
+969
+
+58
+
+911
+
+865
+
+2846
+
+314
+
+11.03%
+
+Alaska
+
+Referenced to Pacific or Mariana tectonic plate, as indicated
+Pacific overall**
+
+39
+
+540
+
+24
+
+516
+
+516
+
+1852
+
+58
+
+3.13%
+
+Pacific plate
+
+**
+
+363
+
+18
+
+345
+
+345
+
+**
+
+**
+
+**
+
+Mariana plate
+
+**
+
+177
+
+6
+
+171
+
+171
+
+**
+
+**
+
+**
+
+* Includes 5321 marks in both CONUS Primary and Secondary networks, so actual number of marks in each
+networks is larger than shown (the network assigned to marks in both networks was based on the source of final
+coordinates). Total number of marks in the Primary network is 62,364 = 62,172 + 192 Secondary marks, and
+total number in the Secondary network is 22,503 = 17,374 + 5129 Primary marks.
+** Entire Pacific network was adjusted for both the Pacific and Mariana plates, with individual marks referenced
+to different tectonic plates based on location.
+
+As shown in Table ES.1, results of the 2011 national adjustments are published (publicly
+available) for 74,893 of the 79,860 passive control marks in the NA2011 networks. Of the 4967
+unpublished marks, most (4695, or 94.5%) are airport features, such as runway endpoints
+determined in Federal Aviation Administration (FAA) surveys, and are not suitable for use as
+geodetic control. The remaining 272 consist of: one IGS mark; one mark in Hawaii
+unconnected to any marks in the Pacific (only connected to a mark on Alaska); 88 marks located
+outside the United States and its territories; and 182 CONUS marks excluded from the final
+adjustments because they lacked enabled vector connections (due to splitting the CONUS
+
+iv
+
+The National Adjustment of 2011: Executive Summary
+network into Primary and Secondary). Where possible, these 182 marks will be reconnected to
+the network in later individual adjustments (100 of these marks are unpublishable FAA features).
+Median network accuracy estimates and coordinate shifts are given in Table ES.2 for the final
+constrained NA2011 adjustments. The median network accuracy for all marks was 0.9 cm
+horizontal and 1.5 cm vertical (i.e., ellipsoid height) at the 95% confidence level. The accuracies
+varied by network, with the largest median values in the Alaska network (3.7 cm horizontal and
+6.2 cm in ellipsoid height). These large values were due to the Alaska network being dominated
+by old vectors, a lack of long-established CORSs, and tectonic activity. Note that accuracy
+values in Table ES.2 do not include so-called “no-check” marks (i.e., mark determined by only a
+single enabled vector); 2134 passive no-check marks were present in the final set of NA2011
+networks. Network and local accuracy estimates for individual marks (including no-check
+marks) are available through various NGS products, such as Datasheets and control mark
+shapefiles.
+Table ES.2. Summary of NA2011 network final accuracies and marks shifts for passive control.
+Network
+
+Median network accuracy at 95%
+confidence (cm)
+Number* Horizontal Ellipsoid ht
+
+Median shift from previous published
+coordinates (cm)
+Number**
+
+North East
+
+Up
+
+Horiz
+
+Overall
+
+77,560
+
+0.88
+
+1.49
+
+79,677***
+
+-0.1
+
++1.8
+
+-2.0
+
+1.9
+
+CONUS overall
+
+76,423
+
+0.87
+
+1.47
+
+78,251***
+
+-0.1
+
++1.8
+
+-2.0
+
+1.9
+
+Primary*
+
+59,979
+
+0.74
+
+1.23
+
+60,928
+
+-0.1
+
++1.8
+
+-2.1
+
+1.9
+
+Secondary*
+
+16,444
+
+1.63
+
+3.45
+
+17,323***
+
+-0.2
+
++1.8
+
+-1.8
+
+2.0
+
+Alaska
+
+756
+
+3.67
+
+6.19
+
+910
+
++1.8
+
+-1.7
+
++1.0
+
+6.6
+
+Pacific plate
+
+264
+
+1.49
+
+3.99
+
+345
+
+-1.2
+
++0.7
+
+-1.5
+
+2.3
+
+Mariana plate
+
+117
+
+1.60
+
+3.10
+
+171
+
++0.8
+
+-1.9
+
++2.1
+
+2.6
+
+* Does not include no-check marks or CORSs constrained in the adjustment.
+** Does not include CORSs constrained in the adjustment.
+*** One less mark with height shift due to one mark without a previously published ellipsoid height.
+
+The median change in coordinates from the previous published values was approximately 2 cm
+horizontally and vertically. However, some mark coordinates changed by more than 1 meter
+horizontally and up to 67 cm vertically. Although some of the large coordinate changes resulted
+from new data and adjustment strategies, most horizontal changes greater than about 6 cm
+occurred in geologically active areas and were likely due mainly to tectonic motion.
+Performing the 2011 national adjustment required appropriate handling of a number of technical
+challenges. One, as mentioned previously, was that the networks were referenced to three
+different tectonic plates (North America, Pacific, and Mariana plates). In some cases, marks
+referenced to one plate were located on a different plate (such as marks in coastal southern
+California and the Caribbean that were referenced to the North America plate). This situation
+was handled by transforming the GNSS vectors to the appropriate NAD 83 frame at the common
+
+v
+
+The National Adjustment of 2011: Executive Summary
+2010.00 epoch using the NGS Horizontal Time Dependent Positioning (HTDP) software to
+model horizontal tectonic motion (including earthquakes). HTDP version 3.1.2 was used for
+CONUS, Alaska, and the Caribbean, and version 3.2.2 was used for the Pacific, including marks
+on the Mariana and Philippine Sea plates. Other methods used for the NA2011 Project include:
+1. Use of stochastic (rather than rigid) constraints for CORSs based on formal error
+estimates derived from the NGS MYCS1.
+2. Scaling of GNSS vector error estimates for all projects to ensure consistent weighting of
+observations when the projects were combined.
+3. Use of downweighting to reject vectors (rather than remove them), to allow an evaluation
+of whether such vectors should be re-enabled through a series of iterative adjustments. In
+the final adjustments, over 20,000 previously rejected vectors were re-enabled.
+4. Splitting CONUS into a Primary and Secondary network, as mentioned above, allowing
+the Primary network to be adjusted separately without the problems associated with older
+observations (including single-frequency receivers, no antenna phase center models, poor
+orbit accuracy, incomplete satellite constellation, and lack of CORSs).
+5. Downweighting the “up” (vertical) component of GNSS vectors to account for (rather
+than attempt to model) subsidence in the northern Gulf Coast region of CONUS, based
+on the age of the vectors and estimated subsidence rates.
+In addition to the above items, several problems with the GNSS vector data were identified after
+computing final coordinates. These problems include (among others): unrealistically short
+vectors, erroneous error estimates, duplicate vectors, incorrect date and time, and the presence of
+a large number of “trivial” (statistically dependent) vectors. Most of the incorrect information
+issues affected less than about 2% of the vectors, and the problems affecting a large number
+(such as trivial vectors) had a modest impact on the final coordinates and their accuracies.
+Nonetheless, such problems should be addressed, and obviously it is much preferable to have
+done so before determining final coordinates. However, identifying them afterward means that
+action can be taken to remove, correct, or appropriately handle the vector data in future large
+regional or national adjustments. The errors will also be corrected before the vector data are
+transferred to the new NSRS database as part of the NSRS Modernization in 2022.
+Despite unresolved problems with GNSS vector data, most technical issues were identified and
+successfully addressed before coordinates and accuracies were published. Considering the
+magnitude and complexity of the NA2011 Project, the results are overall excellent. Completion
+of this project is a significant step toward a more integrated, consistent, and accurate NSRS.
+
+Supporting electronic data
+Due to the large size of the datasets generated for this project, most of the detailed results are not
+provided in this report. Instead, the results are provided as electronic data files, mainly in GIS
+format (as Esri file geodatabases and shapefiles) and Microsoft Excel spreadsheets. The files are
+available for download through the publicly accessible NA2011 folder via anonymous file
+transfer protocol (FTP) at ftp://geodesy.noaa.gov/pub/NA2011/. A detailed description of the
+available electronic files is provided in the report appendices.
+
+vi
+
+The National Adjustment of 2011: Acknowledgements
+
+Acknowledgements
+This report has a single author, however, the data, methods, and results described herein are
+based on the combined contributions of many individuals. The greatest involvement from
+contributors occurred following the rollout of the National Adjustment Project (NA2011) in
+April 2011 and continued through the loading of the subsequent results in the National Geodetic
+Survey’s Integrated Database (NGSIDB) in June 2012. Although not every contributor can be
+listed here, I extend my gratitude to all. That being said, I would be remiss if I did not
+acknowledge several people individually.
+The participation of Jarir Saleh was vital to the success of the NA2011 Project. Jarir prepared
+and ran the complex NETSTAT adjustments. In some sense he also served as the project comanager by providing valuable input with his unique blend of technical acumen, good judgment,
+and calm thoughtfulness. Another key contributor was Nagendra Paudel, who performed the
+many variance factor computations, in addition to a wide variety of technical tasks, with his
+characteristic good humor. Both Jarir and Nagendra were a pleasure to work with in the day-today operations of the project.
+Jarir was a member of NGS’ NA2011 Steering Committee. Other members also made valuable
+contributions throughout the life of the project. Included among the committee members were
+Maralyn Vorhauer, who provided an important link to the 2007 national adjustment and
+performed detailed analyses in difficult regions such as Alabama; Renee Shields, who gave input
+from her perspective as the Height Modernization program manager; Jim Tomlin, the NGS
+Database manager who ensured the work was compatible with the NGSIDB; Dave Minkel and
+John Ellingson, who provided the local perspective as NGS geodetic advisors; Dru Smith, who
+gave valuable and insightful contributions on both technical and policy issues; and Dan Roman,
+who provided input from the perspective of creating a new hybrid geoid model based on the
+NA2011 results.
+Other individuals who were not on the steering committee also contributed to the success of the
+project. Dale Pursell was the manager of the 2007 national adjustment and had since retired
+from NGS, but he went on to serve as a contractor for NA2011. At the start of the project, he
+was the only existing or former NGS employee capable of running NESTAT, and his expertise
+was essential. Mike Potterfield wrote NETSTAT for the 2007 adjustment as a contractor, and he
+provided uniquely valuable assistance on its operation and output. Dave Zilkoski provided input
+from the distinctive perspective of a retired NGS Director, and he also reviewed an early draft of
+this report. Dave Doyle provided input related to the history of GPS projects, which in turn
+assisted in making decisions on how to handle older data. Jake Griffiths offered insight into the
+technical aspects of the Multiyear CORS Solution (MYCS1), an important contribution to
+decisions on using CORSs for constraining the adjustments. Richard Snay provided context on
+the definition of NAD 83 and, importantly, updated Horizontal Time-Dependent Positioning
+(HTDP) by adding the Philippine Sea tectonic plate, which was a great help in performing the
+Pacific adjustments. Julie Prusky offered input related to receiving and loading the GPS projects
+that collectively created the NA2011 networks, and she provided insights concerning the
+NGSIDB.
+
+vii
+
+The National Adjustment of 2011: Acknowledgements
+NGS leadership support proved crucial to the success of both the project and this report. Vicki
+Childers, as Observations and Analysis Division (OAD) chief and my supervisor, was steadfast
+in supporting the completion of this report, support that kept me moving forward. Mark Eckl
+was the OAD Chief during the execution of the project, and he provided the necessary time and
+resources to complete the adjustments. Although Mark has since passed away, his positive
+influence on the project persisted throughout the writing of this report. Bobbi Simmons provided
+an editorial review of the last version of the report before it was delivered for final review; her
+keen eye and editorial skill improved its readability (of vital importance for such a large work).
+Lastly, I humbly acknowledge NGS Director Juliana Blackwell for her gracious forbearance over
+the long period of time required to prepare this report. Her unwavering desire to have the report
+completed gave me the stamina necessary to finally get it done. I hope it proves worth the wait.
+
+viii
+
+The National Adjustment of 2011: Contents and Abbreviations
+
+Table of Contents
+Executive Summary ...........................................................................................................................ii
+Background .......................................................................................................................................ii
+Summary of results ...........................................................................................................................ii
+Supporting electronic data ...............................................................................................................vi
+Acknowledgements ...........................................................................................................................vii
+Table of Contents .............................................................................................................................. ix
+List of Figures ....................................................................................................................................xi
+List of Tables................................................................................................................................... xiii
+List of Abbreviations and Acronyms .............................................................................................. xv
+Chapter 1. Introduction and Background..................................................................................... 1
+1.1. The National Adjustment of 2011 Project ............................................................................. 1
+1.1.1. Project objectives and purpose ....................................................................................... 1
+1.1.2. Background and project summary.................................................................................. 1
+1.1.3. Project justification ........................................................................................................ 2
+1.1.4. Project scope .................................................................................................................. 2
+1.2. Evolution of the North American Datum 1983 ..................................................................... 4
+1.2.1. Overview of NAD 83 history ......................................................................................... 4
+1.2.2. Previous national adjustment of GNSS passive control (NSRS2007) ........................... 4
+1.3. The 2011 Multi-Year CORS Solution (MYCS1) .................................................................. 7
+1.3.1. Summary of MYCS1 results .......................................................................................... 8
+1.3.2. “Computed” versus “modeled” MYCS1 coordinates and velocities ........................... 11
+1.3.3. Determining NAD 83 coordinates by transformation from IGS08 .............................. 12
+1.4. Chapter 1 summary .............................................................................................................. 17
+Chapter 2. Preparing for the National Adjustment ................................................................... 19
+2.1. Input data for the NA2011 Project ...................................................................................... 19
+2.1.1. The NGS Integrated Data Base (NGSIDB) .................................................................. 19
+2.1.2. NGS GPS Projects ........................................................................................................ 21
+2.2. CORSs and passive control marks....................................................................................... 27
+2.2.1. Control marks and the NGS Bluebook file (“B-file”) .................................................. 27
+2.2.2. Determining CORSs from the NGSIDB ...................................................................... 30
+2.3. GNSS observations (vectors)............................................................................................... 39
+2.3.1. The NGS GPS vector file (“G-file”) ............................................................................ 40
+2.3.2. GNSS vectors, baselines, and solution types ............................................................... 40
+2.3.3. GNSS baseline processing software ............................................................................. 46
+2.3.4. GNSS vector coordinate reference systems and orbit sources ..................................... 47
+2.4. Networks of marks and GNSS vectors ................................................................................ 50
+2.4.1. Defining the NA2011 networks ................................................................................... 52
+2.5. Chapter 2 summary .............................................................................................................. 66
+Chapter 3. Methods Used for the 2011 National Adjustments .................................................. 67
+3.1. Adjustment approach ........................................................................................................... 67
+3.1.1. On the use of GIS ......................................................................................................... 67
+3.1.2. Least squares adjustment programs ADJUST and NETSTAT ...................................... 69
+
+ix
+
+The National Adjustment of 2011: Contents and Abbreviations
+3.1.3. Modeling velocities with Horizontal Time Dependent Positioning (HTDP) ............... 70
+3.1.4. Weighting of CORS constraints ................................................................................... 76
+3.2. GPS project variance factors ............................................................................................... 81
+3.2.1. Scaling GNSS vector standard deviations in GPS projects .......................................... 81
+3.2.2. Variance factors determined for GPS projects in the NGSIDB ................................... 85
+3.2.3. GNSS variance factor computation using ADJUST ..................................................... 87
+3.3. Network adjustment methods .............................................................................................. 90
+3.3.1. Helmert blocking strategy for CONUS ........................................................................ 91
+3.3.2. Dividing CONUS into Primary and Secondary networks ............................................ 93
+3.4. CONUS subnetworks and excluded marks ....................................................................... 101
+3.5. Special methods used for the NA2011 Project .................................................................. 105
+3.5.1. Subsidence along northern Gulf of Mexico coast ...................................................... 107
+3.5.2. Alaska and Pacific networks ...................................................................................... 115
+3.5.3. Iterative adjustments for automated rejection and enabling of observations ............. 117
+3.5.4. No-check marks .......................................................................................................... 118
+3.6. Chapter 3 summary ............................................................................................................ 119
+Chapter 4. Analysis and Discussion of Adjustment Results .................................................... 121
+4.1. Preliminary results and adjustment sequence .................................................................... 122
+4.2. Analysis of GNSS network vectors ................................................................................... 125
+4.2.1. CONUS Primary and Secondary network vectors ..................................................... 128
+4.2.2. Alaska network vectors .............................................................................................. 136
+4.2.3. Pacific network vectors .............................................................................................. 144
+4.2.4. Rejected GNSS vectors .............................................................................................. 153
+4.2.5. Effect of GNSS vector length on sigmas and residuals.............................................. 159
+4.2.6. GNSS vector loop closure analysis ............................................................................ 163
+4.3. Mark coordinate accuracy estimates.................................................................................. 167
+4.3.1. Passive mark accuracies ............................................................................................. 169
+4.3.2. Accuracy estimates for no-check marks ..................................................................... 180
+4.3.3. Comparison of NA2011 and MYCS1 CORS accuracy estimates .............................. 188
+4.4. Adjusted and constrained coordinate shifts ....................................................................... 192
+4.4.1. Passive mark coordinate shifts from previously published values ............................. 193
+4.4.2. Shifts of constrained CORS coordinates .................................................................... 208
+4.5. Chapter 4 summary ............................................................................................................ 215
+Chapter 5. Problems Found After Completion of Adjustments ............................................. 218
+5.1. Issues with GNSS vectors in the NA2011 networks ......................................................... 218
+5.1.1. Unrealistically short vectors ....................................................................................... 219
+5.1.2. Baselines with large differences in vector lengths ..................................................... 220
+5.1.3. Erroneous vector covariances from Trimble Business Center software .................... 220
+5.1.4. Duplicate vectors ........................................................................................................ 222
+5.1.5. Erroneous or suspect session start and stop date and time ......................................... 223
+5.1.6. Unusually short and long session durations ............................................................... 224
+5.1.7. Incorrect reference system codes ............................................................................... 226
+5.1.8. Broadcast orbits .......................................................................................................... 228
+5.1.9. Trivial (dependent) and repeated vectors ................................................................... 230
+x
+
+The National Adjustment of 2011: Contents and Abbreviations
+5.2. Determining the presence and impact of trivial vectors .................................................... 231
+5.2.1. Defining GNSS processing sessions .......................................................................... 231
+5.2.2. Identifying trivial and repeat vectors in GNSS sessions ............................................ 240
+5.2.3. Accounting for false redundancy due to trivial vectors ............................................. 244
+5.2.4. An example of applying trivial vector false redundancy to a specific state ............... 248
+5.3. Chapter 5 summary ............................................................................................................ 250
+Chapter 6. Conclusions and Recommendations ....................................................................... 251
+6.1. Summary and conclusions for the NA2011 Project .......................................................... 251
+6.2. Recommendations ............................................................................................................. 252
+6.2.1. Recommendations for additional tasks associated with the NA2011 Project ............ 252
+6.2.2. Recommendations requiring modification of NGS products and services ................ 255
+6.2.3. Recommendations for future large adjustments of passive control ........................... 257
+6.3. Implementation and digital deliverables ............................................................................ 260
+6.3.1. NGS Datasheets.......................................................................................................... 260
+6.3.2. GIS datasets for the NA2011 Project ......................................................................... 261
+References ....................................................................................................................................... 266
+Appendix A. Properties of NA2011 Adjusted Mark GIS Feature Classes .............................. 271
+Appendix B. Properties of NA2011 GNSS Vector GIS Feature Classes .................................. 277
+Appendix C. Properties of NA2011 Constrained MYCS1 CORSs GIS Feature Classes ....... 283
+Appendix D. Properties of the NA2011 GPS Project GIS Feature Classes ............................. 287
+Appendix E. Software used to process GNSS vectors stored in the NGSIDB ......................... 291
+
+List of Figures
+Figure ES.1. GNSS networks and marks in the National Adjustment of 2011 (NA2011) Project. ............... iii
+Figure 1.1. NAD 83 CORS coordinate change from CORS96 epoch 2002.0 to MYCS1 epoch 2010.0 .......10
+Figure 1.2. IGS08 epoch 2005.00 to NAD 83 (2011 and PA11) epoch 2010.00 per HTDP v3.2.3. ..............16
+Figure 2.1. Number of NA2011 GPS marks and vectors processed by NGS and other organization. ...........24
+Figure 2.2. Duration of NA2011 GPS projects as time between first and last observation. ...........................25
+Figure 2.3. Location, year, and number of marks for GPS projects used in the NA2011 Project. .................26
+Figure 2.4. Number of times marks were occupied in the NA2011 networks................................................30
+Figure 2.5. Time between midpoint of first and last occupation of marks observed multiple times. .............31
+Figure 2.6. Percentage of CORS occupations by year for various categories of CORSs. ..............................36
+Figure 2.7. Percentage of mark occupations each year that were constrained as MYCS1 CORSs. ...............38
+Figure 2.8. Number of GNSS vectors per baseline, as log percentage of all baselines. .................................42
+Figure 2.9. Number of sessions and of simultaneously and sequentially processed vectors per year. ...........44
+Figure 2.10. Mean and median vector length and duration by year of observation........................................45
+Figure 2.11. Total number of vectors connected to NA2011 marks. ..............................................................51
+Figure 2.12. Entire extent of the NA2011 networks, showing excluded marks and vector baselines. ...........53
+Figure 2.13. NA2011 marks and GNSS vectors in CONUS and Caribbean network. ...................................54
+Figure 2.14. NA2011 marks within 500 km of CONUS boundary and associated GNSS vectors. ...............55
+Figure 2.15. NA2011 marks within 500 km of CONUS boundary (GNSS vectors removed). ......................56
+Figure 2.16. NA2011 marks and GNSS vectors in Alaska network. ..............................................................57
+Figure 2.17. NA2011 marks and GNSS vectors in Pacific network. ..............................................................58
+Figure 2.18. Kernel density plot of CONUS passive control marks for search radius of 100 km. .................61
+Figure 2.19. Evolution of CONUS and Alaska networks (1983-1989, 1990-1993, and 1994-1997).............63
+
+xi
+
+

@@ -1,0 +1,2645 @@
+{
+  "note": "The sources ledger (trust/freshness). One row per tracked standard, model, dataset, or regulation. lastVerified is when a maintainer confirmed the current edition at the issuer (null when never checked); verificationNote says how. The build gates in tools/trust/ledger.test.mjs enforce coverage, editions, overdue checks, model validity, and stamps that only move forward.",
+  "sources": [
+    {
+      "id": "a5",
+      "name": "A5 pentagonal index",
+      "issuer": "A5 project",
+      "currentEdition": "pre-1.0",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": null,
+      "verificationNote": "Not cited yet (experimental per the launch plan).",
+      "freeAccessUrl": "https://a5geo.org/docs",
+      "matchTerms": [
+        "A5 pentagonal"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "aashto-green-book",
+      "name": "AASHTO A Policy on Geometric Design of Highways and Streets (Green Book)",
+      "issuer": "American Association of State Highway and Transportation Officials",
+      "currentEdition": "7th edition",
+      "currentReleaseDate": "2018-09-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-20",
+      "verificationNote": "Checked at the AASHTO store on 2026-09-20: 7th edition, 2018. Cited for the design K tables, which are not reproduced: the vertical-curve tool takes K as an input.",
+      "freeAccessUrl": "https://store.transportation.org/Item/CollectionDetail/180",
+      "matchTerms": [
+        "Geometric Design of Highways and Streets",
+        "Green Book"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "aim",
+      "name": "Aeronautical Information Manual",
+      "issuer": "FAA",
+      "currentEdition": "current",
+      "currentReleaseDate": null,
+      "cycleMonths": 6,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Checked at the issuer on 2026-09-23: the basic AIM with Changes 1, 2, and 3 (Change 3 dated July 9, 2026). Holding paragraph 5-3-8j: entry procedures FIG 5-3-4, maximum holding airspeeds TBL 5-3-24.",
+      "freeAccessUrl": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+      "matchTerms": [
+        "Aeronautical Information Manual"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "alduchov",
+      "name": "Alduchov and Eskridge (1996) Magnus form",
+      "issuer": "Journal of Applied Meteorology",
+      "currentEdition": "Vol. 35, No. 4",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://doi.org/10.1175/1520-0450(1996)035%3C0601:IMFAOS%3E2.0.CO;2",
+      "matchTerms": [
+        "Improved Magnus form"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "alduchov-eskridge-1996",
+      "name": "Improved Magnus Form Approximation of Saturation Vapor Pressure",
+      "issuer": "Alduchov and Eskridge, Journal of Applied Meteorology",
+      "currentEdition": "Vol. 35, No. 4 (1996)",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "A journal paper; the coefficients 6.1094 hPa, 17.625, and 243.04 °C are its AERK set.",
+      "freeAccessUrl": "https://doi.org/10.1175/1520-0450(1996)035%3C0601:IMFAOS%3E2.0.CO;2",
+      "matchTerms": [
+        "Improved Magnus Form Approximation"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "alta-nsps",
+      "name": "Minimum Standard Detail Requirements for ALTA/NSPS Land Title Surveys",
+      "issuer": "ALTA and NSPS",
+      "currentEdition": "2026 standards, effective February 23, 2026",
+      "currentReleaseDate": "2026-02-23",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": "2026-02-23",
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Sections 3.E.i and 3.E.v read in the official PDF (v. 11.13.2025) on 2026-09-22. Values in data/regulations.json.",
+      "freeAccessUrl": "https://cdn.ymaws.com/nsps.us.com/resource/resmgr/alta_standards/2026_OFFICIAL_FINAL_PDF_ALTA.pdf",
+      "matchTerms": [
+        "ALTA/NSPS",
+        "Minimum Standard Detail Requirements for ALTA/NSPS"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": true
+    },
+    {
+      "id": "asprs-las-1-4",
+      "name": "LAS Specification 1.4 R15",
+      "issuer": "ASPRS",
+      "currentEdition": "1.4 R15 (2019-07-09)",
+      "currentReleaseDate": "2019-07-09",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Minimum point data record sizes for formats 0 to 10 and the 375-byte header read in R15 on 2026-09-22; ASPRS allows unlimited distribution with attribution, and asprs.org's own copy was not reachable.",
+      "freeAccessUrl": "https://paulbourke.net/dataformats/laz/LAS_1_4_r15.pdf",
+      "matchTerms": [
+        "LAS Specification 1.4"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "asprs-pas",
+      "name": "ASPRS Positional Accuracy Standards for Digital Geospatial Data",
+      "issuer": "ASPRS",
+      "currentEdition": "Edition 2",
+      "currentReleaseDate": "2024-01-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://my.asprs.org/MBRR/iCore/Store/StoreLayouts/Item_Detail.aspx?iProductCode=PAS2024&Category=PUB",
+      "matchTerms": [
+        "ASPRS Positional Accuracy Standards"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "bauersfeld-multicopter-endurance",
+      "name": "Range, Endurance, and Optimal Speed Estimates for Multicopters",
+      "issuer": "IEEE Robotics and Automation Letters (Bauersfeld and Scaramuzza)",
+      "currentEdition": "Vol. 7, No. 2, pp. 2953-2960",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Journal version (DOI 10.1109/LRA.2022.3145063, April 2022) confirmed by search on 2026-09-23; the worked example was read in the free arXiv copy (2109.04741), Sec. VII-E.",
+      "freeAccessUrl": "https://arxiv.org/abs/2109.04741",
+      "matchTerms": [
+        "Optimal Speed Estimates for Multicopters"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "bing-tiles",
+      "name": "Bing Maps Tile System",
+      "issuer": "Microsoft",
+      "currentEdition": "Online documentation",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://learn.microsoft.com/en-us/bingmaps/articles/bing-maps-tile-system",
+      "matchTerms": [
+        "Bing Maps Tile System"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "blm-manual",
+      "name": "Manual of Surveying Instructions (BLM)",
+      "issuer": "Bureau of Land Management",
+      "currentEdition": "2009 Manual",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.blm.gov/sites/default/files/Manual_Of_Surveying_Instructions_2009.pdf",
+      "matchTerms": [
+        "Manual of Surveying Instructions"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "bolton-1980",
+      "name": "The Computation of Equivalent Potential Temperature (Bolton)",
+      "issuer": "American Meteorological Society, Monthly Weather Review",
+      "currentEdition": "Vol. 108, No. 7",
+      "currentReleaseDate": "1980-07-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Checked on 2026-09-22: the DOI resolves to Monthly Weather Review vol. 108, issue 7, page 1046 at journals.ametsoc.org. A published article, not revised.",
+      "freeAccessUrl": "https://doi.org/10.1175/1520-0493(1980)108%3C1046:TCOEPT%3E2.0.CO;2",
+      "matchTerms": [
+        "The Computation of Equivalent Potential Temperature"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "bowditch",
+      "name": "The American Practical Navigator (Bowditch), NGA Pub. No. 9",
+      "issuer": "National Geospatial-Intelligence Agency",
+      "currentEdition": "2024 edition",
+      "currentReleaseDate": null,
+      "cycleMonths": 60,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: NGA's publications API serves Bowditch_Vol_1.pdf and Bowditch_Vol_2.pdf, both titled 2024 EDITION, © 2024 NGA.",
+      "freeAccessUrl": "https://msi.nga.mil/Publications/APN",
+      "matchTerms": [
+        "American Practical Navigator"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "brown",
+      "name": "Brown's Boundary Control and Legal Principles",
+      "issuer": "Wiley",
+      "currentEdition": "7th edition",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.wiley.com/en-us/Introduction+to+Random+Signals+and+Applied+Kalman+Filtering-p-9780470609699",
+      "matchTerms": [
+        "Brown's Boundary Control"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "cfr-14-1",
+      "name": "14 CFR Part 1 definitions",
+      "issuer": "FAA (eCFR)",
+      "currentEdition": "eCFR",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. Night and flight-time definitions.",
+      "freeAccessUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-A/part-1",
+      "matchTerms": [
+        "14 CFR 1.1"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": false
+    },
+    {
+      "id": "cfr-14-107",
+      "name": "14 CFR Part 107",
+      "issuer": "FAA (eCFR)",
+      "currentEdition": "eCFR",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. Values in data/regulations.json.",
+      "freeAccessUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107",
+      "matchTerms": [
+        "14 CFR Part 107",
+        "14 CFR 107"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": false
+    },
+    {
+      "id": "cfr-14-61",
+      "name": "14 CFR Part 61",
+      "issuer": "FAA (eCFR)",
+      "currentEdition": "eCFR",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-61",
+      "matchTerms": [
+        "14 CFR 61"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": false
+    },
+    {
+      "id": "cfr-14-89",
+      "name": "14 CFR Part 89 Remote ID",
+      "issuer": "FAA (eCFR)",
+      "currentEdition": "eCFR",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18.",
+      "freeAccessUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89",
+      "matchTerms": [
+        "14 CFR Part 89",
+        "Part 89"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": false
+    },
+    {
+      "id": "cfr-14-91",
+      "name": "14 CFR Part 91",
+      "issuer": "FAA (eCFR)",
+      "currentEdition": "eCFR",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Sections 91.151 and 91.167 checked at the issuer on 2026-09-22. Values in data/regulations.json.",
+      "freeAccessUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91",
+      "matchTerms": [
+        "14 CFR Part 91",
+        "14 CFR 91"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": false
+    },
+    {
+      "id": "cfr-47-15",
+      "name": "47 CFR Part 15",
+      "issuer": "FCC (eCFR)",
+      "currentEdition": "eCFR",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Section 15.247 read through the eCFR API on 2026-09-22. Values in data/regulations.json.",
+      "freeAccessUrl": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15",
+      "matchTerms": [
+        "47 CFR Part 15",
+        "47 CFR 15"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": false
+    },
+    {
+      "id": "copernicus-dem",
+      "name": "Copernicus DEM GLO-30",
+      "issuer": "ESA and European Commission",
+      "currentEdition": "GLO-30",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": null,
+      "verificationNote": "Not cited yet.",
+      "freeAccessUrl": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "matchTerms": [
+        "Copernicus DEM"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "de-berg-cg",
+      "name": "de Berg et al. (2008) Computational Geometry: Algorithms and Applications",
+      "issuer": "Springer",
+      "currentEdition": "3rd edition",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "DOI resolved at Crossref on 2026-09-22 (Springer, 2008, the third edition); newer editions not yet checked at the publisher.",
+      "freeAccessUrl": "https://doi.org/10.1007/978-3-540-77974-2",
+      "matchTerms": [
+        "Computational Geometry: Algorithms and Applications"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "douglas-peucker",
+      "name": "Douglas and Peucker (1973) line reduction",
+      "issuer": "Cartographica",
+      "currentEdition": "Vol. 10, No. 2",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "DOI resolved at doi.org on 2026-09-22; a journal article, so its edition does not change.",
+      "freeAccessUrl": "https://doi.org/10.3138/FM57-6770-U75U-7727",
+      "matchTerms": [
+        "Algorithms for the reduction of the number of points required to represent a digitized line or its caricature"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "easa-guidelines",
+      "name": "EASA Guidelines for UAS operations in the open and specific category",
+      "issuer": "EASA",
+      "currentEdition": "Issue 03, 17 July 2025",
+      "currentReleaseDate": "2025-07-17",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Checked at the issuer on 2026-09-23: the download is Issue 03 of 17 July 2025, with the VLOS procedure (ALOS 327 x CD + 20 m, 490 x CD + 30 m; DLOS 0.3 x GV, where the ground visibility \"minimum value should be at least 5 km\") unchanged. Its footnote points to the LBA guidance (ledger row lba-flight-geography), which caps GV at 5 km and whose section 7.1 table is used as the worked example.",
+      "freeAccessUrl": "https://www.easa.europa.eu/en/downloads/139435/en",
+      "matchTerms": [
+        "Guidelines for UAS operations"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "egm2008",
+      "name": "EGM2008 geoid",
+      "issuer": "NGA",
+      "currentEdition": "EGM2008",
+      "currentReleaseDate": "2008-04-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": null,
+      "verificationNote": "Not cited yet.",
+      "freeAccessUrl": "https://earth-info.nga.mil/index.php?dir=wgs84&action=egm2008",
+      "matchTerms": [
+        "EGM2008"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "egm96",
+      "name": "EGM96 geopotential model and geoid",
+      "issuer": "NASA GSFC and NIMA (NGA)",
+      "currentEdition": "NASA/TP-1998-206861",
+      "currentReleaseDate": "1998-07-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. Grid from GeographicLib egm96-15 (2009-08-29).",
+      "freeAccessUrl": "https://ntrs.nasa.gov/citations/19980218814",
+      "matchTerms": [
+        "EGM96"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "eiter-mannila",
+      "name": "Computing Discrete Fréchet Distance (Eiter and Mannila)",
+      "issuer": "Technische Universität Wien, Christian Doppler Laboratory for Expert Systems",
+      "currentEdition": "Technical Report CD-TR 94/64",
+      "currentReleaseDate": "1994-04-25",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Checked on 2026-09-22 at the authors' archive: the PDF's title page reads CD-TR 94/64, April 25, 1994. A fixed technical report, not revised.",
+      "freeAccessUrl": "https://www.kr.tuwien.ac.at/staff/eiter/et-archive/files/cdtr9464.pdf",
+      "matchTerms": [
+        "Computing Discrete Fréchet Distance"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "epsg",
+      "name": "EPSG Geodetic Parameter Dataset",
+      "issuer": "IOGP",
+      "currentEdition": "v10.094, as shipped in PROJ 9.3.0",
+      "currentReleaseDate": null,
+      "cycleMonths": 3,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked on 2026-09-19: proj.db in PROJ 9.3.0 (pyproj 3.6.1) reports EPSG v10.094; used for the SPCS83 zones and the legacy-datum transformations.",
+      "freeAccessUrl": "https://epsg.org/search/by-name",
+      "matchTerms": [
+        "EPSG Geodetic Parameter",
+        "EPSG dataset"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "espenak-meeus",
+      "name": "Espenak and Meeus Delta T polynomials",
+      "issuer": "NASA GSFC",
+      "currentEdition": "Five Millennium Canon",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://eclipse.gsfc.nasa.gov/SEhelp/deltatpoly2004.html",
+      "matchTerms": [
+        "Polynomial Expressions for Delta T"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "etsi-en-300-328",
+      "name": "ETSI EN 300 328",
+      "issuer": "ETSI",
+      "currentEdition": "V2.2.2 (2019-07)",
+      "currentReleaseDate": "2019-07-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Clauses 4.3.1.2 and 4.3.2.2 read in the V2.2.2 PDF on 2026-09-22. Values in data/regulations.json.",
+      "freeAccessUrl": "https://www.etsi.org/deliver/etsi_en/300300_300399/300328/02.02.02_60/en_300328v020202p.pdf",
+      "matchTerms": [
+        "EN 300 328"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": true
+    },
+    {
+      "id": "eu-2019-945",
+      "name": "Regulation (EU) 2019/945",
+      "issuer": "European Commission",
+      "currentEdition": "as amended",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://eur-lex.europa.eu/eli/reg_del/2019/945/oj",
+      "matchTerms": [
+        "2019/945"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": false
+    },
+    {
+      "id": "eu-2019-947",
+      "name": "Regulation (EU) 2019/947",
+      "issuer": "European Commission",
+      "currentEdition": "as amended",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://eur-lex.europa.eu/eli/reg_impl/2019/947/oj",
+      "matchTerms": [
+        "2019/947"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "in-force",
+      "editionCheck": false
+    },
+    {
+      "id": "faa-7900-5",
+      "name": "FAA Order JO 7900.5 Surface Weather Observing",
+      "issuer": "FAA",
+      "currentEdition": "JO 7900.5E",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.faa.gov/documentLibrary/media/Order/JO_7900.5E_CHANGE_1.pdf",
+      "matchTerms": [
+        "JO 7900.5"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "faa-ac-150-5340-1",
+      "name": "AC 150/5340-1 Standards for Airport Markings",
+      "issuer": "FAA",
+      "currentEdition": "AC 150/5340-1M",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.faa.gov/airports/resources/advisory_circulars/",
+      "matchTerms": [
+        "AC 150/5340-1"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "faa-afh",
+      "name": "Airplane Flying Handbook",
+      "issuer": "FAA",
+      "currentEdition": "FAA-H-8083-3C",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+      "matchTerms": [
+        "Airplane Flying Handbook"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "faa-awh",
+      "name": "Aviation Weather Handbook",
+      "issuer": "FAA",
+      "currentEdition": "FAA-H-8083-28B",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Checked at the issuer on 2026-09-23: FAA-H-8083-28B (page updated 2026-04-13) supersedes FAA-H-8083-28A (2024). Every cited part was compared against 28A: section 8.4, section 3.4.2.14 with tables 3-17 and 3-18, section 24.4 with table 24-3, and section 27.2 changed only in wording; 28B corrects the FB coding example to 750252, matching table 27-1; the TAF chapter moved from 27.3 to 27.4 with its examples unchanged.",
+      "freeAccessUrl": "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28-aviation-weather-handbook",
+      "matchTerms": [
+        "Aviation Weather Handbook"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "faa-ifh",
+      "name": "Instrument Flying Handbook",
+      "issuer": "FAA",
+      "currentEdition": "FAA-H-8083-15B",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf",
+      "matchTerms": [
+        "Instrument Flying Handbook"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "faa-iph",
+      "name": "Instrument Procedures Handbook",
+      "issuer": "FAA",
+      "currentEdition": "FAA-H-8083-16B",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook",
+      "matchTerms": [
+        "Instrument Procedures Handbook"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "faa-jo-7930-2",
+      "name": "Notices to Air Missions (NOTAM), FAA Order JO 7930.2",
+      "issuer": "FAA",
+      "currentEdition": "JO 7930.2U",
+      "currentReleaseDate": "2025-08-10",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Edition and effective date read at the issuer on 2026-09-22.",
+      "freeAccessUrl": "https://www.faa.gov/air_traffic/publications/atpubs/notam_html/",
+      "matchTerms": [
+        "FAA Order JO 7930.2"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "faa-phak",
+      "name": "Pilot's Handbook of Aeronautical Knowledge",
+      "issuer": "FAA",
+      "currentEdition": "FAA-H-8083-25C",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: the handbook page links faa-h-8083-25c.pdf. Worked examples for pressure altitude, density altitude, runway wind components, and the wind triangle taken from it.",
+      "freeAccessUrl": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+      "matchTerms": [
+        "Pilot's Handbook of Aeronautical Knowledge"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "faa-wbh",
+      "name": "Aircraft Weight and Balance Handbook",
+      "issuer": "FAA",
+      "currentEdition": "FAA-H-8083-1B",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.faa.gov/sites/faa.gov/files/2023-09/Weight_Balance_Handbook.pdf",
+      "matchTerms": [
+        "Aircraft Weight and Balance Handbook"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "fgdc-usng",
+      "name": "United States National Grid",
+      "issuer": "FGDC",
+      "currentEdition": "FGDC-STD-011-2001",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: fgdc.gov serves FGDC-STD-011-2001 (PDF).",
+      "freeAccessUrl": "https://www.fgdc.gov/standards/projects/usng/fgdc_std_011_2001_usng.pdf",
+      "matchTerms": [
+        "FGDC-STD-011-2001",
+        "United States National Grid"
+      ]
+    },
+    {
+      "id": "flir-3x3",
+      "name": "How Far Can You Measure with a Thermal Camera?",
+      "issuer": "Teledyne FLIR",
+      "currentEdition": "Web article (2023-09-12)",
+      "currentReleaseDate": "2023-09-12",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Read on 2026-09-22: at least 3 x 3 pixels on a target for an accurate temperature measurement.",
+      "freeAccessUrl": "https://www.flir.com/discover/professional-tools/how-far-can-you-measure-with-a-thermal-camera/",
+      "matchTerms": [
+        "How Far Can You Measure with a Thermal Camera"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "gao-1996",
+      "name": "NDWI - A normalized difference water index for remote sensing of vegetation liquid water from space",
+      "issuer": "Gao, B.-C., Remote Sensing of Environment",
+      "currentEdition": "Volume 58, issue 3, pages 257-266",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1016/S0034-4257(96)00067-3",
+      "matchTerms": [
+        "vegetation liquid water from space"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "geographiclib",
+      "name": "GeographicLib",
+      "issuer": "C. F. F. Karney",
+      "currentEdition": "GeographicLib 2.x",
+      "currentReleaseDate": null,
+      "cycleMonths": 12,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. GeographicLib 2.7 installed for GeoidEval parity.",
+      "freeAccessUrl": "https://geographiclib.sourceforge.io/C++/doc/index.html",
+      "matchTerms": [
+        "GeographicLib"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "geohash",
+      "name": "Geohash",
+      "issuer": "G. Niemeyer",
+      "currentEdition": "Original description",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://web.archive.org/web/20080305223755/http://geohash.org/site/tips.html",
+      "matchTerms": [
+        "Geohash"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "geoid18",
+      "name": "GEOID18 hybrid geoid",
+      "issuer": "NOAA NGS",
+      "currentEdition": "GEOID18",
+      "currentReleaseDate": "2019-10-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": null,
+      "verificationNote": "Not cited yet.",
+      "freeAccessUrl": "https://geodesy.noaa.gov/GEOID/GEOID18/",
+      "matchTerms": [
+        "GEOID18"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "ghilani",
+      "name": "Elementary Surveying: An Introduction to Geomatics",
+      "issuer": "Pearson",
+      "currentEdition": "16th edition",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Checked on 2026-09-23 against Pearson's catalog page: the 16th edition (2021, print ISBN 9780136822806) is current. Its chapters 4, 5, 6, 10, 11, 12, 24, 25, and 26, the ones the tools cite, keep the 15th edition's numbers and subjects.",
+      "freeAccessUrl": "https://www.pearson.com/en-us/subject-catalog/p/elementary-surveying-an-introduction-to-geomatics/P200000003148",
+      "matchTerms": [
+        "Elementary Surveying"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "gpx",
+      "name": "GPX: the GPS Exchange Format",
+      "issuer": "TopoGrafix",
+      "currentEdition": "GPX 1.1",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-19",
+      "verificationNote": "GPX 1.1 schema (2004) is the current version at topografix.com.",
+      "freeAccessUrl": "https://www.topografix.com/gpx.asp",
+      "matchTerms": [
+        "GPX"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "gracey",
+      "name": "Gracey, NASA RP-1046",
+      "issuer": "NASA",
+      "currentEdition": "NASA RP-1046",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://ntrs.nasa.gov/citations/19800015804",
+      "matchTerms": [
+        "NASA Reference Publication 1046"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "grs80",
+      "name": "Geodetic Reference System 1980",
+      "issuer": "IAG",
+      "currentEdition": "Journal of Geodesy 74(1)",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://doi.org/10.1007/s001900050278",
+      "matchTerms": [
+        "Geodetic Reference System 1980"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "h3",
+      "name": "H3 hexagonal index",
+      "issuer": "Uber and H3 contributors",
+      "currentEdition": "H3 4.x",
+      "currentReleaseDate": null,
+      "cycleMonths": 12,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://h3geo.org/docs/core-library/overview",
+      "matchTerms": [
+        "H3: A Hexagonal"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "h3o",
+      "name": "h3o (Rust H3)",
+      "issuer": "Hydronium Labs",
+      "currentEdition": "0.11.0",
+      "currentReleaseDate": null,
+      "cycleMonths": 6,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://github.com/HydroniumLabs/h3o",
+      "matchTerms": [
+        "h3o"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "horn-1981",
+      "name": "Hill shading and the reflectance map",
+      "issuer": "Horn, B. K. P., Proceedings of the IEEE",
+      "currentEdition": "Volume 69, issue 1, pages 14-47",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1109/PROC.1981.11918",
+      "matchTerms": [
+        "Hill shading and the reflectance map"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "huete-1988",
+      "name": "A soil-adjusted vegetation index (SAVI)",
+      "issuer": "Huete, A. R., Remote Sensing of Environment",
+      "currentEdition": "Volume 25, issue 3, pages 295-309",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1016/0034-4257(88)90106-X",
+      "matchTerms": [
+        "soil-adjusted vegetation index"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "huete-2002",
+      "name": "Overview of the radiometric and biophysical performance of the MODIS vegetation indices",
+      "issuer": "Huete, A., Didan, K., Miura, T., Rodriguez, E. P., Gao, X., and Ferreira, L. G., Remote Sensing of Environment",
+      "currentEdition": "Volume 83, issues 1-2, pages 195-213",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1016/S0034-4257(02)00096-2",
+      "matchTerms": [
+        "MODIS vegetation indices"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "currentReleaseDate": "2026-02",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "iaru-vhf-handbook",
+      "name": "IARU Region 1 VHF Managers Handbook",
+      "issuer": "IARU Region 1",
+      "currentEdition": "IARU Region 1 VHF Managers Handbook, version 10.03",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: the handbooks page links VHF_Handbook_V10_03_final.pdf (February 2026).",
+      "freeAccessUrl": "https://www.iaru-r1.org/wp-content/uploads/2026/02/VHF_Handbook_V10_03_final.pdf",
+      "matchTerms": [
+        "VHF Managers Handbook"
+      ]
+    },
+    {
+      "id": "icao-7488",
+      "name": "Manual of the ICAO Standard Atmosphere (Doc 7488)",
+      "issuer": "ICAO",
+      "currentEdition": "3rd edition",
+      "currentReleaseDate": "1993-01-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://store.icao.int/en/manual-of-the-icao-standard-atmosphere-extended-to-80-kilometres-262500-feet-doc-7488",
+      "matchTerms": [
+        "Manual of the ICAO Standard Atmosphere"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "icao-8168",
+      "name": "ICAO Doc 8168 PANS-OPS",
+      "issuer": "ICAO",
+      "currentEdition": "Doc 8168",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": null,
+      "verificationNote": "Sold by ICAO, not read at the issuer. The Volume I holding-entry wording (entry by heading, a 5-degree zone of flexibility on the sector boundaries) was checked on 2026-09-23 in Transport Canada AIM RAC 10.5, which adopts it.",
+      "freeAccessUrl": "https://store.icao.int/en/procedures-for-air-navigation-services-pans-aircraft-operations-volume-i-flight-procedures-doc-8168",
+      "matchTerms": [
+        "Doc 8168",
+        "PANS-OPS"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "icao-annex5",
+      "name": "ICAO Annex 5 Units of Measurement",
+      "issuer": "ICAO",
+      "currentEdition": "5th edition",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://store.icao.int/en/annex-5-units-of-measurement-to-be-used-in-the-air-and-ground-services",
+      "matchTerms": [
+        "Annex 5 to the Convention"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "ieee-754",
+      "name": "IEEE Standard for Floating-Point Arithmetic (IEEE 754)",
+      "issuer": "Institute of Electrical and Electronics Engineers",
+      "currentEdition": "IEEE 754-2019",
+      "currentReleaseDate": "2019-07-22",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Checked at the IEEE standards page on 2026-09-22: 754-2019 is the current edition, superseding 754-2008.",
+      "freeAccessUrl": "https://standards.ieee.org/ieee/754/6210/",
+      "matchTerms": [
+        "Floating-Point Arithmetic",
+        "IEEE 754"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "iers-bulletin-c",
+      "name": "IERS Bulletin C (leap seconds)",
+      "issuer": "IERS",
+      "currentEdition": "Bulletin C 72",
+      "currentReleaseDate": "2026-07-06",
+      "cycleMonths": 6,
+      "nextExpected": "2027-01-15",
+      "validFrom": null,
+      "validTo": "2027-06-30",
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. Bulletin C 72: no leap second through 2027-06-30.",
+      "freeAccessUrl": "https://datacenter.iers.org/data/latestVersion/bulletinC.txt",
+      "matchTerms": [
+        "IERS Bulletin C"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "iers-itrf2020-transfo",
+      "name": "ITRF2020 transformation parameters to past ITRFs",
+      "issuer": "IERS ITRF Center (IGN)",
+      "currentEdition": "Transfo-ITRF2020_TRFs.txt",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: itrf.ign.fr serves Transfo-ITRF2020_TRFs.txt; values match PROJ data/ITRF2020.",
+      "freeAccessUrl": "https://itrf.ign.fr/docs/solutions/itrf2020/Transfo-ITRF2020_TRFs.txt",
+      "matchTerms": [
+        "ITRF2020: transformation parameters"
+      ]
+    },
+    {
+      "id": "igrf",
+      "name": "International Geomagnetic Reference Field",
+      "issuer": "IAGA V-MOD",
+      "currentEdition": "IGRF-14",
+      "currentReleaseDate": "2024-12-01",
+      "cycleMonths": 60,
+      "nextExpected": "2029-12-31",
+      "validFrom": "1900-01-01",
+      "validTo": "2029-12-31",
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. igrf14coeffs.txt from NOAA NGDC.",
+      "freeAccessUrl": "https://www.ncei.noaa.gov/products/international-geomagnetic-reference-field",
+      "matchTerms": [
+        "International Geomagnetic Reference Field"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "iogp-g7-2",
+      "name": "IOGP Guidance Note 7-2: Coordinate Conversions and Transformations",
+      "issuer": "IOGP",
+      "currentEdition": "Revised September 2019",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: iogp.org serves 373-07-02.pdf, Revised September 2019.",
+      "freeAccessUrl": "https://www.iogp.org/wp-content/uploads/2019/09/373-07-02.pdf",
+      "matchTerms": [
+        "IOGP Publication 373-7-2"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "is-gps-200",
+      "name": "IS-GPS-200 GPS interface specification",
+      "issuer": "U.S. Space Force",
+      "currentEdition": "IS-GPS-200N",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Checked at the issuer on 2026-09-23: IS-GPS-200N is the current revision, amended by IRN-IS-200N-003 and IRN-IS-200N-004 (2026-06-16). The IRNs were not reviewed against the cited sections.",
+      "freeAccessUrl": "https://www.gps.gov/interface-control-documents-icds-interface-specifications-iss",
+      "matchTerms": [
+        "IS-GPS-200"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "iso6709",
+      "name": "ISO 6709 Geographic point location",
+      "issuer": "ISO",
+      "currentEdition": "ISO 6709:2022",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.iso.org/standard/75147.html",
+      "matchTerms": [
+        "ISO 6709"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "itrf2020-pmm",
+      "name": "ITRF2020 Plate Motion Model",
+      "issuer": "Altamimi et al. (AGU, Geophysical Research Letters)",
+      "currentEdition": "e2023GL106373",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked on 2026-09-19: the DOI redirects to the AGU article at Wiley (which refuses scripted requests); rates match PROJ data/ITRF2020 (from IGN ITRF2020-PMM.dat).",
+      "freeAccessUrl": "https://doi.org/10.1029/2023GL106373",
+      "matchTerms": [
+        "ITRF2020 Plate Motion Model"
+      ]
+    },
+    {
+      "id": "itu-r-p525",
+      "name": "Recommendation ITU-R P.525-4: Calculation of free-space attenuation",
+      "issuer": "International Telecommunication Union",
+      "currentEdition": "P.525-4 (08/2019)",
+      "currentReleaseDate": "2019-08-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Edition from the ITU-R recommendation list; not re-checked at the issuer (its site did not answer a scripted request).",
+      "freeAccessUrl": "https://www.itu.int/rec/R-REC-P.525-4-201908-I/en",
+      "matchTerms": [
+        "ITU-R P.525"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "itu-r-p530",
+      "name": "ITU-R P.530, terrestrial line-of-sight propagation",
+      "issuer": "International Telecommunication Union",
+      "currentEdition": "P.530-19 (09/2025)",
+      "currentReleaseDate": "2025-09",
+      "cycleMonths": 36,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: P.530-19 (09/2025) is in force.",
+      "freeAccessUrl": "https://www.itu.int/rec/R-REC-P.530",
+      "matchTerms": [
+        "ITU-R P.530"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "jiang-2008",
+      "name": "Development of a two-band enhanced vegetation index without a blue band",
+      "issuer": "Jiang, Z., Huete, A. R., Didan, K., and Miura, T., Remote Sensing of Environment",
+      "currentEdition": "Volume 112, issue 10, pages 3833-3845",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1016/j.rse.2008.06.006",
+      "matchTerms": [
+        "two-band enhanced vegetation index"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "karney-geod",
+      "name": "Karney (2013) Algorithms for geodesics",
+      "issuer": "Journal of Geodesy",
+      "currentEdition": "Vol. 87, No. 1",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://doi.org/10.1007/s00190-012-0578-z",
+      "matchTerms": [
+        "Algorithms for geodesics"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "karney-intersect",
+      "name": "Karney (2024) Geodesic intersections",
+      "issuer": "Journal of Surveying Engineering",
+      "currentEdition": "Vol. 150, No. 3",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "DOI resolved and bibliographic data read from Crossref on 2026-09-22; a journal article, so its edition does not change.",
+      "freeAccessUrl": "https://doi.org/10.1061/JSUED2.SUENG-1483",
+      "matchTerms": [
+        "Geodesic intersections"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "karney-rhumb-area",
+      "name": "Karney (2024) The area of rhumb polygons",
+      "issuer": "Studia Geophysica et Geodaetica",
+      "currentEdition": "Vol. 68, No. 3-4",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "DOI resolved and bibliographic data read from Crossref on 2026-09-22; a journal article, so its edition does not change.",
+      "freeAccessUrl": "https://doi.org/10.1007/s11200-024-0709-z",
+      "matchTerms": [
+        "The area of rhumb polygons"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "karney-tm",
+      "name": "Karney (2011) Transverse Mercator",
+      "issuer": "Journal of Geodesy",
+      "currentEdition": "Vol. 85, No. 8",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://doi.org/10.1007/s00190-011-0445-3",
+      "matchTerms": [
+        "Transverse Mercator with an accuracy of a few nanometers"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "key-benson-2006",
+      "name": "Landscape Assessment (LA): sampling and analysis methods, in FIREMON: Fire Effects Monitoring and Inventory System",
+      "issuer": "Key, C. H., and Benson, N. C., USDA Forest Service, Rocky Mountain Research Station",
+      "currentEdition": "General Technical Report RMRS-GTR-164-CD, pages LA-1 to LA-55",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at USDA Forest Service Treesearch on 2026-09-22: RMRS-GTR-164-CD, 2006. The report is a fixed technical report with no later edition.",
+      "freeAccessUrl": "https://www.fs.usda.gov/research/treesearch/24066",
+      "matchTerms": [
+        "Landscape Assessment",
+        "FIREMON"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "landgate-edmi-manual",
+      "name": "The Survey Instrumentation Calibration Technical User Manual",
+      "issuer": "Landgate (Western Australian Land Information Authority) with ICSM",
+      "currentEdition": "Online edition, updated 24 November 2025",
+      "currentReleaseDate": "2025-11-24",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Section 4.2.3 read at the issuer on 2026-09-22: the IAG 1999 Resolution 3 closed formula (equations 4.6 and 4.7) and the first velocity correction (equation 4.1).",
+      "freeAccessUrl": "https://medjil0.lb.landgate.wa.gov.au/calibrationguide/read_manual/edmi_calibration_manual.html",
+      "matchTerms": [
+        "Survey Instrumentation Calibration Technical User Manual"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "landsat-scale-factor",
+      "name": "How do I use a scale factor with Landsat Level-2 science products?",
+      "issuer": "United States Geological Survey",
+      "currentEdition": "USGS FAQ, read 2026-09-22",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Read at the USGS on 2026-09-22: Collection 2 surface reflectance scale factor 0.0000275 with an additive offset of -0.2, valid range 7,273 to 43,636, fill value 0, and the worked example giving 0.313 from 18,639. A living FAQ page rather than an edition.",
+      "freeAccessUrl": "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products",
+      "matchTerms": [
+        "scale factor with Landsat Level-2"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "lba-flight-geography",
+      "name": "LBA Guidance for Dimensioning of Flight Geography, Contingency Volume and Ground Risk Buffer",
+      "issuer": "Luftfahrt-Bundesamt",
+      "currentEdition": "Revision 1.7, 26 November 2024",
+      "currentReleaseDate": "2024-11-26",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Checked at the issuer on 2026-09-23: the English PDF linked from the EASA guidelines' VLOS footnote is revision 1.7 of 26 November 2024. Section 7 sets DLOS = 0.3 x GV with GVmax = 5 km; the section 7.1 table is valid for 5 km or more.",
+      "freeAccessUrl": "https://www.lba.de/SharedDocs/Downloads/DE/B/B5_UAS/Leitfaden_FG_CV_GRB_eng.pdf?__blob=publicationFile&v=2",
+      "matchTerms": [
+        "Guidance for Dimensioning of Flight Geography"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "leishman",
+      "name": "Principles of Helicopter Aerodynamics",
+      "issuer": "Cambridge University Press",
+      "currentEdition": "2nd edition",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://doi.org/10.1017/CBO9780511809569",
+      "matchTerms": [
+        "Principles of Helicopter Aerodynamics"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "mcfeeters-1996",
+      "name": "The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features",
+      "issuer": "McFeeters, S. K., International Journal of Remote Sensing",
+      "currentEdition": "Volume 17, issue 7, pages 1425-1432",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1080/01431169608948714",
+      "matchTerms": [
+        "delineation of open water features"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "meeus",
+      "name": "Astronomical Algorithms",
+      "issuer": "Willmann-Bell",
+      "currentEdition": "2nd edition",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.willbell.com/math/mc1.htm",
+      "matchTerms": [
+        "Astronomical Algorithms"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "nadcon5",
+      "name": "NADCON5 datum transformations",
+      "issuer": "NOAA NGS",
+      "currentEdition": "NOAA TM NOS NGS 84; grids release 20160901",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: NOAA TM NOS NGS 84 is served by geodesy.noaa.gov; the CONUS NAD 27 grid is the 20160901 release, via PROJ-data.",
+      "freeAccessUrl": "https://geodesy.noaa.gov/NADCON5/",
+      "matchTerms": [
+        "NADCON5",
+        "NADCON 5"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "nga-gars",
+      "name": "Global Area Reference System",
+      "issuer": "NGA",
+      "currentEdition": "NGA GARS web description",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: the NGA coordinate systems page describes GARS.",
+      "freeAccessUrl": "https://earth-info.nga.mil/index.php?dir=coordsys&action=coordsys#tab_gars",
+      "matchTerms": [
+        "Global Area Reference System"
+      ]
+    },
+    {
+      "id": "nga-mgrs",
+      "name": "NGA.STND.0037 MGRS",
+      "issuer": "NGA",
+      "currentEdition": "NGA.STND.0037_2.0.0_GRIDS",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://earth-info.nga.mil/php/download.php?file=coord-mgrs",
+      "matchTerms": [
+        "NGA.STND.0037",
+        "Military Grid Reference System"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "nga-utmups",
+      "name": "NGA.SIG.0012 UTM and UPS",
+      "issuer": "NGA",
+      "currentEdition": "NGA.SIG.0012_2.0.0_UTMUPS",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://earth-info.nga.mil/php/download.php?file=coord-utmups",
+      "matchTerms": [
+        "NGA.SIG.0012",
+        "The Universal Grids and the Transverse Mercator"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "nga-wgs84",
+      "name": "Department of Defense World Geodetic System 1984",
+      "issuer": "NGA",
+      "currentEdition": "NGA.STND.0036_1.0.0_WGS84",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: the NGA download serves NGA.STND.0036_1.0.0_WGS84.pdf.",
+      "freeAccessUrl": "https://earth-info.nga.mil/php/download.php?file=coord-wgs84",
+      "matchTerms": [
+        "NGA.STND.0036",
+        "World Geodetic System 1984"
+      ]
+    },
+    {
+      "id": "ngs-antcal",
+      "name": "GPS Antenna Calibration: antenna reference point and slant heights",
+      "issuer": "NOAA National Geodetic Survey",
+      "currentEdition": "ANTINFO and antenna calibration pages",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "The page answered on 2026-09-22; antenna radii and ARP offsets come from its ANTINFO records.",
+      "freeAccessUrl": "https://geodesy.noaa.gov/ANTCAL/",
+      "matchTerms": [
+        "GPS Antenna Calibration"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "currentReleaseDate": "2025-04-07",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "ngs-htdp",
+      "name": "Horizontal Time-Dependent Positioning (HTDP)",
+      "issuer": "NGS",
+      "currentEdition": "HTDP 3.6.0 (2025-04-07)",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: HTDP-download.zip holds version 3.6.0 (April 7, 2025); compiled and run to generate the vectors.",
+      "freeAccessUrl": "https://geodesy.noaa.gov/TOOLS/Htdp/Htdp.shtml",
+      "matchTerms": [
+        "Horizontal Time-Dependent Positioning"
+      ]
+    },
+    {
+      "id": "ngs-opus",
+      "name": "OPUS: Online Positioning User Service, About",
+      "issuer": "NOAA National Geodetic Survey",
+      "currentEdition": "Web page, last modified 2026-09-09",
+      "currentReleaseDate": "2026-09-09",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Data requirements read on 2026-09-22; the page had changed from the spec's OPUS-S and OPUS-RS windows, which the tool follows the page on.",
+      "freeAccessUrl": "https://geodesy.noaa.gov/OPUS/about.jsp",
+      "matchTerms": [
+        "OPUS: Online Positioning User Service"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "ngs-rt-guidelines",
+      "name": "User Guidelines for Single Base Real Time GNSS Positioning",
+      "issuer": "NOAA National Geodetic Survey",
+      "currentEdition": "Version 3.1, April 2014",
+      "currentReleaseDate": "2014-04-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Read on 2026-09-22: page 25 and the localization section.",
+      "freeAccessUrl": "https://geodesy.noaa.gov/PUBS_LIB/UserGuidelinesForSingleBaseRealTimeGNSSPositioningv.3.1APR2014-1.pdf",
+      "matchTerms": [
+        "User Guidelines for Single Base Real Time GNSS Positioning"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "nist-hb-44",
+      "name": "NIST Handbook 44",
+      "issuer": "NIST",
+      "currentEdition": "2026 edition",
+      "currentReleaseDate": null,
+      "cycleMonths": 12,
+      "nextExpected": "2027-01-31",
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.nist.gov/pml/owm/nist-handbook-44-current-edition",
+      "matchTerms": [
+        "Specifications, Tolerances, and Other Technical Requirements"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "nist-sp-811",
+      "name": "NIST SP 811 Guide for the Use of the SI",
+      "issuer": "NIST",
+      "currentEdition": "2008 edition",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.nist.gov/pml/special-publication-811",
+      "matchTerms": [
+        "NIST Special Publication 811"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "noaa-solar",
+      "name": "NOAA Solar Calculator",
+      "issuer": "NOAA GML",
+      "currentEdition": "Spreadsheet and equations",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://gml.noaa.gov/grad/solcalc/",
+      "matchTerms": [
+        "NOAA Solar Calculator"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "nrel-spa",
+      "name": "NREL Solar Position Algorithm",
+      "issuer": "NREL",
+      "currentEdition": "NREL/TP-560-34302",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://doi.org/10.2172/15003974",
+      "matchTerms": [
+        "Solar Position Algorithm"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "nsrs2022",
+      "name": "NSRS 2022 products (NATRF2022, NAPGD2022, GEOID2022, SPCS2022)",
+      "issuer": "NOAA NGS",
+      "currentEdition": "beta",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": null,
+      "verificationNote": "Not cited yet; beta until NGS adoption.",
+      "freeAccessUrl": "https://geodesy.noaa.gov/datums/newdatums/",
+      "matchTerms": [
+        "NATRF2022",
+        "NAPGD2022",
+        "GEOID2022",
+        "SPCS2022"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "nws-wxcalc-altimeter",
+      "name": "Altimeter Setting (WxCalc)",
+      "issuer": "National Weather Service, El Paso",
+      "currentEdition": "Web calculator documentation",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Formula read from the NWS PDF on 2026-09-22.",
+      "freeAccessUrl": "https://www.weather.gov/media/epz/wxcalc/altimeterSetting.pdf",
+      "matchTerms": [
+        "Altimeter Setting (WxCalc)"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "ogc-kml",
+      "name": "OGC KML 2.3",
+      "issuer": "Open Geospatial Consortium",
+      "currentEdition": "OGC 12-007r2",
+      "currentReleaseDate": "2015-08-04",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Checked at docs.ogc.org on 2026-09-22: OGC 12-007r2, KML version 2.3, dated 2015-08-04; section 9.20 defines altitudeMode, with absolute relative to sea level.",
+      "freeAccessUrl": "https://docs.ogc.org/is/12-007r2/12-007r2.html",
+      "matchTerms": [
+        "OGC KML"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "ogc-sfa",
+      "name": "OGC Simple Feature Access, Part 1: Common Architecture",
+      "issuer": "Open Geospatial Consortium",
+      "currentEdition": "OGC 06-103r4, version 1.2.1",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Checked at ogc.org/standards/sfa on 2026-09-22: version 1.2.1 (06-103r4) is the current Implementation Standard; 1.2.0 and 1.1.0 are superseded.",
+      "freeAccessUrl": "https://www.ogc.org/standards/sfa",
+      "matchTerms": [
+        "Simple feature access"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "olc",
+      "name": "Open Location Code",
+      "issuer": "Google",
+      "currentEdition": "Specification in the project repository",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://github.com/google/open-location-code",
+      "matchTerms": [
+        "Open Location Code"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "osm-tiles",
+      "name": "Slippy map tilenames",
+      "issuer": "OpenStreetMap Wiki",
+      "currentEdition": "Current wiki page",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames",
+      "matchTerms": [
+        "Slippy map tilenames"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "part-108",
+      "name": "Part 108 BVLOS NPRM",
+      "issuer": "FAA and TSA",
+      "currentEdition": "90 FR 38212",
+      "currentReleaseDate": "2025-08-07",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. Still at OIRA; no final rule published.",
+      "freeAccessUrl": "https://www.federalregister.gov/documents/2025/08/07/2025-14992/normalizing-unmanned-aircraft-systems-beyond-visual-line-of-sight-operations",
+      "matchTerms": [
+        "Part 108",
+        "Normalizing Unmanned Aircraft Systems Beyond Visual Line of Sight"
+      ],
+      "editionStatus": "current",
+      "legalStatus": "proposed",
+      "editionCheck": true
+    },
+    {
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "pb2002",
+      "name": "PB2002 plate boundary model",
+      "issuer": "P. Bird (AGU, G3)",
+      "currentEdition": "PB2002, 1027 (orogens as GeoJSON by Ahlenius, ODC-BY 1.0)",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked on 2026-09-19: the DOI redirects to the AGU article at Wiley (which refuses scripted requests); the original FTP host is gone, so the orogens come from the fraxen/tectonicplates GeoJSON mirror (ODC-BY 1.0).",
+      "freeAccessUrl": "https://doi.org/10.1029/2001GC000252",
+      "matchTerms": [
+        "An updated digital model of plate boundaries"
+      ]
+    },
+    {
+      "id": "pix4d-overlap",
+      "name": "Pix4D overlap guidance",
+      "issuer": "Pix4D",
+      "currentEdition": "Vendor guidance",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Checked at the issuer on 2026-09-23: the PIX4Dmapper page \"Selecting the Image Acquisition Plan Type\" (undated) recommends at least 75% frontal and 60% side overlap in general and at least 85% frontal and side overlap for forest and dense vegetation; 85% / 70% is its snow and sand case.",
+      "freeAccessUrl": "https://support.pix4d.com/hc/en-us/articles/202557459",
+      "matchTerms": [
+        "Selecting the image acquisition plan type"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "pryor-1959",
+      "name": "Relationship of Topographic Relief, Flight Height, and Minimum and Maximum Overlap",
+      "issuer": "Pryor, W. T., Bureau of Public Roads, Highway Research Board Bulletin 228",
+      "currentEdition": "Bulletin 228",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Read at the TRB online publications archive on 2026-09-23: Highway Research Board Bulletin 228 (1959), pp. 28-48; the 4,444 ft example is on p. 31 and the endlap equation on pp. 36-37. A bulletin paper: it has no later edition.",
+      "freeAccessUrl": "https://onlinepubs.trb.org/Onlinepubs/hrbbulletin/228/228-005.pdf",
+      "matchTerms": [
+        "Relationship of Topographic Relief, Flight Height"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "psu-geog892",
+      "name": "GEOG 892: Geospatial Applications of Unmanned Aerial Systems",
+      "issuer": "Abdullah, Q., Penn State College of Earth and Mineral Sciences",
+      "currentEdition": "online course text",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "Read at courses.ems.psu.edu on 2026-09-23: Lesson 4, Designing a Flight Route. Number of flight lines = width / spacing + 1, rounded up, the first line on the southern boundary; images per line = length / air base + 1, rounded up, plus two at each end (10 lines, 43 images per line, 430 images). An online course text with no numbered editions.",
+      "freeAccessUrl": "https://courses.ems.psu.edu/geog892/node/658",
+      "matchTerms": [
+        "GEOG 892"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "rfc3339",
+      "name": "RFC 3339",
+      "issuer": "IETF",
+      "currentEdition": "Proposed standard",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.rfc-editor.org/rfc/rfc3339",
+      "matchTerms": [
+        "RFC 3339"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "rfc4180",
+      "name": "Common Format and MIME Type for CSV Files (RFC 4180)",
+      "issuer": "IETF",
+      "currentEdition": "RFC 4180",
+      "currentReleaseDate": "2005-10-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Checked at rfc-editor.org on 2026-09-22: RFC 4180, Informational, October 2005; updated by RFC 7111 (fragment identifiers only), not obsoleted.",
+      "freeAccessUrl": "https://www.rfc-editor.org/rfc/rfc4180",
+      "matchTerms": [
+        "Comma-Separated Values"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "rfc7946",
+      "name": "The GeoJSON Format (RFC 7946)",
+      "issuer": "IETF",
+      "currentEdition": "RFC 7946",
+      "currentReleaseDate": "2016-08-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Checked at rfc-editor.org on 2026-09-22: RFC 7946, Standards Track, August 2016, not obsoleted.",
+      "freeAccessUrl": "https://www.rfc-editor.org/rfc/rfc7946",
+      "matchTerms": [
+        "The GeoJSON Format"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "riley-1999",
+      "name": "A terrain ruggedness index that quantifies topographic heterogeneity",
+      "issuer": "Riley, S. J., DeGloria, S. D., and Elliot, R., Intermountain Journal of Sciences",
+      "currentEdition": "Volume 5, issues 1-4, pages 23-27",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Read the reprint PDF on 2026-09-22: Intermountain Journal of Sciences, Vol. 5, No. 1-4: 23-27, December 1999, by Riley, DeGloria, and Elliot. Its first page carries an erratum correcting the published code: TRI is the square root of the summed squared differences, not the squared sum. The journal is not indexed by DOI.",
+      "freeAccessUrl": "https://download.osgeo.org/qgis/doc/reference-docs/Terrain_Ruggedness_Index.pdf",
+      "matchTerms": [
+        "terrain ruggedness index"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "rinex",
+      "name": "RINEX: the Receiver Independent Exchange Format",
+      "issuer": "IGS and RTCM-SC104",
+      "currentEdition": "RINEX 4.01",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer (igs.org/wg/rinex) on 2026-09-19: RINEX 4.01 (2022) is the latest version listed.",
+      "freeAccessUrl": "https://igs.org/wg/rinex/",
+      "matchTerms": [
+        "RINEX"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "rouse-1974",
+      "name": "Monitoring vegetation systems in the Great Plains with ERTS",
+      "issuer": "Rouse, J. W., Haas, R. H., Schell, J. A., and Deering, D. W., NASA",
+      "currentEdition": "Third ERTS Symposium, NASA SP-351, volume 1, pages 309-317",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at NASA NTRS on 2026-09-22: record 19740022614, 1974, Rouse, Haas, Schell, Deering. A conference paper: it has no later edition.",
+      "freeAccessUrl": "https://ntrs.nasa.gov/citations/19740022614",
+      "matchTerms": [
+        "Monitoring vegetation systems in the Great Plains"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "s2",
+      "name": "S2 Geometry",
+      "issuer": "Google",
+      "currentEdition": "S2 Geometry library",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Read the S2 cell hierarchy guide at s2geometry.io on 2026-09-22: levels 0 to 30, leaf cells about 1 cm across, the cell id as face, Hilbert position, and level bits, and the token form. A living documentation site rather than an edition.",
+      "freeAccessUrl": "https://s2geometry.io/devguide/s2cell_hierarchy",
+      "matchTerms": [
+        "S2 Geometry"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "sentinel2-products",
+      "name": "Sentinel-2 products (SentiWiki)",
+      "issuer": "European Space Agency and European Commission, Copernicus",
+      "currentEdition": "SentiWiki, read 2026-09-22",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Read at SentiWiki on 2026-09-22: L2A_SR = (L2A_DN + BOA_ADD_OFFSET) / QUANTIFICATION_VALUE, the band-dependent offset introduced at processing baseline 04.00 on 25 January 2022, and DN 0 as no-data. A living wiki: it has no edition, so the read date stands in for one.",
+      "freeAccessUrl": "https://sentiwiki.copernicus.eu/web/s2-products",
+      "matchTerms": [
+        "Sentinel-2 products"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true,
+      "id": "snyder-pp1395",
+      "name": "Map Projections: A Working Manual",
+      "issuer": "USGS",
+      "currentEdition": "Professional Paper 1395",
+      "lastVerified": "2026-09-19",
+      "verificationNote": "Checked at the issuer on 2026-09-19: USGS Publications Warehouse lists Professional Paper 1395.",
+      "freeAccessUrl": "https://pubs.usgs.gov/publication/pp1395",
+      "matchTerms": [
+        "Map Projections: A Working Manual",
+        "Professional Paper 1395"
+      ]
+    },
+    {
+      "id": "spcs83",
+      "name": "State Plane Coordinate System of 1983 (NOAA Manual NOS NGS 5)",
+      "issuer": "NOAA NGS",
+      "currentEdition": "NOAA Manual NOS NGS 5",
+      "currentReleaseDate": "1990-01-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://geodesy.noaa.gov/library/pdfs/NOAA_Manual_NOS_NGS_0005.pdf",
+      "matchTerms": [
+        "State Plane Coordinate System of 1983"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "tc-aim",
+      "name": "Transport Canada Aeronautical Information Manual (TC AIM)",
+      "issuer": "Transport Canada",
+      "currentEdition": "AIM 2026-1",
+      "currentReleaseDate": "2026-03-19",
+      "cycleMonths": 6,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-23",
+      "verificationNote": "RAC 10.2 and 10.5 read in the AIM 2026-1 RAC PDF (TP 14371E, effective March 19, 2026) on 2026-09-23. Cited for the holding entry sectors, the 5-degree zone of flexibility, and a worked holding example.",
+      "freeAccessUrl": "https://tc.canada.ca/en/aviation/publications/transport-canada-aeronautical-information-manual-tc-aim-tp-14371",
+      "matchTerms": [
+        "Transport Canada Aeronautical Information Manual"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "tzdb",
+      "name": "IANA Time Zone Database",
+      "issuer": "IANA",
+      "currentEdition": "2026d",
+      "currentReleaseDate": null,
+      "cycleMonths": 3,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. Release 2026d embedded.",
+      "freeAccessUrl": "https://www.iana.org/time-zones",
+      "matchTerms": [
+        "Time Zone Database"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "us76",
+      "name": "U.S. Standard Atmosphere, 1976",
+      "issuer": "NOAA, NASA, USAF",
+      "currentEdition": "NOAA-S/T 76-1562",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://ntrs.nasa.gov/citations/19770009539",
+      "matchTerms": [
+        "U.S. Standard Atmosphere, 1976"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "usgs-lbs",
+      "name": "Lidar Base Specification",
+      "issuer": "U.S. Geological Survey, 3D Elevation Program",
+      "currentEdition": "2025 rev. A (June 2025)",
+      "currentReleaseDate": "2025-06-01",
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Table 1 (aggregate nominal pulse spacing and density by quality level) read at the issuer on 2026-09-22.",
+      "freeAccessUrl": "https://www.usgs.gov/ngp-standards-and-specifications/lidar-base-specification-tables",
+      "matchTerms": [
+        "Lidar Base Specification"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "usno-jd",
+      "name": "USNO Julian Date Converter",
+      "issuer": "U.S. Naval Observatory",
+      "currentEdition": "Online data service",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://aa.usno.navy.mil/data/JulianDate",
+      "matchTerms": [
+        "Julian Date Converter"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "ussf-deprecation",
+      "name": "Deprecation of the U.S. survey foot",
+      "issuer": "NIST, NOAA",
+      "currentEdition": "85 FR",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.federalregister.gov/documents/2020/10/05/2020-21902/deprecation-of-the-united-states-us-survey-foot",
+      "matchTerms": [
+        "Deprecation of the United States (U.S.) Survey Foot"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "vara-arpent",
+      "name": "Vara and arpent definitions",
+      "issuer": "Texas GLO and compiled references",
+      "currentEdition": "Compiled definitions",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. Definitions cross-checked in two references.",
+      "freeAccessUrl": "https://www.landsource.com/resources/units/",
+      "matchTerms": [
+        "Units of Measure: land measurements"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "vincenty",
+      "name": "Vincenty (1975) geodesics",
+      "issuer": "Survey Review",
+      "currentEdition": "Vol. 23, No. 176",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://doi.org/10.1179/sre.1975.23.176.88",
+      "matchTerms": [
+        "Direct and inverse solutions of geodesics"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "visvalingam-whyatt",
+      "name": "Visvalingam and Whyatt (1993) line generalisation",
+      "issuer": "The Cartographic Journal",
+      "currentEdition": "Vol. 30, No. 1",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "DOI resolved at doi.org on 2026-09-22; a journal article, so its edition does not change.",
+      "freeAccessUrl": "https://doi.org/10.1179/000870493786962263",
+      "matchTerms": [
+        "Line generalisation by repeated elimination of points"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "wilson-2007",
+      "name": "Multiscale terrain analysis of multibeam bathymetry data for habitat mapping on the continental slope",
+      "issuer": "Wilson, M. F. J., O'Connell, B., Brown, C., Guinan, J. C., and Grehan, A. J., Marine Geodesy",
+      "currentEdition": "Volume 30, issues 1-2, pages 3-35",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1080/01490410701295962",
+      "matchTerms": [
+        "Multiscale terrain analysis"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "wmm",
+      "name": "World Magnetic Model",
+      "issuer": "NOAA NCEI and BGS",
+      "currentEdition": "WMM2025",
+      "currentReleaseDate": "2024-12-17",
+      "cycleMonths": 60,
+      "nextExpected": "2029-12-17",
+      "validFrom": "2025-01-01",
+      "validTo": "2029-12-31",
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Checked at the issuer on 2026-09-18. WMM2025 coefficients and test values from NCEI.",
+      "freeAccessUrl": "https://www.ncei.noaa.gov/products/world-magnetic-model",
+      "matchTerms": [
+        "World Magnetic Model"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "wmmhr",
+      "name": "World Magnetic Model High Resolution",
+      "issuer": "NOAA NCEI and BGS",
+      "currentEdition": "WMMHR2025",
+      "currentReleaseDate": "2024-12-17",
+      "cycleMonths": 60,
+      "nextExpected": "2029-12-17",
+      "validFrom": "2025-01-01",
+      "validTo": "2029-12-31",
+      "lastVerified": null,
+      "verificationNote": "Not cited yet.",
+      "freeAccessUrl": "https://www.ncei.noaa.gov/products/world-magnetic-model-high-resolution",
+      "matchTerms": [
+        "WMMHR"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "wolf-photogrammetry",
+      "name": "Elements of Photogrammetry with Applications in GIS",
+      "issuer": "McGraw-Hill",
+      "currentEdition": "4th edition",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-18",
+      "verificationNote": "Edition taken from the research briefs (docs/research, 2026-09-18); not re-checked at the issuer yet.",
+      "freeAccessUrl": "https://www.mheducation.com/highered/product/elements-photogrammetry-applications-gis-wolf-dewitt/M9780071761123.html",
+      "matchTerms": [
+        "Elements of Photogrammetry"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": true
+    },
+    {
+      "id": "xu-2006",
+      "name": "Modification of normalised difference water index (NDWI) to enhance open water features in remotely sensed imagery",
+      "issuer": "Xu, H., International Journal of Remote Sensing",
+      "currentEdition": "Volume 27, issue 14, pages 3025-3033",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1080/01431160600589179",
+      "matchTerms": [
+        "Modification of normalised difference water index"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    },
+    {
+      "id": "zha-2003",
+      "name": "Use of normalized difference built-up index in automatically mapping urban areas from TM imagery",
+      "issuer": "Zha, Y., Gao, J., and Ni, S., International Journal of Remote Sensing",
+      "currentEdition": "Volume 24, issue 3, pages 583-594",
+      "currentReleaseDate": null,
+      "cycleMonths": null,
+      "nextExpected": null,
+      "validFrom": null,
+      "validTo": null,
+      "lastVerified": "2026-09-22",
+      "verificationNote": "Verified at the DOI registry on 2026-09-22: title, journal, volume, issue, pages, and year as cited.",
+      "freeAccessUrl": "https://doi.org/10.1080/01431160304987",
+      "matchTerms": [
+        "normalized difference built-up index"
+      ],
+      "editionStatus": "current",
+      "legalStatus": null,
+      "editionCheck": false
+    }
+  ]
+}

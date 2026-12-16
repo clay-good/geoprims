@@ -1,0 +1,8 @@
+drone.power.endurance {"energy":"90.4 Wh","power":"150.6 W","usable":80,"reserve":20}
+drone.power.endurance {"energy":"90.4 Wh","power":"150.6 W","usable":80,"reserve":20,"battery_temperature":"0 degC"}
+drone.power.endurance {"energy":"90.4 Wh","power":"150.6 W","usable":80,"reserve":20,"battery_temperature":"10 degC"}
+drone.power.endurance {"energy":"90.4 Wh","power":"150.6 W"}
+drone.power.battery-energy {"capacity":"5870 mAh","voltage":"15.4 V"}
+drone.power.battery-energy {"capacity":"5870 mAh","voltage":"15.4 V","depth_of_discharge":80,"reserve":20,"power":"150.6 W"}
+drone.power.hover-power {"mass":"1.4 kg","rotor_diameter":"9.4 in","rotors":4}
+drone.power.hover-power {"mass":"1.4 kg","rotor_diameter":"9.4 in","rotors":4,"altitude":"5000 ft","temperature":"30 degC"}

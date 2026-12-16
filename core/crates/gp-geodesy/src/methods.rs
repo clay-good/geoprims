@@ -2566,7 +2566,7 @@ const LINZ_DEFORMATION: Reference = Reference {
     year: 2024,
     edition: "Geodetic guidance, as published 2024",
     locator: "NZGD2000 was aligned with ITRF96 on 1 January 2000 (epoch 2000.0), and treating WGS84 coordinates as equivalent to NZGD2000 \"has an associated error of 5cm per year since 2000, or 1.25m in 2025\"",
-    url: "https://www.linz.govt.nz/guidance/geodetic-system/coordinate-systems-used-new-zealand/geodetic-datums/new-zealand-geodetic-datum-2000-nzgd2000/nzgd2000-deformation-model",
+    url: "https://www.linz.govt.nz/guidance/geodetic-system/coordinate-systems-used-new-zealand/geodetic-datums/new-zealand-geodetic-datum-2000-nzgd2000/new-zealand-geodetic-datum-2000-deformation-model",
 };
 
 /// NZTM2000 (EPSG 2193), on GRS 80 and NZGD2000.
@@ -2910,7 +2910,7 @@ const GA_MGA: Reference = Reference {
     year: 2026,
     edition: "As published, read 2026-11-14",
     locator: "The grid is the Universal Transverse Mercator system on the GRS80 ellipsoid applied to GDA2020 latitudes and longitudes: 60 zones six degrees of longitude wide, zone 1 beginning at 177 degrees west, a central meridian in the middle of each; Table 1 gives the central scale factor 0.9996, the false easting 500,000 m, and the false northing 10,000,000 m in the southern hemisphere",
-    url: "https://www.ga.gov.au/scientific-topics/positioning-navigation/geodesy/datums-projections/grid2020",
+    url: "https://www.ga.gov.au/scientific-topics/positioning-navigation/positioning-australia/geodesy/datums-projections/grid2020",
 };
 
 const EPSG_MGA: Reference = Reference {

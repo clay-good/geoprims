@@ -137,10 +137,9 @@ pub static SLOPE: ToolDef = ToolDef {
     title: "Slope distance to horizontal and vertical",
     summary: "Horizontal distance, vertical difference, and elevation difference from a slope distance and zenith angle, with two-face means and the curvature and refraction correction for long sights.",
     aliases: &[
-        "slope reduction",
         "slope distance to horizontal",
         "trig leveling",
-        "two face mean",
+        "slope distance reduction",
     ],
     keywords: &[
         "slope distance",
@@ -301,6 +300,93 @@ pub static SLOPE: ToolDef = ToolDef {
     run: run_slope,
     ..ToolDef::BLANK
 };
+
+pub static SLOPE_REDUCTION: ToolDef = ToolDef {
+    id: "survey.reduction.slope-reduction",
+    version: SLOPE.version,
+    stability: SLOPE.stability,
+    title: "Slope distance reduction",
+    summary: "Reduces a measured slope distance and zenith or vertical angle to horizontal distance, vertical difference, and an optional mark-to-mark elevation difference.",
+    aliases: &["slope reduction", "reduce slope distance", "trig leveling reduction"],
+    keywords: SLOPE.keywords,
+    inputs: SLOPE.inputs,
+    outputs: SLOPE.outputs,
+    errors: SLOPE.errors,
+    warnings: SLOPE.warnings,
+    model: SLOPE.model,
+    accuracy: SLOPE.accuracy,
+    when_to_use: "Use this to reduce one total-station or trigonometric-leveling sight from slope distance to horizontal and vertical components. Enter either a zenith angle or a vertical angle. Instrument and target heights produce the mark-to-mark elevation difference, and an optional second-face reading removes vertical-index error through the same established reduction.",
+    limitations: SLOPE.limitations,
+    references: SLOPE.references,
+    examples: SLOPE.examples,
+    primary_example: SLOPE.primary_example,
+    visualization: SLOPE.visualization,
+    related: &[
+        Related { id: "survey.reduction.slope", reason: "parent" },
+        Related { id: "survey.reduction.two-face-mean", reason: "alternative" },
+        Related { id: "survey.reduction.curvature-refraction", reason: "next" },
+    ],
+    assumptions: SLOPE.assumptions,
+    sentence: SLOPE.sentence,
+    limits: SLOPE.limits,
+    run: run_slope,
+    ..ToolDef::BLANK
+};
+
+pub static TWO_FACE_MEAN: ToolDef = ToolDef {
+    id: "survey.reduction.two-face-mean",
+    title: "Two-face zenith mean and index error",
+    summary: "Combines face-left and face-right zenith-circle readings into a mean zenith angle and vertical-index error.",
+    aliases: &["two face mean", "face left face right mean", "vertical index error"],
+    keywords: &["survey", "zenith", "face left", "face right", "index error", "DMS"],
+    inputs: &[
+        angle("zenith", "Face-left zenith", "From straight up, like 85°00'10\"").required().core(),
+        angle("zenith_face_right", "Face-right zenith", "The same target on face right, like 274°59'40\"").required().core(),
+    ],
+    outputs: &[
+        Field::new("mean_zenith", "Mean zenith", "(FL + 360° − FR) / 2", Kind::Quantity { q: QT::Angle, unit: "deg" }).precision(Precision::Decimals(6)),
+        Field::new("mean_zenith_dms", "Mean zenith (DMS)", "Degrees, minutes, and seconds", Kind::Text { max_len: 24 }),
+        Field::new("index_error", "Index error", "(FL + FR − 360°) / 2; positive when the circle reads high", Kind::Quantity { q: QT::Angle, unit: "arcsec" }).precision(Precision::Decimals(1)),
+    ],
+    warnings: &["EXPERIMENTAL_TOOL"],
+    model: "Mean zenith Z = (FL + 360° − FR)/2; vertical-index error = (FL + FR − 360°)/2 (Ghilani & Wolf 2021, total-station observations)",
+    accuracy: "Exact apart from displaying the mean to 0.1 arcsecond and the index error to 0.1 arcsecond",
+    when_to_use: "Use this after observing the same target with the telescope on face left and face right. The mean cancels the vertical-index error from the direction used in later slope reductions. The reported index error keeps its sign: positive means the two circle readings total more than 360°, and negative means they total less.",
+    limitations: "Both readings must be to the same target without changing the setup. Face left must be from 0° through 180°, and face right from 180° through 360°. This finds the circle's index error only; it does not test collimation, trunnion-axis error, compensator behavior, or pointing error.",
+    references: &[GHILANI],
+    examples: &[Example { id: "primary", title: "Two faces to one target", input: r#"{"zenith":"85°00'10\"","zenith_face_right":"274°59'40\""}"#, source: "add-survey-suite two-face observation scenario" }],
+    primary_example: "primary",
+    visualization: SLOPE.visualization,
+    related: &[
+        Related { id: "survey.reduction.slope-reduction", reason: "next" },
+        Related { id: "survey.reduction.slope", reason: "parent" },
+        Related { id: "survey.reduction.curvature-refraction", reason: "next" },
+    ],
+    sentence: "The two-face mean zenith is {mean_zenith_dms}, with an index error of {index_error}.",
+    limits: SLOPE.limits,
+    run: run_two_face_mean,
+    ..ToolDef::BLANK
+};
+
+fn run_two_face_mean(ctx: &mut Ctx) -> Result<Json, ToolError> {
+    let fl = plain_angle(ctx, "zenith")?.ok_or_else(|| ToolError::invalid("/zenith", "Give the face-left zenith."))?;
+    let fr = plain_angle(ctx, "zenith_face_right")?.ok_or_else(|| ToolError::invalid("/zenith_face_right", "Give the face-right zenith."))?;
+    if !(0.0..=180.0).contains(&fl) {
+        return Err(ToolError::invalid("/zenith", "A face-left zenith is between 0° and 180°."));
+    }
+    if !(180.0..=360.0).contains(&fr) {
+        return Err(ToolError::invalid("/zenith_face_right", "A face-right zenith is between 180° and 360°."));
+    }
+    let mean = (fl + 360.0 - fr) / 2.0;
+    let index = (fl + fr - 360.0) / 2.0;
+    let deg = unit(QT::Angle, "deg");
+    let arcsec = unit(QT::Angle, "arcsec");
+    Ok(Json::obj(vec![
+        ("mean_zenith", ctx.out("mean_zenith", Q { value: mean, unit: deg })),
+        ("mean_zenith_dms", Json::Str(dms::format(mean, Axis::Lon, Style::Dms, 1, false))),
+        ("index_error", ctx.out("index_error", Q { value: index * 3600.0, unit: arcsec })),
+    ]))
+}
 
 fn run_slope(ctx: &mut Ctx) -> Result<Json, ToolError> {
     let sd = ctx.req_quantity("slope_distance")?;

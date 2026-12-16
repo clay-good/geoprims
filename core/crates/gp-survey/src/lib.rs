@@ -2575,6 +2575,8 @@ pub static TOOLS: &[&ToolDef] = &[
     &stockpile::SOLID,
     &COMBINED_FACTOR,
     &reduction::SLOPE,
+    &reduction::SLOPE_REDUCTION,
+    &reduction::TWO_FACE_MEAN,
     &reduction::CURVATURE,
     &reduction::STADIA,
     &reduction::INACCESSIBLE,

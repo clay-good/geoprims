@@ -117,8 +117,19 @@ run_quietly() {
     fail "$label"
   fi
 }
-run_quietly "WhiteboxTools FillDepressions" \
-  whitebox_tools -r=FillDepressions --dem="$hydro/dem.tif" -o="$hydro/wbt_fill.tif"
+# FillDepressions 2.4.0 has a thread race: each worker sends its result before
+# it lets go of the shared grid, and the tool panics, before writing anything,
+# if the main thread gets there first. That panic alone is worth another try;
+# any other failure is still a failure.
+tries=1
+until whitebox_tools -r=FillDepressions --dem="$hydro/dem.tif" -o="$hydro/wbt_fill.tif" \
+  > "$hydro/out.txt" 2>&1; do
+  if [ "$tries" -ge 5 ] || ! grep -q "Error unwrapping 'output'" "$hydro/out.txt"; then
+    sed -n '1,20p' "$hydro/out.txt" >&2
+    fail "WhiteboxTools FillDepressions (try $tries)"
+  fi
+  tries=$((tries + 1))
+done
 wbt_pit=$(at "$hydro/wbt_fill.tif" 2 2)
 awk -v v="$wbt_pit" 'BEGIN { exit !(v >= 101 && v < 102) }' \
   || fail "WhiteboxTools filled the pit to $wbt_pit, not to its 101 m spill point"
